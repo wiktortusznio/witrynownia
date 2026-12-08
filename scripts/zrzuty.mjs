@@ -1,5 +1,6 @@
 // Robi zrzuty ekranu realizacji (Playwright + sharp) i zapisuje je jako WebP
 // w public/zdjecia/realizacje/. Uruchom: npm run zrzuty
+// Tylko wybrane projekty: ZRZUTY_TYLKO=pion npm run zrzuty   (kilka: ZRZUTY_TYLKO=pion,hairly)
 // Inny adres (np. lokalna kopia): ZRZUTY_URL="http://localhost:4400/{repo}/" npm run zrzuty
 import { createRequire } from 'node:module';
 import { mkdir } from 'node:fs/promises';
@@ -18,6 +19,7 @@ const PROJEKTY = [
   { klucz: 'pion', repo: 'pionpage' },
 ];
 const MAX_WYS = 7200;
+const TYLKO = (process.env.ZRZUTY_TYLKO || '').split(',').map((x) => x.trim()).filter(Boolean);
 
 async function zapisz(buf, plik, szer, maxWys) {
   let img = sharp(buf).resize({ width: szer });
@@ -38,7 +40,7 @@ async function przewin(page) {
 
 await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch();
-for (const p of PROJEKTY) {
+for (const p of PROJEKTY.filter((x) => !TYLKO.length || TYLKO.includes(x.klucz))) {
   const adres = WZOR.replace('{repo}', p.repo);
   console.log(`${p.klucz}: ${adres}`);
   const ustawienia = { reducedMotion: 'reduce' };
