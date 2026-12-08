@@ -1,0 +1,337 @@
+---
+// Kompozycja laptop + telefon z przewijającymi się zrzutami realizacji.
+// tryb="hero"  – kilka projektów, zmieniają się co kilka sekund (z zakładkami)
+// tryb="karta" – jeden projekt, zrzut powoli przewija się, gdy karta jest widoczna
+import type { Realizacja } from '../data/realizacje';
+import { zrzuty } from '../lib/zdjecia';
+
+interface Props {
+  projekty: Realizacja[];
+  tryb?: 'hero' | 'karta';
+  priorytet?: boolean;
+  class?: string;
+}
+const { projekty, tryb = 'karta', priorytet = false, class: klasa } = Astro.props;
+
+const LAPTOP = 10 / 16; // proporcje ekranu laptopa (wys./szer.)
+const TELEFON = 19.5 / 9; // proporcje ekranu telefonu
+
+// Jak daleko przewinąć zrzut (w % jego wysokości): kilka ekranów, ale nie dalej niż koniec.
+function koniec(w: number, h: number, widok: number, ekrany: number) {
+  const r = h / w;
+  if (r <= widok) return 0;
+  const max = (r - widok) / r;
+  return -Math.min(max, (ekrany * widok) / r) * 100;
+}
+
+const slajdy = await Promise.all(
+  projekty.map(async (p) => {
+    const z = await zrzuty(p.klucz);
+    const lap = z.full ?? z.desktop;
+    const tel = z.mobileFull ?? z.mobile;
+    return {
+      p,
+      lap,
+      tel,
+      lapKoniec: lap ? koniec(lap.width, lap.height, LAPTOP, tryb === 'hero' ? 2.6 : 4) : 0,
+      telKoniec: tel ? koniec(tel.width, tel.height, TELEFON, tryb === 'hero' ? 1.5 : 2.4) : 0,
+      brakLap: `zdjecia/realizacje/${p.klucz}-full.webp`,
+      brakTel: `zdjecia/realizacje/${p.klucz}-mobile-full.webp`,
+    };
+  }),
+);
+const INTERWAL = 6500;
+---
+<div
+  class:list={['mockup', `mockup--${tryb}`, klasa]}
+  data-mockup={tryb}
+  data-interwal={INTERWAL}
+  style={`--czas:${INTERWAL + 900}ms;--interwal-css:${INTERWAL}ms`}
+>
+  <div class="mockup-scena">
+    <div class="laptop">
+      <div class="laptop-ekran">
+        <div class="pasek" aria-hidden="true">
+          <span class="kropki"><i></i><i></i><i></i></span>
+          <span class="adres">
+            <svg viewBox="0 0 12 12" fill="none"><rect x="2.5" y="5.2" width="7" height="5" rx="1.2" stroke="currentColor" stroke-width="1.1" /><path d="M4 5.2V4a2 2 0 0 1 4 0v1.2" stroke="currentColor" stroke-width="1.1" /></svg>
+            {slajdy.map((s, i) => <span class:list={['adres-tekst', { aktywny: i === 0 }]} data-slajd={i}>{s.p.adresEtykieta}</span>)}
+          </span>
+        </div>
+        <div class="widok widok--laptop">
+          {slajdy.map((s, i) => (
+            <div class:list={['slajd', { aktywny: i === 0 }]} data-slajd={i} style={`--koniec:${s.lapKoniec.toFixed(2)}%`}>
+              {s.lap ? (
+                <img
+                  src={s.lap.src}
+                  width={s.lap.width}
+                  height={s.lap.height}
+                  alt={i === 0 || tryb === 'karta' ? `Strona ${s.p.nazwa} na ekranie komputera` : ''}
+                  loading={priorytet && i === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={priorytet && i === 0 ? 'high' : undefined}
+                  decoding="async"
+                  sizes="(min-width: 1100px) 640px, 90vw"
+                />
+              ) : (
+                <div class="zaslepka"><span>Zrzut ekranu</span><code>{s.brakLap}</code></div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="laptop-podstawa" aria-hidden="true"></div>
+    </div>
+
+    <div class="telefon">
+      <div class="telefon-ramka">
+        <span class="wyspa" aria-hidden="true"></span>
+        <div class="widok widok--telefon">
+          {slajdy.map((s, i) => (
+            <div class:list={['slajd', { aktywny: i === 0 }]} data-slajd={i} style={`--koniec:${s.telKoniec.toFixed(2)}%`}>
+              {s.tel ? (
+                <img
+                  src={s.tel.src}
+                  width={s.tel.width}
+                  height={s.tel.height}
+                  alt={i === 0 || tryb === 'karta' ? `Strona ${s.p.nazwa} na telefonie` : ''}
+                  loading={priorytet && i === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  sizes="200px"
+                />
+              ) : (
+                <div class="zaslepka zaslepka--tel"><span>Zrzut</span><code>{s.brakTel}</code></div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {tryb === 'hero' && slajdy.length > 1 && (
+    <div class="zakladki" role="group" aria-label="Pokazywany projekt">
+      {slajdy.map((s, i) => (
+        <button type="button" class:list={['zakladka', { aktywny: i === 0 }]} data-idz={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <span class="zakladka-nazwa">{s.p.nazwa.split(' ')[0]}</span>
+          <span class="zakladka-typ">{s.p.typ}</span>
+          <span class="zakladka-postep" aria-hidden="true"><i></i></span>
+        </button>
+      ))}
+    </div>
+  )}
+</div>
+
+<style>
+  .mockup { container-type: inline-size; position: relative; }
+  .mockup-scena { position: relative; padding: 0 9cqw 7cqw 0; }
+
+  /* --- Laptop ------------------------------------------------------------- */
+  .laptop { position: relative; }
+  .laptop-ekran {
+    position: relative;
+    background: #0c0c10;
+    border-radius: 2.4cqw 2.4cqw 0.8cqw 0.8cqw;
+    padding: 1.5cqw 1.5cqw 1.9cqw;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.06) inset,
+      0 1px 0 1px rgb(0 0 0 / 0.5),
+      var(--sh-4);
+  }
+  .pasek {
+    display: flex;
+    align-items: center;
+    gap: 2cqw;
+    height: 4.4cqw;
+    padding: 0 1.5cqw;
+    background: #f1f0ec;
+    border-radius: 1cqw 1cqw 0 0;
+    border-bottom: 1px solid #dcdad3;
+  }
+  .kropki { display: flex; gap: 0.75cqw; }
+  .kropki i { width: 1.1cqw; height: 1.1cqw; border-radius: 50%; background: #d3d0c8; }
+  .adres {
+    position: relative;
+    flex: 0 1 46%;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6cqw;
+    height: 2.7cqw;
+    background: #fff;
+    border-radius: 99px;
+    font-size: max(1.35cqw, 8px);
+    color: #6c6b66;
+    white-space: nowrap;
+    overflow: hidden;
+    transform: translateX(-3cqw);
+  }
+  .adres svg { width: 1.4cqw; height: 1.4cqw; flex-shrink: 0; }
+  .adres-tekst { display: none; }
+  .adres-tekst.aktywny { display: inline; }
+
+  .widok { position: relative; overflow: hidden; background: #e9e7e1; isolation: isolate; }
+  .widok--laptop { aspect-ratio: 16 / 10; border-radius: 0 0 0.6cqw 0.6cqw; }
+
+  .laptop-podstawa {
+    position: relative;
+    width: 114%;
+    left: -7%;
+    height: 2.3cqw;
+    background: linear-gradient(180deg, #e4e3df 0%, #c9c8c3 45%, #a9a8a3 100%);
+    border-radius: 0.3cqw 0.3cqw 2.4cqw 2.4cqw / 0.3cqw 0.3cqw 1.8cqw 1.8cqw;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 18px 30px -12px rgb(10 10 30 / 0.35);
+  }
+  .laptop-podstawa::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 16%;
+    height: 0.9cqw;
+    transform: translateX(-50%);
+    background: #b3b2ad;
+    border-radius: 0 0 1cqw 1cqw;
+  }
+
+  /* --- Telefon ------------------------------------------------------------ */
+  .telefon {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 25cqw;
+    z-index: 2;
+  }
+  .telefon-ramka {
+    position: relative;
+    background: #0c0c10;
+    border-radius: 4.2cqw;
+    padding: 0.9cqw;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.08) inset,
+      0 0 0 0.35cqw #2a2a30,
+      var(--sh-4);
+  }
+  .wyspa {
+    position: absolute;
+    z-index: 3;
+    top: 2cqw;
+    left: 50%;
+    width: 7cqw;
+    height: 2cqw;
+    transform: translateX(-50%);
+    background: #0c0c10;
+    border-radius: 99px;
+  }
+  .widok--telefon { aspect-ratio: 9 / 19.5; border-radius: 3.4cqw; }
+
+  /* --- Slajdy ------------------------------------------------------------- */
+  .slajd {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 900ms var(--ease-in-out);
+  }
+  .slajd.aktywny,
+  .slajd.wychodzi { opacity: 1; }
+  .slajd.wychodzi { z-index: 0; }
+  .slajd.aktywny { z-index: 1; }
+  .slajd img {
+    width: 100%;
+    height: auto;
+    max-width: none;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* hero: przewijanie w czasie wyświetlania slajdu */
+    .mockup--hero.gra .slajd.aktywny img,
+    .mockup--hero.gra .slajd.wychodzi img {
+      animation: przewin var(--czas) cubic-bezier(0.45, 0, 0.3, 1) 500ms forwards;
+    }
+    /* karta: spokojne przewijanie w dół i z powrotem, gdy karta jest widoczna */
+    .mockup--karta .slajd img {
+      animation: przewin 16s var(--ease-in-out) 600ms infinite alternate;
+      animation-play-state: paused;
+    }
+    .mockup--karta.gra .slajd img { animation-play-state: running; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slajd img { animation: none !important; }
+  }
+  @keyframes przewin {
+    to { transform: translate3d(0, var(--koniec), 0); }
+  }
+
+  /* --- Zaślepka (brak zrzutu) ------------------------------------------- */
+  .zaslepka {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: 0.6rem;
+    text-align: center;
+    padding: 1rem;
+    color: #6c6b66;
+    font-size: max(1.4cqw, 11px);
+    background:
+      linear-gradient(135deg, transparent 49.6%, #d6d3cb 49.6%, #d6d3cb 50.4%, transparent 50.4%),
+      linear-gradient(45deg, transparent 49.6%, #d6d3cb 49.6%, #d6d3cb 50.4%, transparent 50.4%),
+      #ecebe6;
+  }
+  .zaslepka span { font-weight: 600; color: var(--ink); background: #ecebe6; padding: 0.2em 0.5em; border-radius: 4px; }
+  .zaslepka code { font-size: 0.85em; background: #ecebe6; padding: 0.2em 0.5em; border-radius: 4px; word-break: break-all; }
+  .zaslepka--tel { font-size: 9px; }
+
+  /* --- Zakładki projektów (hero) ----------------------------------------- */
+  .zakladki {
+    display: none;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    margin-right: 9cqw;
+  }
+  :global(.js) .zakladki { display: grid; }
+  .zakladka {
+    position: relative;
+    display: grid;
+    gap: 0.1rem;
+    text-align: left;
+    padding: 0.7rem 0.1rem 0.9rem;
+    background: none;
+    border: 0;
+    color: var(--muted);
+    transition: color var(--t-fast);
+  }
+  .zakladka:hover,
+  .zakladka.aktywny { color: var(--ink); }
+  .zakladka-nazwa { font-size: var(--t-sm); font-weight: 600; }
+  .zakladka-typ { font-size: 0.75rem; line-height: 1.3; }
+  .zakladka-postep {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .zakladka-postep i {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .zakladka.aktywny .zakladka-postep i { transform: scaleX(1); }
+  @media (prefers-reduced-motion: no-preference) {
+    .mockup.gra .zakladka.aktywny .zakladka-postep i { animation: postep var(--interwal-css, 6500ms) linear both; }
+  }
+  @keyframes postep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  @media (max-width: 560px) {
+    .zakladka-typ { display: none; }
+  }
+</style>
