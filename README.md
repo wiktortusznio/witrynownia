@@ -16,7 +16,7 @@ Znaczniki **[DO UZUPEŁNIENIA]** i **[DO POTWIERDZENIA]** są na stronie podświ
 Gdy wpiszesz prawdziwą informację, usuń znacznik z tekstu w `site.ts`.
 
 ### Przełączniki w `src/data/site.ts`
-- `indexable: false` – strona ukryta przed Google. Zmień na `true` po podpięciu domeny.
+- `indexable: true` – strona widoczna dla Google (`false` = ukryta, noindex).
 - `pokazOpinie: false` – sekcja opinii ukryta. Włącz, gdy wpiszesz prawdziwe opinie do `opinie`.
 - `web3formsKey: ''` – pusty = formularz w trybie demo (pokazuje numer telefonu zamiast wysyłać).
 
