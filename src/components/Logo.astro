@@ -1,0 +1,26 @@
+---
+// Znak Witrynowni: okno przeglądarki, którego pasek jest markizą witryny sklepu.
+interface Props { znakTylko?: boolean; class?: string; jasny?: boolean }
+const { znakTylko = false, class: klasa = '', jasny = false } = Astro.props;
+---
+<span class:list={['logo', klasa, { 'logo--jasny': jasny }]}>
+  <svg class="logo-znak" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true" focusable="false">
+    <rect x="6.3" y="8.3" width="35.4" height="31.4" rx="6" fill="none" stroke="currentColor" stroke-width="2.6" />
+    <path class="logo-markiza" d="M7.6 14.3a4.7 4.7 0 0 1 4.7-4.7h23.4a4.7 4.7 0 0 1 4.7 4.7V18c-1.4 2.2-4 2.2-5.4 0-1.4 2.2-4 2.2-5.4 0-1.4 2.2-4 2.2-5.4 0-1.4 2.2-4 2.2-5.4 0-1.4 2.2-4 2.2-5.4 0-1.4 2.2-4 2.2-5.4 0z" />
+    <path d="M14 31.5h11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+    <path class="logo-kreska" d="M29 31.5h5" stroke-width="2.6" stroke-linecap="round" />
+  </svg>
+  {!znakTylko && <span class="logo-napis">Witrynownia</span>}
+</span>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink); }
+  .logo--jasny { color: var(--on-dark); }
+  .logo-znak { width: 32px; height: 32px; flex-shrink: 0; }
+  .logo-markiza { fill: var(--accent); transform-origin: 50% 0; transition: transform 500ms var(--ease-out); }
+  .logo-kreska { stroke: var(--accent); }
+  .logo--jasny .logo-markiza { fill: var(--accent-on-dark); }
+  .logo--jasny .logo-kreska { stroke: var(--accent-on-dark); }
+  .logo-napis { font-weight: 620; font-size: 1.2rem; letter-spacing: -0.035em; line-height: 1; }
+  :global(a:hover) > .logo .logo-markiza { transform: scaleY(1.12); }
+</style>

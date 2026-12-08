@@ -1,0 +1,99 @@
+---
+import Logo from './Logo.astro';
+import { site, nawigacja, stopka } from '../data/site';
+import { url } from '../lib/url';
+const rok = new Date().getFullYear();
+---
+<footer class="stopka">
+  <div class="kontener">
+    <div class="stopka-gora">
+      <div class="stopka-marka">
+        <a href={url('/')} aria-label="Witrynownia – strona główna" class="stopka-logo"><Logo /></a>
+        <p>{stopka.opis}</p>
+      </div>
+      <div class="stopka-kol">
+        <h2>Kontakt</h2>
+        <ul>
+          <li><a href={site.telefonLink}>{site.telefon}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li>{site.miasto} · {site.obszarKrotki}</li>
+        </ul>
+      </div>
+      <div class="stopka-kol">
+        <h2>Strona</h2>
+        <ul>
+          {nawigacja.map((n) => <li><a href={url(n.href)}>{n.etykieta}</a></li>)}
+          <li><a href={url('/#kontakt')}>Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="stopka-znak" aria-hidden="true">Witrynownia</p>
+
+    <div class="stopka-dol">
+      <p>© {rok} {site.marka} · {site.osoba} · {site.miasto}</p>
+      <p><a href={url('/polityka-prywatnosci/')}>Polityka prywatności</a> · Bez plików cookie</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .stopka {
+    position: relative;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+    padding-bottom: 1.5rem;
+    background: var(--bg);
+    overflow: clip;
+  }
+  .stopka-gora {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 800px) {
+    .stopka-gora { grid-template-columns: 1.6fr 1fr 1fr; gap: 3rem; }
+  }
+  .stopka-logo { display: inline-flex; text-decoration: none; }
+  .stopka-marka p { margin-top: 1rem; color: var(--muted); max-width: 24rem; font-size: var(--t-sm); }
+  .stopka-kol h2 {
+    font-size: var(--t-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 560;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .stopka-kol ul { list-style: none; padding: 0; display: grid; gap: 0.35rem; font-size: var(--t-sm); }
+  .stopka-kol a { text-decoration: none; display: inline-block; padding: 0.2rem 0; }
+  .stopka-kol a:hover { color: var(--accent); text-decoration: underline; }
+
+  .stopka-znak {
+    font-family: var(--f-display);
+    font-size: clamp(4rem, 17.5vw, 17rem);
+    line-height: 0.8;
+    letter-spacing: -0.035em;
+    text-align: center;
+    margin: clamp(3rem, 2rem + 4vw, 5rem) 0 0;
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 22%, transparent);
+    user-select: none;
+    white-space: nowrap;
+    padding-bottom: 0.14em;
+  }
+  .stopka-dol {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    border-top: 1px solid var(--line);
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    font-size: var(--t-xs);
+    color: var(--muted);
+  }
+  .stopka-dol a { color: inherit; }
+  .stopka-dol a:hover { color: var(--ink); }
+  @media (max-width: 639px) {
+    .stopka { padding-bottom: calc(1.5rem + 76px); }
+  }
+</style>

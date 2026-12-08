@@ -1,0 +1,40 @@
+---
+// Sekcja opinii – wyświetla się dopiero, gdy w site.ts ustawisz pokazOpinie: true
+// i wpiszesz prawdziwe opinie do tablicy `opinie`. Nigdy nie wpisuj wymyślonych opinii.
+import { site, opinie } from '../data/site';
+const pokaz = site.pokazOpinie && opinie.length > 0;
+---
+{pokaz && (
+  <section id="opinie" class="sekcja opinie" aria-labelledby="opinie-tytul">
+    <div class="kontener">
+      <div class="naglowek-sekcji">
+        <p class="etykieta" data-reveal>Opinie</p>
+        <h2 id="opinie-tytul" class="tytul-sekcji" data-reveal style="--d:1">Co mówią <em>klienci</em></h2>
+      </div>
+      <ul class="lista">
+        {opinie.map((o, i) => (
+          <li class="opinia" data-reveal style={`--d:${i % 3}`}>
+            <blockquote>
+              <p>„{o.tresc}”</p>
+              <footer>
+                <strong>{o.autor}</strong>
+                {o.firma && <span>{o.firma}</span>}
+                {o.zrodlo && <span class="zrodlo">{o.zrodlo}</span>}
+              </footer>
+            </blockquote>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .lista { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  @media (min-width: 900px) { .lista { grid-template-columns: repeat(3, 1fr); } }
+  .opinia { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 2rem; box-shadow: var(--sh-1); }
+  .opinia p { font-family: var(--f-display); font-size: 1.6rem; line-height: 1.15; }
+  .opinia footer { display: grid; margin-top: 1.5rem; font-size: var(--t-sm); color: var(--muted); }
+  .opinia strong { color: var(--ink); }
+  .zrodlo { font-size: var(--t-xs); }
+</style>

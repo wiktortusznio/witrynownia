@@ -1,0 +1,119 @@
+---
+import { oMnie, site } from '../data/site';
+import { zdjecie } from '../lib/zdjecia';
+const foto = await zdjecie(oMnie.zdjecie);
+---
+<section id="o-mnie" class="sekcja o-mnie" aria-labelledby="o-mnie-tytul">
+  <div class="kontener uklad">
+    <figure class="foto" data-reveal="skala">
+      {foto ? (
+        <img src={foto.src} width={foto.width} height={foto.height} alt={oMnie.zdjecieAlt} loading="lazy" decoding="async" sizes="(min-width: 960px) 460px, 90vw" />
+      ) : (
+        <div class="foto-zaslepka" role="img" aria-label="Miejsce na zdjęcie Wiktora">
+          <span class="znaczniki-rogow" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <svg viewBox="0 0 64 64" width="56" height="56" fill="none" aria-hidden="true"><circle cx="32" cy="24" r="11" stroke="currentColor" stroke-width="1.5" /><path d="M12 54c2.5-10 10.5-16 20-16s17.5 6 20 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+          <span class="foto-opis">Miejsce na zdjęcie Wiktora</span>
+          <code>public/{oMnie.zdjecie}</code>
+          <span class="foto-wymiary">pionowe 4:5 · np. 960 × 1200 px</span>
+        </div>
+      )}
+      <figcaption>
+        <span>{site.osoba}</span>
+        <span>{site.miasto} · pracuję osobiście z każdym klientem</span>
+      </figcaption>
+    </figure>
+
+    <div class="tekst">
+      <p class="etykieta" data-reveal>O mnie</p>
+      <h2 id="o-mnie-tytul" class="tytul-sekcji" data-reveal style="--d:1">Cześć, jestem <em>Wiktor</em></h2>
+      <div class="akapity">
+        {oMnie.akapity.map((a, i) => <p data-reveal style={`--d:${i + 2}`}>{a}</p>)}
+      </div>
+      <blockquote class="cytat" data-reveal style="--d:5">
+        <p>„{oMnie.cytat}”</p>
+        <footer>Zasada, którą sprawdzam każdą stronę</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<style>
+  .uklad { display: grid; gap: clamp(2.5rem, 2rem + 3vw, 4rem); align-items: center; }
+  @media (min-width: 960px) { .uklad { grid-template-columns: 0.85fr 1fr; gap: clamp(3rem, 7vw, 7rem); } }
+
+  .foto { position: relative; max-width: 480px; }
+  .foto img,
+  .foto-zaslepka {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--r-lg);
+    box-shadow: var(--sh-3);
+  }
+  .foto-zaslepka {
+    position: relative;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.6rem;
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    background:
+      linear-gradient(to right, rgb(22 22 26 / 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(to bottom, rgb(22 22 26 / 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(160deg, #ebe8e0, #dcd8ce);
+    border: 1px solid var(--line);
+  }
+  .foto-opis { font-weight: 600; color: var(--ink); margin-top: 0.5rem; }
+  .foto-zaslepka code { font-size: var(--t-xs); background: rgb(255 255 255 / 0.7); padding: 0.2rem 0.5rem; border-radius: 4px; }
+  .foto-wymiary { font-size: var(--t-xs); }
+  .znaczniki-rogow i {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--accent);
+    border-style: solid;
+    border-width: 0;
+  }
+  .znaczniki-rogow i:nth-child(1) { top: 14px; left: 14px; border-top-width: 1.5px; border-left-width: 1.5px; }
+  .znaczniki-rogow i:nth-child(2) { top: 14px; right: 14px; border-top-width: 1.5px; border-right-width: 1.5px; }
+  .znaczniki-rogow i:nth-child(3) { bottom: 14px; left: 14px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+  .znaczniki-rogow i:nth-child(4) { bottom: 14px; right: 14px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+  figcaption {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--r-md);
+    background: rgb(255 255 255 / 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--sh-2);
+    font-size: var(--t-xs);
+    color: var(--muted);
+  }
+  figcaption span:first-child { font-size: var(--t-sm); font-weight: 600; color: var(--ink); }
+
+  .akapity { display: grid; gap: 1rem; margin-top: 1.75rem; color: var(--ink-2); font-size: var(--t-lg); line-height: 1.6; max-width: 36rem; }
+  .akapity p:first-child { color: var(--ink); }
+
+  .cytat {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .cytat p {
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    color: var(--accent);
+  }
+  .cytat footer { margin-top: 0.75rem; font-size: var(--t-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+</style>

@@ -1,0 +1,304 @@
+---
+import Ikona from './Ikona.astro';
+import Strzalka from './Strzalka.astro';
+import { kontakt, site, pakiety, opieka } from '../data/site';
+import { zl } from '../lib/format';
+import { url, absUrl } from '../lib/url';
+import { tekst } from '../lib/tekst';
+
+const klucz = site.web3formsKey.trim();
+const opcjePakietu = [
+  ...pakiety.map((p) => ({ id: p.id, etykieta: `${p.nazwa} – ${zl(p.cena)}` })),
+  { id: opieka.id, etykieta: `${opieka.nazwa} – ${zl(opieka.cena)} / mies.` },
+];
+const demoTekst = `Formularz nie jest jeszcze podłączony, więc ta wiadomość nie została wysłana. Zadzwoń: <a href="${site.telefonLink}">${site.telefon}</a> albo napisz: <a href="mailto:${site.email}">${site.email}</a>.`;
+const bladTekst = `Nie udało się wysłać wiadomości. Spróbuj ponownie albo zadzwoń: <a href="${site.telefonLink}">${site.telefon}</a>.`;
+---
+<section id="kontakt" class="sekcja kontakt" aria-labelledby="kontakt-tytul">
+  <div class="kontakt-tlo" aria-hidden="true"><div class="plama"></div></div>
+  <div class="kontener">
+    <p class="etykieta" data-reveal>Bezpłatna konsultacja</p>
+    <h2 id="kontakt-tytul" class="tytul-duzy" data-reveal style="--d:1">Porozmawiajmy o <em>Twojej</em> stronie</h2>
+
+    <div class="uklad">
+      <div class="info" data-reveal style="--d:2">
+        <p class="wstep">{kontakt.wstep}</p>
+        <a class="tel-karta" href={site.telefonLink}>
+          <span class="tel-ikona"><Ikona nazwa="telefonik" rozmiar={22} /></span>
+          <span>
+            <span class="tel-etykieta">Zadzwoń</span>
+            <span class="tel-numer">{site.telefon}</span>
+          </span>
+          <Strzalka />
+        </a>
+        <ul class="dane">
+          <li><Ikona nazwa="koperta" rozmiar={20} /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><Ikona nazwa="pinezka" rozmiar={20} />{site.miasto} · {site.obszarKrotki}</li>
+          <li><Ikona nazwa="zegar" rozmiar={20} /><span set:html={tekst(site.odpowiedz)} /></li>
+        </ul>
+        <ol class="co-dalej">
+          <li><span>1</span>Wysyłasz wiadomość albo dzwonisz</li>
+          <li><span>2</span>Rozmawiamy 15 minut o Twojej firmie</li>
+          <li><span>3</span>Dostajesz konkretną propozycję i cenę</li>
+        </ol>
+      </div>
+
+      <div class="formularz-karta" data-formularz-kontener data-reveal style="--d:3">
+        <form
+          class="formularz"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          data-formularz
+          data-klucz={klucz}
+        >
+          <input type="hidden" name="access_key" value={klucz} />
+          <input type="hidden" name="subject" value="Nowe zapytanie ze strony Witrynownia" />
+          <input type="hidden" name="from_name" value="Witrynownia – formularz" />
+          <input type="hidden" name="redirect" value={absUrl('/dziekuje/')} />
+          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <div class="pola">
+            <div class="pole">
+              <label for="f-imie">Imię</label>
+              <input id="f-imie" name="imie" type="text" autocomplete="given-name" required />
+            </div>
+            <div class="pole">
+              <label for="f-firma">Nazwa firmy <span class="opc">(opcjonalnie)</span></label>
+              <input id="f-firma" name="firma" type="text" autocomplete="organization" />
+            </div>
+            <div class="pole">
+              <label for="f-telefon">Telefon</label>
+              <input id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required />
+            </div>
+            <div class="pole">
+              <label for="f-email">E-mail</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="pole">
+              <label for="f-branza">Branża</label>
+              <select id="f-branza" name="branza" required>
+                <option value="" disabled selected>Wybierz…</option>
+                {kontakt.branze.map((b) => <option value={b}>{b}</option>)}
+              </select>
+            </div>
+            <div class="pole">
+              <label for="f-pakiet">Pakiet</label>
+              <select id="f-pakiet" name="pakiet">
+                <option value="Nie wiem jeszcze" selected>Nie wiem jeszcze</option>
+                {opcjePakietu.map((o) => <option value={o.etykieta} data-id={o.id}>{o.etykieta}</option>)}
+              </select>
+            </div>
+            <div class="pole pole--szerokie">
+              <label for="f-link">Obecna strona lub Facebook <span class="opc">(opcjonalnie)</span></label>
+              <input id="f-link" name="link" type="text" inputmode="url" autocomplete="url" placeholder="np. facebook.com/twojafirma" />
+            </div>
+            <div class="pole pole--szerokie">
+              <label for="f-wiadomosc">Wiadomość</label>
+              <textarea id="f-wiadomosc" name="wiadomosc" rows="4" required placeholder="Czym się zajmujesz i czego potrzebujesz? Wystarczy kilka zdań."></textarea>
+            </div>
+            <div class="pole pole--szerokie pole--zgoda">
+              <input id="f-zgoda" name="zgoda" type="checkbox" value="tak" required />
+              <label for="f-zgoda">
+                Zgadzam się na przetwarzanie moich danych w celu odpowiedzi na zapytanie. Szczegóły w <a href={url('/polityka-prywatnosci/')}>polityce prywatności</a>.
+              </label>
+            </div>
+          </div>
+
+          <div class="wyslij">
+            <button type="submit" class="btn btn--glowny btn--duzy" data-magnes>
+              Wyślij wiadomość<Strzalka />
+            </button>
+            <p class="wyslij-info">Bez zobowiązań. Odpowiadam osobiście.</p>
+          </div>
+          <p class="status" data-status hidden role="status" aria-live="polite" data-demo={demoTekst} data-blad={bladTekst}></p>
+          {!klucz && (
+            <noscript><p class="status" data-typ="demo" set:html={demoTekst} /></noscript>
+          )}
+        </form>
+
+        <div class="podziekowanie" data-podziekowanie tabindex="-1">
+          <svg class="podziekowanie-ikona" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2" pathLength="1" />
+            <path d="m20 33 8 8 16-17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" />
+          </svg>
+          <h3>{kontakt.podziekowanie.tytul}</h3>
+          <p set:html={tekst(kontakt.podziekowanie.tekst)} />
+          <p class="podziekowanie-tel">Pilna sprawa? <a href={site.telefonLink}>{site.telefon}</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .kontakt { overflow: clip; border-top: 1px solid var(--line); }
+  .kontakt-tlo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .kontakt-tlo .plama {
+    position: absolute;
+    width: min(70vw, 820px);
+    aspect-ratio: 1;
+    left: -18%;
+    bottom: -30%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(43 63 224 / 0.14), transparent 65%);
+    filter: blur(60px);
+  }
+  .tytul-duzy {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(3.2rem, 1.8rem + 6.4vw, 8.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin-top: 1rem;
+    max-width: 12ch;
+  }
+  .tytul-duzy em { color: var(--accent); }
+
+  .uklad { display: grid; gap: clamp(2.5rem, 2rem + 2vw, 3.5rem); margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+  @media (min-width: 1000px) { .uklad { grid-template-columns: 0.85fr 1.15fr; gap: clamp(3rem, 6vw, 6rem); align-items: start; } }
+
+  .tel-karta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding: 1rem 1.25rem 1rem 1rem;
+    border-radius: var(--r-lg);
+    background: var(--ink);
+    color: #fff;
+    text-decoration: none;
+    box-shadow: var(--sh-3);
+    transition: transform var(--t-med) var(--ease-out), background-color var(--t-med);
+  }
+  .tel-karta:hover { background: #000; transform: translateY(-2px); }
+  .tel-karta > span:nth-child(2) { display: grid; flex: 1; }
+  .tel-ikona { display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--r-md); background: var(--accent); }
+  .tel-etykieta { font-size: var(--t-xs); color: var(--on-dark-muted); }
+  .tel-numer { font-family: var(--f-display); font-size: clamp(1.9rem, 1.6rem + 1vw, 2.4rem); line-height: 1.05; letter-spacing: -0.01em; }
+  .tel-karta :global(.strzalka) { width: 1.25rem; height: 1.25rem; }
+  .tel-karta:hover :global(.strzalka svg:first-child) { transform: translateX(130%); }
+  .tel-karta:hover :global(.strzalka svg + svg) { transform: translateX(0); }
+
+  .dane { list-style: none; padding: 0; margin-top: 1.75rem; display: grid; gap: 0.85rem; font-size: var(--t-sm); }
+  .dane li { display: flex; align-items: center; gap: 0.75rem; }
+  .dane :global(.ikona) { color: var(--accent); flex-shrink: 0; }
+  .dane a { text-decoration: none; font-weight: 500; }
+  .dane a:hover { text-decoration: underline; }
+
+  .co-dalej { list-style: none; padding: 1.5rem 0 0; margin-top: 2rem; border-top: 1px solid var(--line); display: grid; gap: 0.75rem; font-size: var(--t-sm); color: var(--ink-2); }
+  .co-dalej li { display: flex; align-items: center; gap: 0.75rem; }
+  .co-dalej span {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 0.75rem;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  /* --- Formularz ---------------------------------------------------------- */
+  .formularz-karta {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    padding: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+    box-shadow: var(--sh-3);
+  }
+  .pola { display: grid; gap: 1rem 1rem; }
+  @media (min-width: 600px) { .pola { grid-template-columns: 1fr 1fr; } .pole--szerokie { grid-column: 1 / -1; } }
+  .pole { display: grid; gap: 0.4rem; }
+  label { font-size: var(--t-sm); font-weight: 560; }
+  .opc { font-weight: 400; color: var(--muted); }
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    width: 100%;
+    min-height: 50px;
+    padding: 0.75rem 0.95rem;
+    border: 1px solid #cfccc3;
+    border-radius: var(--r-sm);
+    background: var(--bg);
+    font-size: 1rem;
+    transition: border-color var(--t-fast), box-shadow var(--t-fast), background-color var(--t-fast);
+  }
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='m3 4.5 3 3 3-3' stroke='%2316161A' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.95rem center;
+    padding-right: 2.5rem;
+  }
+  textarea { resize: vertical; min-height: 120px; }
+  ::placeholder { color: #75736c; }
+  input:hover,
+  select:hover,
+  textarea:hover { border-color: #b3b0a6; }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgb(43 63 224 / 0.15);
+  }
+  input:user-invalid,
+  select:user-invalid,
+  textarea:user-invalid { border-color: #c7362b; }
+
+  :global(.pole.mignij) select { animation: mignij 1.4s var(--ease-out); }
+  @keyframes mignij {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(43 63 224 / 0); }
+    25% { box-shadow: 0 0 0 5px rgb(43 63 224 / 0.3); border-color: var(--accent); }
+  }
+
+  .pole--zgoda { display: flex; align-items: flex-start; gap: 0.75rem; margin-top: 0.25rem; }
+  .pole--zgoda input { width: 20px; height: 20px; margin-top: 0.15rem; accent-color: var(--accent); flex-shrink: 0; }
+  .pole--zgoda label { font-weight: 400; font-size: var(--t-xs); color: var(--muted); line-height: 1.55; }
+
+  .wyslij { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.75rem; }
+  .wyslij-info { font-size: var(--t-xs); color: var(--muted); }
+  @media (max-width: 599px) { .wyslij .btn { width: 100%; } }
+  :global(.wysylanie) { opacity: 0.7; pointer-events: none; }
+
+  .status {
+    margin-top: 1.25rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--r-sm);
+    font-size: var(--t-sm);
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  .status[data-typ='blad'] { background: #fde8e6; }
+  .status :global(a) { font-weight: 600; color: var(--accent); }
+
+  /* --- Podziękowanie ------------------------------------------------------- */
+  .podziekowanie {
+    display: none;
+    text-align: center;
+    padding: clamp(2rem, 1rem + 4vw, 4rem) 1rem;
+    outline: none;
+  }
+  :global(.wyslano) .formularz { display: none; }
+  :global(.wyslano) .podziekowanie { display: grid; justify-items: center; gap: 1rem; }
+  .podziekowanie-ikona { color: var(--accent); }
+  .podziekowanie h3 { font-family: var(--f-display); font-weight: 400; font-size: clamp(2rem, 1.6rem + 1.5vw, 2.8rem); letter-spacing: -0.015em; }
+  .podziekowanie p { color: var(--ink-2); max-width: 28rem; }
+  .podziekowanie-tel a { font-weight: 600; color: var(--accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.wyslano) .podziekowanie-ikona path,
+    :global(.wyslano) .podziekowanie-ikona circle {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: rysuj 1s var(--ease-out) forwards;
+    }
+    :global(.wyslano) .podziekowanie-ikona path { animation-delay: 400ms; }
+    :global(.wyslano) .podziekowanie { animation: wejscie-p 700ms var(--ease-out); }
+  }
+  @keyframes rysuj { to { stroke-dashoffset: 0; } }
+  @keyframes wejscie-p { from { opacity: 0; transform: translateY(12px); } }
+</style>

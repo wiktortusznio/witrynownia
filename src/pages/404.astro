@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Przycisk from '../components/Przycisk.astro';
+import { site } from '../data/site';
+---
+<Base tytul="Nie ma takiej strony (404) | Witrynownia" opis="Ta strona nie istnieje. Wróć na stronę główną Witrynowni." sciezka="/404/" noindex>
+  <section class="kontener blad">
+    <div class="ramka" aria-hidden="true">
+      <div class="ramka-pasek"><i></i><i></i><i></i><span>witrynownia / ta-strona-nie-istnieje</span></div>
+      <div class="ramka-tresc">
+        <span class="kod">404</span>
+        <span class="linie"><i></i><i></i><i></i></span>
+      </div>
+    </div>
+    <div class="tekst">
+      <p class="etykieta">Błąd 404</p>
+      <h1>Ta witryna jest <em>pusta</em>.</h1>
+      <p class="wstep">Strona, której szukasz, nie istnieje albo zmieniła adres. Za to pozostałe działają bez zarzutu.</p>
+      <div class="akcje">
+        <Przycisk href="/" duzy>Strona główna</Przycisk>
+        <Przycisk href="/#realizacje" wariant="obrys" duzy strzalka={false}>Zobacz realizacje</Przycisk>
+      </div>
+      <p class="tel">Szukasz kontaktu? <a href={site.telefonLink}>{site.telefon}</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .blad {
+    min-height: 100svh;
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+    padding-top: calc(var(--naglowek-h) + 3rem);
+    padding-bottom: 4rem;
+  }
+  @media (min-width: 900px) { .blad { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+  .ramka { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--sh-3); overflow: hidden; }
+  .ramka-pasek { display: flex; align-items: center; gap: 6px; padding: 12px 16px; background: var(--bg-2); border-bottom: 1px solid var(--line); font-size: var(--t-xs); color: var(--muted); }
+  .ramka-pasek i { width: 10px; height: 10px; border-radius: 50%; background: #d3d0c8; }
+  .ramka-pasek span { margin-left: 1rem; }
+  .ramka-tresc {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    background:
+      linear-gradient(to right, rgb(22 22 26 / 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(to bottom, rgb(22 22 26 / 0.05) 1px, transparent 1px) 0 0 / 32px 32px;
+  }
+  .kod { font-family: var(--f-display); font-size: clamp(6rem, 4rem + 10vw, 12rem); line-height: 1; color: var(--accent); font-style: italic; }
+  .linie { position: absolute; left: 10%; right: 10%; bottom: 12%; display: grid; gap: 8px; }
+  .linie i { display: block; height: 8px; border-radius: 4px; background: var(--line); }
+  .linie i:nth-child(2) { width: 70%; }
+  .linie i:nth-child(3) { width: 45%; }
+  h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(2.8rem, 2rem + 3.5vw, 5rem); line-height: 0.98; letter-spacing: -0.02em; margin-top: 1rem; }
+  h1 em { color: var(--accent); }
+  .wstep { margin-top: 1.25rem; }
+  .akcje { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .tel { margin-top: 1.5rem; font-size: var(--t-sm); color: var(--muted); }
+  .tel a { color: var(--ink); font-weight: 600; }
+</style>

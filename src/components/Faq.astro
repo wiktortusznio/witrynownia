@@ -1,0 +1,110 @@
+---
+import { faq, site } from '../data/site';
+import { tekst } from '../lib/tekst';
+---
+<section id="faq" class="sekcja faq" aria-labelledby="faq-tytul">
+  <div class="kontener uklad">
+    <div class="lewa">
+      <p class="etykieta" data-reveal>FAQ</p>
+      <h2 id="faq-tytul" class="tytul-sekcji" data-reveal style="--d:1">Pytania, które <em>i tak padną</em></h2>
+      <p class="wstep" data-reveal style="--d:2">Nie ma tu Twojego pytania? Zadzwoń – odpowiem od razu.</p>
+      <a class="tel" href={site.telefonLink} data-reveal style="--d:3">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M6.6 2.8 4.4 3.3c-.8.2-1.3 1-1.2 1.8.7 5.8 5 10.1 10.8 10.8.8.1 1.6-.4 1.8-1.2l.5-2.2a1.2 1.2 0 0 0-.7-1.4l-2.4-1a1.2 1.2 0 0 0-1.4.4l-.7.9a8.3 8.3 0 0 1-3.6-3.6l.9-.7c.4-.3.6-.9.4-1.4l-1-2.4a1.2 1.2 0 0 0-1.4-.7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        {site.telefon}
+      </a>
+    </div>
+
+    <div class="lista" data-reveal style="--d:1">
+      {faq.map((f) => (
+        <details class="pytanie" name="faq">
+          <summary>
+            <span>{f.pytanie}</span>
+            <span class="znak" aria-hidden="true"></span>
+          </summary>
+          <div class="odpowiedz"><p set:html={tekst(f.odpowiedz)} /></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .uklad { display: grid; gap: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
+  @media (min-width: 960px) {
+    .uklad { grid-template-columns: 0.8fr 1.2fr; gap: clamp(3rem, 7vw, 7rem); align-items: start; }
+    .lewa { position: sticky; top: calc(var(--naglowek-h) + 3rem); }
+  }
+  .faq .wstep { margin-top: 1.5rem; }
+  .tel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+    font-family: var(--f-display);
+    font-size: 2rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .tel svg { color: var(--accent); }
+  .tel:hover { color: var(--accent); }
+
+  .lista { border-top: 1px solid var(--line); }
+  .pytanie { border-bottom: 1px solid var(--line); }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.4rem 0.25rem;
+    cursor: pointer;
+    list-style: none;
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+    font-weight: 560;
+    letter-spacing: -0.01em;
+    border-radius: var(--r-xs);
+    transition: color var(--t-fast);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--accent); }
+  .znak {
+    position: relative;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    transition: background-color var(--t-med), border-color var(--t-med), transform var(--t-med) var(--ease-out);
+  }
+  .znak::before,
+  .znak::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 1.5px;
+    background: currentColor;
+    border-radius: 2px;
+    transform: translate(-50%, -50%);
+    transition: transform var(--t-med) var(--ease-out);
+  }
+  .znak::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .pytanie[open] .znak { background: var(--ink); border-color: var(--ink); color: #fff; transform: rotate(180deg); }
+  .pytanie[open] .znak::after { transform: translate(-50%, -50%) rotate(0deg); }
+
+  .odpowiedz { padding: 0 3.5rem 1.6rem 0.25rem; color: var(--ink-2); max-width: 44rem; }
+
+  /* płynne rozwijanie (nowoczesne przeglądarki; reszta otwiera bez animacji) */
+  @media (prefers-reduced-motion: no-preference) {
+    .pytanie { interpolate-size: allow-keywords; }
+    .pytanie::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 500ms var(--ease-out), content-visibility 500ms allow-discrete;
+    }
+    .pytanie[open]::details-content { block-size: auto; }
+    .odpowiedz { opacity: 0; transform: translateY(-6px); transition: opacity 450ms var(--ease-out) 60ms, transform 500ms var(--ease-out) 60ms; }
+    .pytanie[open] .odpowiedz { opacity: 1; transform: none; }
+  }
+</style>

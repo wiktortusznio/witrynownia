@@ -1,0 +1,26 @@
+---
+import Strzalka from './Strzalka.astro';
+import { url } from '../lib/url';
+interface Props {
+  href: string;
+  wariant?: 'glowny' | 'ciemny' | 'obrys' | 'jasny';
+  duzy?: boolean;
+  strzalka?: boolean;
+  magnes?: boolean;
+  zewn?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, wariant = 'glowny', duzy = false, strzalka = true, magnes = true, zewn = false, class: klasa, ...reszta } = Astro.props;
+---
+<a
+  href={zewn ? href : url(href)}
+  class:list={['btn', `btn--${wariant}`, { 'btn--duzy': duzy }, klasa]}
+  data-magnes={magnes ? '' : undefined}
+  target={zewn ? '_blank' : undefined}
+  rel={zewn ? 'noopener' : undefined}
+  {...reszta}
+>
+  <slot />{zewn && <span class="sr-only"> (otwiera się w nowej karcie)</span>}
+  {strzalka && <Strzalka />}
+</a>
