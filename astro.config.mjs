@@ -5,7 +5,7 @@ import typografia from './src/integrations/typografia.mjs';
 
 // SITE i BASE_PATH ustawia workflow GitHub Pages (.github/workflows/deploy.yml).
 // Lokalnie (i po podpięciu własnej domeny) strona działa pod "/".
-const site = process.env.SITE || 'https://wiktortusznio.github.io';
+const site = process.env.SITE || 'https://witrynownia.com';
 const base = process.env.BASE_PATH || '/';
 
 export default defineConfig({
