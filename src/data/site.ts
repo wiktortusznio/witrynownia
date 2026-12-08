@@ -210,40 +210,40 @@ export const opinie: { tresc: string; autor: string; firma?: string; zrodlo?: st
 // --- FAQ ---------------------------------------------------------------------
 export const faq = [
   {
-    pytanie: 'Ile kosztuje strona i co jest w cenie?',
-    odpowiedz: 'START kosztuje 999 zł, SPRZEDAŻ 1 999 zł, FIRMA 2 499 zł. W cenie każdego pakietu są projekt, teksty, wersja na telefon, formularz kontaktowy, podstawowe SEO i publikacja. Hosting, obsługę domeny i drobne zmiany obejmuje abonament Opieka za 129 zł miesięcznie. Samą domenę opłacasz Ty – jest zarejestrowana na Ciebie. Dokładny zakres pakietów znajdziesz w cenniku wyżej.',
+    pytanie: 'Ile kosztuje strona i co obejmuje cena?',
+    odpowiedz: 'Ceny pakietów są stałe: START – 999 zł, SPRZEDAŻ – 1 999 zł, FIRMA – 2 499 zł. Każdy pakiet obejmuje projekt graficzny, teksty, wersję dostosowaną do telefonów, formularz kontaktowy, podstawową optymalizację pod Google oraz publikację strony. Hosting, obsługę techniczną domeny i bieżące zmiany zapewnia abonament Opieka (129 zł miesięcznie). Opłata za samą domenę jest po stronie klienta. Szczegółowy zakres pakietów znajdziesz w cenniku.',
   },
   {
-    pytanie: 'Ile trwa zrobienie strony?',
-    odpowiedz: 'Zwykle 7–14 dni od otrzymania materiałów. Pakiet START jest gotowy do 10 dni roboczych. Najdłużej trwa zwykle zebranie materiałów, dlatego od razu mówię, czego będę potrzebować.',
+    pytanie: 'Ile trwa realizacja strony?',
+    odpowiedz: 'Standardowy czas realizacji to 7–14 dni od otrzymania kompletu materiałów. Strona w pakiecie START jest gotowa w ciągu 10 dni roboczych. Na początku współpracy otrzymasz listę potrzebnych materiałów, co pozwala uniknąć opóźnień.',
   },
   {
-    pytanie: 'Czy muszę mieć gotowe teksty i zdjęcia?',
-    odpowiedz: 'Tekstów nie – piszę je na podstawie rozmowy z Tobą, to część każdego pakietu. Zdjęcia najlepiej własne: pokazują prawdziwą firmę i produkty. Jeśli ich nie masz – pomogę. Podpowiem, jak zrobić dobre zdjęcia telefonem, albo wspólnie dobierzemy zdjęcia i grafiki.',
+    pytanie: 'Czy muszę dostarczyć gotowe teksty i zdjęcia?',
+    odpowiedz: 'Nie. Teksty przygotowuję na podstawie rozmowy z Tobą – są częścią każdego pakietu. W przypadku zdjęć najlepiej sprawdzają się własne materiały, ponieważ pokazują rzeczywistą firmę i produkty. Jeśli ich nie masz, doradzę, jak przygotować zdjęcia dobrej jakości, lub pomogę dobrać odpowiednie zdjęcia i grafiki.',
   },
   {
-    pytanie: 'Czyja jest strona i domena?',
-    odpowiedz: 'Twoja. Strona powstaje dla Twojej firmy i po zapłacie należy do Ciebie. Domena jest rejestrowana na Ciebie i to Ty za nią płacisz, więc zawsze masz nad nią pełną kontrolę.',
+    pytanie: 'Kto jest właścicielem strony i domeny?',
+    odpowiedz: 'Ty. Po opłaceniu projektu strona należy do Twojej firmy. Domena jest rejestrowana na Ciebie i opłacana przez Ciebie, dzięki czemu przez cały czas zachowujesz nad nią pełną kontrolę.',
   },
   {
-    pytanie: 'Co jeśli zrezygnuję z abonamentu Opieka?',
-    odpowiedz: 'Abonament działa jak subskrypcja, np. w serwisie streamingowym: płacisz z góry za kolejny miesiąc i możesz zrezygnować w dowolnym momencie. Po rezygnacji opiekuję się stroną do końca opłaconego okresu, a potem po prostu nie płacisz kolejnej raty. Przykład: abonament zaczyna się 10 stycznia, 10 lutego płacisz za kolejny miesiąc, a 20 lutego rezygnujesz – opiekuję się stroną do 10 marca i na tym koniec. Strona i domena nadal należą do Ciebie.',
+    pytanie: 'Na jakich zasadach mogę zrezygnować z abonamentu Opieka?',
+    odpowiedz: 'Abonament jest rozliczany miesięcznie, z góry, i możesz go wypowiedzieć w dowolnym momencie. Rezygnacja obowiązuje od końca bieżącego, opłaconego okresu rozliczeniowego – do tego dnia strona pozostaje pod moją pełną opieką, a kolejne płatności nie są już naliczane. Przykład: jeśli okres rozliczeniowy rozpoczyna się 10. dnia miesiąca, a wypowiedzenie złożysz 20 lutego, opieka trwa do 10 marca. Strona i domena pozostają Twoją własnością.',
   },
   {
-    pytanie: 'Czy mogę sam coś zmienić na stronie?',
-    odpowiedz: 'Nie – i nie musisz. Strony buduję tak, żeby były jak najszybsze, dlatego nie mają panelu do samodzielnej edycji. Wystarczy, że napiszesz albo powiesz, co chcesz zmienić (tekst, cena, zdjęcie), a ja to zrobię. W abonamencie Opieka drobne zmiany do ok. 1 h w miesiącu są w cenie.',
+    pytanie: 'Czy mogę samodzielnie edytować stronę?',
+    odpowiedz: 'Strony nie mają panelu do samodzielnej edycji – dzięki temu są szybsze i bezpieczniejsze. Wszystkie zmiany wprowadzam ja: wystarczy, że przekażesz, co chcesz zaktualizować (np. tekst, cenę lub zdjęcie). W ramach abonamentu Opieka drobne zmiany do ok. 1 godziny miesięcznie są wliczone w cenę.',
   },
   {
-    pytanie: 'Czy pracujesz tylko w Krakowie?',
-    odpowiedz: 'Nie. Pracuję zdalnie z firmami z całej Polski – przez telefon, wideorozmowę i e-mail. Jeśli jesteś z Krakowa, możemy też spotkać się na kawę.',
+    pytanie: 'Czy współpracujesz tylko z firmami z Krakowa?',
+    odpowiedz: 'Nie. Współpracuję z firmami z całej Polski – zdalnie, przez telefon, wideorozmowy i e-mail. Z klientami z Krakowa mogę również spotkać się osobiście.',
   },
   {
-    pytanie: 'Czy ceny zawierają VAT?',
-    odpowiedz: 'Tak – to ceny końcowe. Nie doliczam VAT, bo prowadzę działalność nierejestrowaną. Kwota z cennika to kwota, którą płacisz.',
+    pytanie: 'Czy podane ceny zawierają VAT?',
+    odpowiedz: 'Tak, wszystkie ceny są cenami końcowymi. Prowadzę działalność nierejestrowaną i nie doliczam podatku VAT – kwota z cennika jest kwotą do zapłaty.',
   },
   {
-    pytanie: 'Czy dostanę rachunek?',
-    odpowiedz: 'Tak, za każdą usługę wystawiam rachunek.',
+    pytanie: 'Czy otrzymam rachunek?',
+    odpowiedz: 'Tak. Za każdą usługę wystawiam rachunek.',
   },
 ];
 
@@ -265,6 +265,6 @@ export const stopka = {
 
 // --- Polityka prywatności ----------------------------------------------------
 export const polityka = {
-  administrator: 'Wiktor Tusznio, Kraków [DO UZUPEŁNIENIA – adres do korespondencji]',
+  administrator: 'Wiktor Tusznio, ul. Mariana Markowskiego 10/23, 31-881 Kraków',
   aktualizacja: '8 grudnia 2026',
 };
