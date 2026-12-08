@@ -31,7 +31,7 @@ export const site = {
   // formularz niczego nie wysyła, tylko pokazuje komunikat z numerem telefonu.
   web3formsKey: '',
 
-  odpowiedz: 'Oddzwonię w ciągu 24 h w dni robocze [DO POTWIERDZENIA]',
+  odpowiedz: 'Oddzwonię w ciągu 12 h w dni robocze',
   vatInfo: 'Ceny końcowe – nie doliczam VAT.',
   rachunek: 'Wystawiam rachunek.',
 };
@@ -211,7 +211,7 @@ export const opinie: { tresc: string; autor: string; firma?: string; zrodlo?: st
 export const faq = [
   {
     pytanie: 'Ile kosztuje strona i co jest w cenie?',
-    odpowiedz: 'START kosztuje 999 zł, SPRZEDAŻ 1 999 zł, FIRMA 2 499 zł. W cenie każdego pakietu są projekt, teksty, wersja na telefon, formularz kontaktowy, podstawowe SEO i publikacja. Hosting, domenę i drobne zmiany obejmuje abonament Opieka za 129 zł miesięcznie. Dokładny zakres pakietów znajdziesz w cenniku wyżej.',
+    odpowiedz: 'START kosztuje 999 zł, SPRZEDAŻ 1 999 zł, FIRMA 2 499 zł. W cenie każdego pakietu są projekt, teksty, wersja na telefon, formularz kontaktowy, podstawowe SEO i publikacja. Hosting, obsługę domeny i drobne zmiany obejmuje abonament Opieka za 129 zł miesięcznie. Samą domenę opłacasz Ty – jest zarejestrowana na Ciebie. Dokładny zakres pakietów znajdziesz w cenniku wyżej.',
   },
   {
     pytanie: 'Ile trwa zrobienie strony?',
@@ -219,19 +219,19 @@ export const faq = [
   },
   {
     pytanie: 'Czy muszę mieć gotowe teksty i zdjęcia?',
-    odpowiedz: 'Tekstów nie – piszę je na podstawie rozmowy z Tobą, to część każdego pakietu. Zdjęcia najlepiej własne: pokazują prawdziwą firmę i produkty. Jeśli ich nie masz, podpowiem, jak zrobić dobre zdjęcia telefonem. [DO UZUPEŁNIENIA – czy pomagasz w doborze zdjęć lub grafik]',
+    odpowiedz: 'Tekstów nie – piszę je na podstawie rozmowy z Tobą, to część każdego pakietu. Zdjęcia najlepiej własne: pokazują prawdziwą firmę i produkty. Jeśli ich nie masz – pomogę. Podpowiem, jak zrobić dobre zdjęcia telefonem, albo wspólnie dobierzemy zdjęcia i grafiki.',
   },
   {
     pytanie: 'Czyja jest strona i domena?',
-    odpowiedz: 'Twoja. Strona powstaje dla Twojej firmy i po zapłacie należy do Ciebie. Domena jest rejestrowana na Ciebie [DO POTWIERDZENIA].',
+    odpowiedz: 'Twoja. Strona powstaje dla Twojej firmy i po zapłacie należy do Ciebie. Domena jest rejestrowana na Ciebie i to Ty za nią płacisz, więc zawsze masz nad nią pełną kontrolę.',
   },
   {
     pytanie: 'Co jeśli zrezygnuję z abonamentu Opieka?',
-    odpowiedz: 'Strona dalej jest Twoja. Przekażę Ci pliki strony i dostępy, żebyś mógł przenieść ją na własny hosting. [DO UZUPEŁNIENIA – okres wypowiedzenia i sposób przekazania]',
+    odpowiedz: 'Abonament działa jak subskrypcja, np. w serwisie streamingowym: płacisz z góry za kolejny miesiąc i możesz zrezygnować w dowolnym momencie. Po rezygnacji opiekuję się stroną do końca opłaconego okresu, a potem po prostu nie płacisz kolejnej raty. Przykład: abonament zaczyna się 10 stycznia, 10 lutego płacisz za kolejny miesiąc, a 20 lutego rezygnujesz – opiekuję się stroną do 10 marca i na tym koniec. Strona i domena nadal należą do Ciebie.',
   },
   {
     pytanie: 'Czy mogę sam coś zmienić na stronie?',
-    odpowiedz: 'Strony buduję tak, żeby były jak najszybsze, dlatego nie mają rozbudowanego panelu jak WordPress. Drobne zmiany (tekst, cena, zdjęcie) robię za Ciebie w abonamencie Opieka – do ok. 1 h w miesiącu. [DO UZUPEŁNIENIA – czy oferujesz samodzielną edycję, np. prosty panel]',
+    odpowiedz: 'Nie – i nie musisz. Strony buduję tak, żeby były jak najszybsze, dlatego nie mają panelu do samodzielnej edycji. Wystarczy, że napiszesz albo powiesz, co chcesz zmienić (tekst, cena, zdjęcie), a ja to zrobię. W abonamencie Opieka drobne zmiany do ok. 1 h w miesiącu są w cenie.',
   },
   {
     pytanie: 'Czy pracujesz tylko w Krakowie?',
@@ -254,7 +254,7 @@ export const kontakt = {
   branze: ['Sklep internetowy', 'Marka / produkt', 'Kurs, e-book, produkt cyfrowy', 'Beauty i zdrowie', 'Gastronomia', 'Usługi lokalne', 'Inna'],
   podziekowanie: {
     tytul: 'Dziękuję, wiadomość dotarła.',
-    tekst: 'Przeczytam ją jeszcze dziś. Oddzwonię w ciągu 24 h w dni robocze [DO POTWIERDZENIA].',
+    tekst: 'Oddzwonię w ciągu 12 h w dni robocze.',
   },
 };
 
