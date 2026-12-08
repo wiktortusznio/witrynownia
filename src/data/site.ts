@@ -22,7 +22,7 @@ export const site = {
 
   // false = strona ukryta przed Google (noindex). Zmień na true po podpięciu
   // domeny witrynownia.com (instrukcja w README.md).
-  indexable: false,
+  indexable: true,
 
   // Opinie klientów: włącz (true), gdy będziesz mieć prawdziwe opinie i wpiszesz je niżej.
   pokazOpinie: false,
