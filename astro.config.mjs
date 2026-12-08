@@ -13,6 +13,9 @@ export default defineConfig({
   base,
   trailingSlash: 'ignore',
   build: { assets: 'assets', inlineStylesheets: 'auto' },
-  integrations: [sitemap(), typografia()],
+  integrations: [
+    sitemap({ filter: (strona) => !/\/(404|dziekuje)\/?$/.test(strona) }),
+    typografia(),
+  ],
   devToolbar: { enabled: false },
 });

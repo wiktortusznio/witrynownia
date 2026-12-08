@@ -27,9 +27,10 @@ import { url } from '../lib/url';
     -webkit-backdrop-filter: blur(16px) saturate(1.4);
     border-radius: var(--r-pill);
     box-shadow: var(--sh-3);
-    transition: transform 500ms var(--ease-out), opacity 400ms;
+    transition: transform 500ms var(--ease-out), opacity 400ms, visibility 0s linear 500ms;
   }
-  :global(.js) .pasek-mobilny:not(.widoczny) { transform: translateY(140%); opacity: 0; pointer-events: none; }
+  :global(.js) .pasek-mobilny.widoczny { transition: transform 500ms var(--ease-out), opacity 400ms, visibility 0s; }
+  :global(.js) .pasek-mobilny:not(.widoczny) { transform: translateY(140%); opacity: 0; pointer-events: none; visibility: hidden; }
   .pasek-mobilny a {
     display: inline-flex;
     align-items: center;

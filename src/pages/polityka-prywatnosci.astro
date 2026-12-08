@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, polityka } from '../data/site';
+import { tekst } from '../lib/tekst';
+import { url } from '../lib/url';
+---
+<Base tytul="Polityka prywatności | Witrynownia" opis="Jak Witrynownia przetwarza dane osobowe z formularza kontaktowego. Strona nie używa plików cookie." sciezka="/polityka-prywatnosci/">
+  <div class="kontener strona-tekst">
+    <p class="etykieta">Dokumenty</p>
+    <h1>Polityka prywatności</h1>
+    <div class="proza">
+      <p class="meta">Ostatnia aktualizacja: {polityka.aktualizacja}</p>
+      <p>Tu krótko i po ludzku opisuję, co dzieje się z Twoimi danymi, gdy korzystasz z tej strony lub piszesz do mnie przez formularz.</p>
+
+      <h2>1. Kto jest administratorem danych</h2>
+      <p set:html={`Administratorem danych jest ${tekst(polityka.administrator)}. Kontakt: <a href="mailto:${site.email}">${site.email}</a>, tel. <a href="${site.telefonLink}">${site.telefon}</a>.`} />
+
+      <h2>2. Jakie dane zbieram i po co</h2>
+      <p>Gdy wysyłasz formularz kontaktowy, otrzymuję dane, które w nim wpiszesz: imię, nazwę firmy, branżę, numer telefonu, adres e-mail, wybrany pakiet, link do strony lub profilu oraz treść wiadomości.</p>
+      <p>Używam ich wyłącznie po to, żeby odpowiedzieć na Twoje zapytanie i przygotować ofertę. Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO) oraz działania przed zawarciem umowy na Twoje żądanie (art. 6 ust. 1 lit. b RODO).</p>
+      <p>Podanie danych jest dobrowolne, ale bez nich nie mogę odpowiedzieć na wiadomość.</p>
+
+      <h2>3. Komu przekazuję dane</h2>
+      <ul>
+        <li><strong>Web3Forms</strong> – usługa, która przekazuje wiadomość z formularza na mój adres e-mail.</li>
+        <li><strong>Dostawca poczty e-mail</strong>, na którą trafiają wiadomości <span set:html={tekst('[DO UZUPEŁNIENIA – nazwa dostawcy poczty]')} />.</li>
+        <li><strong>GitHub Pages</strong> (GitHub Inc.) – hosting strony. Jak każdy serwer, może zapisywać techniczne logi, np. adres IP.</li>
+      </ul>
+      <p>Niektóre z tych firm mają siedzibę poza Europejskim Obszarem Gospodarczym. Przekazanie danych odbywa się na podstawie standardowych klauzul umownych zatwierdzonych przez Komisję Europejską lub innych mechanizmów przewidzianych w RODO.</p>
+      <p>Nie sprzedaję danych i nie przekazuję ich nikomu w celach marketingowych.</p>
+
+      <h2>4. Jak długo przechowuję dane</h2>
+      <p set:html={tekst('Dane z zapytania przechowuję przez czas potrzebny do odpowiedzi i rozmów o współpracy, a jeśli podejmiemy współpracę – przez czas jej trwania i okres wymagany przepisami. [DO UZUPEŁNIENIA – konkretny okres, np. 12 miesięcy od ostatniego kontaktu]')} />
+
+      <h2>5. Twoje prawa</h2>
+      <p>Masz prawo do dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia oraz do cofnięcia zgody w dowolnym momencie (bez wpływu na wcześniejsze przetwarzanie). Wystarczy, że napiszesz na <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <p>Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).</p>
+
+      <h2>6. Pliki cookie i analityka</h2>
+      <p>Ta strona nie używa plików cookie ani narzędzi śledzących (np. Google Analytics). Dlatego nie widzisz banera z prośbą o zgodę. Czcionki są wczytywane z tego samego serwera co strona, bez łączenia się z Google.</p>
+
+      <h2>7. Zmiany</h2>
+      <p>Jeśli zmienię sposób przetwarzania danych (np. dodam analitykę), zaktualizuję tę stronę i datę na górze.</p>
+
+      <p><a href={url('/')}>← Wróć na stronę główną</a></p>
+    </div>
+  </div>
+</Base>

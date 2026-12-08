@@ -124,8 +124,9 @@ import { proces } from '../data/site';
   :global(.krok.aktywny) .krok-punkt { transform: scale(1.12); box-shadow: 0 0 0 6px rgb(43 63 224 / 0.25); }
 
   @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
-    :global(.js) .krok .krok-tresc { opacity: 0.4; transition: opacity 600ms var(--ease-out); }
-    :global(.js) .krok:global(.aktywny) .krok-tresc,
-    :global(.js) .krok:global(.zrobiony) .krok-tresc { opacity: 1; }
+    /* nieaktywne kroki: przygaszony nagłówek, ale z kontrastem zgodnym z WCAG */
+    :global(.js) .krok h3 { color: var(--on-dark-muted); transition: color 600ms var(--ease-out); }
+    :global(.js) .krok:global(.aktywny) h3,
+    :global(.js) .krok:global(.zrobiony) h3 { color: var(--on-dark); }
   }
 </style>

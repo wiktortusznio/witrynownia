@@ -22,6 +22,7 @@ export type Realizacja = {
   tlo: string;
   poswiata: string;
   ciemny: boolean;
+  pakiet: 'start' | 'sprzedaz' | 'firma'; // pakiet, który odpowiada takiej stronie
   opisKrotki: string;
   cel: string;
   wyzwanie: string;
@@ -47,6 +48,7 @@ export const realizacje: Realizacja[] = [
     tlo: '#0E0E13',
     poswiata: '#C8F23A',
     ciemny: true,
+    pakiet: 'sprzedaz',
     opisKrotki: 'Strona sprzedażowa lampy podświetlającej biurko. Jeden produkt, jedna decyzja: kup teraz.',
     cel: 'Marka sprzedająca jeden produkt – lampę LED za monitor – potrzebuje strony, która sama prowadzi klienta od pierwszego wrażenia do zakupu. Bez sklepu z dziesiątkami kategorii, bez rozpraszaczy.',
     wyzwanie: 'Produkt jest nowy i nikt go nie zna. Klient trafia z reklamy, ma kilka sekund uwagi i jedno pytanie w głowie: „czym to się różni od zwykłej taśmy LED za 50 zł?”. Strona musi na to odpowiedzieć, zanim klient zamknie kartę – i to uczciwie, bez wymyślonych liczników i opinii.',
@@ -82,6 +84,7 @@ export const realizacje: Realizacja[] = [
     tlo: '#EFE8DE',
     poswiata: '#2F4A3E',
     ciemny: false,
+    pakiet: 'firma',
     opisKrotki: 'Kameralny salon damsko-męski. Strona, która zamienia oglądanie w rezerwację wizyty.',
     cel: 'Salon fryzjerski potrzebuje strony, na której klientka w kilka sekund sprawdzi ceny, zobaczy efekty pracy i zarezerwuje wizytę – najczęściej z telefonu, w przerwie w pracy.',
     wyzwanie: 'Cenniki salonów to zwykle długie tabele, nieczytelne na telefonie. Do tego klientki boją się, że „na miejscu wyjdzie drożej”. Strona musi być ciepła i elegancka, ale przede wszystkim przejrzysta.',
@@ -117,6 +120,7 @@ export const realizacje: Realizacja[] = [
     tlo: '#1E1F22',
     poswiata: '#FFC400',
     ciemny: true,
+    pakiet: 'firma',
     opisKrotki: 'Firma remontowa, która zamiast „zadzwoń po wycenę” pokazuje orientacyjne koszty od razu.',
     cel: 'Firma remontowa chce dostawać mniej przypadkowych telefonów, a więcej konkretnych zapytań od osób, które znają już orientacyjny koszt i są gotowe rozmawiać.',
     wyzwanie: 'Klienci boją się remontów: ukrytych kosztów, przesuwanych terminów, ekipy, która znika. Strona firmy budowlanej musi rozwiać te obawy konkretami, a nie hasłami w stylu „profesjonalizm i jakość”.',

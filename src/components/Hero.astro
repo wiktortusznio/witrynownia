@@ -236,6 +236,11 @@ const pokazane = realizacje.filter((r) => r.rodzaj === 'koncepcyjny' || r.rodzaj
     @keyframes wejscie {
       from { opacity: 0; transform: translate3d(0, 16px, 0); }
     }
+    /* podtytuł bez zanikania – to zwykle największy element pierwszego ekranu (LCP) */
+    .hero-podtytul { animation-name: wejscie-lcp; }
+    @keyframes wejscie-lcp {
+      from { transform: translate3d(0, 16px, 0); }
+    }
     .wejscie-wizual { animation: wejscie-wizual 1.4s var(--ease-out) 650ms both; }
     @keyframes wejscie-wizual {
       from { opacity: 0; transform: translate3d(0, 48px, 0) scale(0.97); }

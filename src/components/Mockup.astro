@@ -68,7 +68,6 @@ const INTERWAL = 6500;
                   height={s.lap.height}
                   alt={i === 0 || tryb === 'karta' ? `Strona ${s.p.nazwa} na ekranie komputera` : ''}
                   loading={priorytet && i === 0 ? 'eager' : 'lazy'}
-                  fetchpriority={priorytet && i === 0 ? 'high' : undefined}
                   decoding="async"
                   sizes="(min-width: 1100px) 640px, 90vw"
                 />

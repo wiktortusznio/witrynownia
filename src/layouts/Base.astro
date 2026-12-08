@@ -5,6 +5,10 @@ import '@fontsource/instrument-serif/latin-400-italic.css';
 import '@fontsource/instrument-serif/latin-ext-400-italic.css';
 import '@fontsource-variable/geist/wght.css';
 import '../styles/global.css';
+// Najważniejsze pliki czcionek wczytujemy z wyprzedzeniem (szybsze pierwsze wyświetlenie).
+import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import geistLatinExt from '@fontsource-variable/geist/files/geist-latin-ext-wght-normal.woff2?url';
+import serifLatin from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
 
 import Header from '../components/Header.astro';
 import Stopka from '../components/Stopka.astro';
@@ -19,9 +23,10 @@ interface Props {
   ogObraz?: string;
   schema?: Record<string, unknown>[];
   bezPaska?: boolean;
+  noindex?: boolean;
 }
 
-const { tytul, opis, sciezka = '/', ogObraz = 'og.png', schema = [], bezPaska = false } = Astro.props;
+const { tytul, opis, sciezka = '/', ogObraz = 'og.png', schema = [], bezPaska = false, noindex = false } = Astro.props;
 const canonical = absUrl(sciezka, Astro.site);
 const og = absUrl(ogObraz, Astro.site);
 
@@ -59,9 +64,11 @@ const wszystkieSchema = [firma, ...schema];
     <title>{tytul}</title>
     <meta name="description" content={opis} />
     <link rel="canonical" href={canonical} />
-    {!site.indexable && <meta name="robots" content="noindex, nofollow" />}
+    {(!site.indexable || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#f6f5f1" />
     <meta name="author" content={site.osoba} />
+
+    {[geistLatin, geistLatinExt, serifLatin].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
 
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={url('favicon-32.png')} type="image/png" sizes="32x32" />

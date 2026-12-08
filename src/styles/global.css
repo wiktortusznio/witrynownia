@@ -389,3 +389,20 @@ mark.todo {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* --- Strony tekstowe (polityka prywatności itp.) ------------------------ */
+.strona-tekst { padding-top: calc(var(--naglowek-h) + clamp(2rem, 1rem + 3vw, 4rem)); padding-bottom: var(--sekcja); }
+.strona-tekst h1 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 1.8rem + 4vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.proza { max-width: 44rem; margin-top: 2.5rem; color: var(--ink-2); }
+.proza > * + * { margin-top: 1rem; }
+.proza h2 { font-size: 1.35rem; letter-spacing: -0.015em; color: var(--ink); margin-top: 2.5rem; }
+.proza ul { padding-left: 1.25rem; }
+.proza li + li { margin-top: 0.35rem; }
+.proza a { color: var(--accent); }
+.proza .meta { font-size: var(--t-sm); color: var(--muted); }
