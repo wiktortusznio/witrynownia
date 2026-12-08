@@ -164,6 +164,7 @@ function proces() {
   if (!sekcja) return;
   const kroki = $$('[data-krok]', sekcja);
   const linia = sekcja.querySelector<HTMLElement>('[data-proces-linia]');
+  const licznik = sekcja.querySelector<HTMLElement>('[data-proces-licznik]');
   let raf = 0;
   function licz() {
     raf = 0;
@@ -176,6 +177,7 @@ function proces() {
       k.classList.toggle('aktywny', i === aktywny);
       k.classList.toggle('zrobiony', i < aktywny);
     });
+    if (licznik) licznik.style.transform = `translateY(${(-Math.max(0, aktywny) * 100) / kroki.length}%)`;
     if (linia && kroki.length) {
       const pierwszy = kroki[0].getBoundingClientRect();
       const ostatni = kroki[kroki.length - 1].getBoundingClientRect();

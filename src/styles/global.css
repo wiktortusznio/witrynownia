@@ -50,7 +50,7 @@
   --s-7: 3rem;
   --s-8: 4rem;
   --s-9: 6rem;
-  --sekcja: clamp(5rem, 3.5rem + 6vw, 9.5rem);
+  --sekcja: clamp(4.5rem, 3rem + 4.5vw, 7.5rem);
   --kontener: 1240px;
   --margines: clamp(1.25rem, 0.6rem + 3vw, 3rem);
 
@@ -301,7 +301,7 @@ mark.todo {
 .btn--jasny:hover { --btn-bg: var(--accent-soft); }
 .btn--duzy { min-height: 58px; padding-inline: 1.85rem; font-size: 1rem; }
 
-.btn .strzalka {
+.strzalka {
   position: relative;
   display: inline-block;
   width: 1em;
@@ -309,14 +309,14 @@ mark.todo {
   overflow: hidden;
   flex-shrink: 0;
 }
-.btn .strzalka svg {
+.strzalka svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   transition: transform var(--t-med) var(--ease-out);
 }
-.btn .strzalka svg + svg { transform: translateX(-130%); }
+.strzalka svg + svg { transform: translateX(-130%); }
 .btn:hover .strzalka svg:first-child,
 .btn:focus-visible .strzalka svg:first-child { transform: translateX(130%); }
 .btn:hover .strzalka svg + svg,

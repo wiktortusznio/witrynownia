@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import typografia from './src/integrations/typografia.mjs';
 
 // SITE i BASE_PATH ustawia workflow GitHub Pages (.github/workflows/deploy.yml).
 // Lokalnie (i po podpięciu własnej domeny) strona działa pod "/".
@@ -12,6 +13,6 @@ export default defineConfig({
   base,
   trailingSlash: 'ignore',
   build: { assets: 'assets', inlineStylesheets: 'auto' },
-  integrations: [sitemap()],
+  integrations: [sitemap(), typografia()],
   devToolbar: { enabled: false },
 });

@@ -16,7 +16,7 @@ const rok = new Date().getFullYear();
         <ul>
           <li><a href={site.telefonLink}>{site.telefon}</a></li>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li>{site.miasto} · {site.obszar.toLowerCase()}</li>
+          <li>{site.miasto} · {site.obszarKrotki}</li>
         </ul>
       </div>
       <div class="stopka-kol">
@@ -78,6 +78,7 @@ const rok = new Date().getFullYear();
     -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 22%, transparent);
     user-select: none;
     white-space: nowrap;
+    padding-bottom: 0.14em;
   }
   .stopka-dol {
     display: flex;

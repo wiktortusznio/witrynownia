@@ -14,6 +14,7 @@ export const site = {
   rola: 'Projektuję i tworzę strony internetowe',
   miasto: 'Kraków',
   obszar: 'Zdalnie w całej Polsce',
+  obszarKrotki: 'zdalnie w całej Polsce',
 
   telefon: '795 765 661',
   telefonLink: 'tel:+48795765661',

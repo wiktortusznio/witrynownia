@@ -1,0 +1,95 @@
+---
+import { problemy } from '../data/site';
+---
+<section class="sekcja problemy" aria-labelledby="problemy-tytul">
+  <div class="kontener">
+    <div class="naglowek-sekcji naglowek-sekcji--rzad">
+      <div>
+        <p class="etykieta" data-reveal>Problem → rozwiązanie</p>
+        <h2 id="problemy-tytul" class="tytul-sekcji" data-reveal style="--d:1">{problemy.naglowek}</h2>
+      </div>
+      <p class="wstep" data-reveal style="--d:2">{problemy.wstep}</p>
+    </div>
+
+    <ol class="karty">
+      {problemy.karty.map((k, i) => (
+        <li class="karta" data-reveal style={`--d:${i}`}>
+          <div class="karta-problem">
+            <span class="nr">0{i + 1}</span>
+            <p class="problem">„{k.problem}”</p>
+          </div>
+          <div class="karta-odp">
+            <p class="odp-etykieta">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              Jak to rozwiązuję
+            </p>
+            <p>{k.odpowiedz}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .karty {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 900px) {
+    .karty { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; gap: 0 1.25rem; }
+    .karty .karta { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+  }
+  .karta {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--sh-1);
+    overflow: hidden;
+    transition: box-shadow var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .karta:hover { box-shadow: var(--sh-3); transform: translateY(-4px); }
+  }
+  .karta-problem {
+    position: relative;
+    padding: 1.75rem 1.75rem 2rem;
+    background:
+      repeating-linear-gradient(-45deg, transparent 0 9px, rgb(22 22 26 / 0.035) 9px 10px),
+      var(--bg-2);
+    border-bottom: 1px dashed var(--line);
+    flex: 1;
+  }
+  .nr {
+    display: block;
+    font-size: var(--t-xs);
+    font-weight: 560;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 1.5rem;
+  }
+  .problem {
+    font-family: var(--f-display);
+    font-size: clamp(1.65rem, 1.3rem + 1.1vw, 2.15rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .karta-odp { padding: 1.5rem 1.75rem 1.85rem; }
+  .karta-odp p:last-child { color: var(--ink-2); font-size: var(--t-sm); line-height: 1.6; }
+  .odp-etykieta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+</style>

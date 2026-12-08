@@ -1,0 +1,54 @@
+---
+import { zastosowania } from '../data/site';
+---
+<section class="marquee" aria-label="Dla kogo robię strony">
+  <p class="sr-only">Dla kogo: {zastosowania.join(', ')}.</p>
+  <div class="tasma" aria-hidden="true">
+    {[0, 1].map(() => (
+      <ul>
+        {zastosowania.map((z) => (
+          <li>
+            <span>{z}</span>
+            <svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8Z" fill="currentColor" /></svg>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</section>
+
+<style>
+  .marquee {
+    border-block: 1px solid var(--line);
+    background: var(--surface);
+    overflow: hidden;
+    padding-block: clamp(1.1rem, 0.8rem + 1vw, 1.6rem);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .tasma { display: flex; width: max-content; }
+  ul { display: flex; list-style: none; padding: 0; flex-shrink: 0; }
+  li {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 1rem + 1.2vw, 2.25rem);
+    padding-right: clamp(1.25rem, 1rem + 1.2vw, 2.25rem);
+    font-family: var(--f-display);
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  li:nth-child(even) span { font-style: italic; color: var(--muted); }
+  svg { color: var(--accent); flex-shrink: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tasma { animation: tasma 48s linear infinite; }
+    .marquee:hover .tasma { animation-play-state: paused; }
+  }
+  @keyframes tasma { to { transform: translate3d(-50%, 0, 0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .tasma { flex-wrap: wrap; width: auto; justify-content: center; }
+    .tasma ul + ul { display: none; }
+    ul { flex-wrap: wrap; justify-content: center; }
+  }
+</style>

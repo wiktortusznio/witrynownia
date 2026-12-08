@@ -1,0 +1,188 @@
+---
+import Ikona from './Ikona.astro';
+import Strzalka from './Strzalka.astro';
+import { pakiety, opieka, cennik, site } from '../data/site';
+import { zl } from '../lib/format';
+import { url } from '../lib/url';
+const [przed, po] = cennik.podpowiedz.split('Zadzwoń');
+const linkPakietu = (id: string) => url(`/?pakiet=${id}#kontakt`);
+---
+<section id="oferta" class="sekcja cennik" aria-labelledby="cennik-tytul">
+  <div class="kontener">
+    <div class="naglowek-sekcji naglowek-sekcji--rzad">
+      <div>
+        <p class="etykieta" data-reveal>Oferta i cennik</p>
+        <h2 id="cennik-tytul" class="tytul-sekcji" data-reveal style="--d:1">Jasne ceny. <em>Bez gwiazdek.</em></h2>
+      </div>
+      <p class="wstep" data-reveal style="--d:2">{cennik.wstep}</p>
+    </div>
+
+    <ul class="pakiety">
+      {pakiety.map((p, i) => (
+        <li class:list={['pakiet', { 'pakiet--polecany': p.polecany }]} data-reveal style={`--d:${i}`}>
+          <div class="pakiet-gora">
+            <h3 class="pakiet-nazwa">{p.nazwa}</h3>
+            {p.polecany && <span class="odznaka">Polecany</span>}
+          </div>
+          <p class="cena"><span class="kwota">{zl(p.cena)}</span><span class="cena-dop">jednorazowo</span></p>
+          <p class="dla">{p.dla}</p>
+          <div class="cechy">
+            {p.wstep && <p class="cechy-wstep">{p.wstep}</p>}
+            <ul>
+              {p.cechy.map((c) => <li><Ikona nazwa="check" rozmiar={18} />{c}</li>)}
+            </ul>
+          </div>
+          <a
+            href={linkPakietu(p.id)}
+            class:list={['btn', p.polecany ? 'btn--glowny' : 'btn--obrys', 'pakiet-btn']}
+            data-pakiet={p.id}
+            data-magnes
+          >
+            Wybieram {p.nazwa}<Strzalka />
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="opieka" data-reveal>
+      <div class="opieka-lewa">
+        <div class="pakiet-gora">
+          <h3 class="pakiet-nazwa">{opieka.nazwa}</h3>
+          <span class="odznaka odznaka--jasna">Abonament</span>
+        </div>
+        <p class="cena"><span class="kwota">{zl(opieka.cena)}</span><span class="cena-dop">/ {opieka.okres}</span></p>
+        <p class="dla">{opieka.opis}</p>
+      </div>
+      <ul class="opieka-cechy">
+        {opieka.cechy.map((c) => <li><Ikona nazwa="check" rozmiar={18} />{c}</li>)}
+      </ul>
+      <a href={linkPakietu(opieka.id)} class="btn btn--obrys opieka-btn" data-pakiet={opieka.id} data-magnes>Zapytaj o Opiekę<Strzalka /></a>
+    </div>
+
+    <div class="pod-cennikiem" data-reveal>
+      <p class="vat">{site.vatInfo} {site.rachunek}</p>
+      <p class="podpowiedz">{przed}<a href={site.telefonLink}>Zadzwoń</a>{po}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pakiety {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    align-items: stretch;
+  }
+  @media (min-width: 1000px) {
+    .pakiety { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  }
+
+  .pakiet {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+    box-shadow: var(--sh-1);
+  }
+  .pakiet--polecany {
+    background: var(--ink);
+    color: var(--on-dark);
+    border-color: var(--ink);
+    box-shadow: var(--sh-4);
+    color-scheme: dark;
+  }
+  @media (min-width: 1000px) {
+    .pakiet--polecany { transform: translateY(-14px); margin-bottom: -14px; }
+    :global(.js) .pakiet--polecany[data-reveal]:global(.widoczny) { transform: translateY(-14px); }
+  }
+  .pakiet--polecany::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(ellipse 80% 50% at 80% 0%, rgb(43 63 224 / 0.45), transparent 70%);
+    pointer-events: none;
+  }
+  .pakiet > * { position: relative; }
+
+  .pakiet-gora { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .pakiet-nazwa { font-size: var(--t-sm); font-weight: 650; letter-spacing: 0.12em; }
+  .odznaka {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.32rem 0.7rem;
+    border-radius: var(--r-pill);
+    background: var(--accent);
+    color: #fff;
+  }
+  .odznaka--jasna { background: var(--accent-soft); color: var(--accent); }
+
+  .cena { display: flex; align-items: baseline; gap: 0.6rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .kwota {
+    font-family: var(--f-display);
+    font-size: clamp(3rem, 2.4rem + 2vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: lining-nums;
+  }
+  .cena-dop { font-size: var(--t-sm); color: var(--muted); }
+  .pakiet--polecany .cena-dop,
+  .pakiet--polecany .dla,
+  .pakiet--polecany .cechy-wstep { color: var(--on-dark-muted); }
+  .dla { margin-top: 0.75rem; font-size: var(--t-sm); color: var(--muted); min-height: 3.2em; }
+
+  .cechy { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); flex: 1; }
+  .pakiet--polecany .cechy { border-color: var(--line-dark); }
+  .cechy-wstep { font-size: var(--t-xs); font-weight: 560; color: var(--muted); margin-bottom: 0.75rem; }
+  .cechy ul,
+  .opieka-cechy { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+  .cechy li,
+  .opieka-cechy li { display: flex; gap: 0.6rem; font-size: var(--t-sm); line-height: 1.45; }
+  .cechy :global(.ikona),
+  .opieka-cechy :global(.ikona) { flex-shrink: 0; color: var(--accent); margin-top: 0.1em; }
+  .pakiet--polecany .cechy :global(.ikona) { color: var(--accent-on-dark); }
+
+  .pakiet-btn { margin-top: 2rem; width: 100%; }
+  .pakiet--polecany .btn--glowny { box-shadow: 0 10px 30px -10px rgb(43 63 224 / 0.9); }
+
+  /* --- Opieka ------------------------------------------------------------- */
+  .opieka {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    background:
+      repeating-linear-gradient(-45deg, transparent 0 11px, rgb(22 22 26 / 0.03) 11px 12px),
+      var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+  }
+  .opieka .pakiet-gora { justify-content: flex-start; }
+  .opieka .cena { margin-top: 1rem; }
+  .opieka .kwota { font-size: clamp(2.5rem, 2rem + 1.5vw, 3.25rem); }
+  .opieka .dla { min-height: 0; }
+  @media (min-width: 1000px) {
+    .opieka { grid-template-columns: 1fr 1.3fr auto; gap: 3rem; }
+    .opieka-cechy { grid-template-columns: 1fr 1fr; }
+  }
+
+  .pod-cennikiem {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    font-size: var(--t-sm);
+  }
+  .vat { color: var(--muted); }
+  .podpowiedz { font-weight: 500; }
+  .podpowiedz a { color: var(--accent); font-weight: 600; }
+</style>
