@@ -31,6 +31,7 @@ To samo dla `hairly-…` i `pion-…`.
 ```bash
 npm run zrzuty
 ```
+Tylko jeden projekt: `ZRZUTY_TYLKO=pion npm run zrzuty`
 (potrzebny Playwright: `npx playwright install chromium`)
 
 ### Jak zrobić zrzut ręcznie w Chrome (gdy skrypt nie działa)
