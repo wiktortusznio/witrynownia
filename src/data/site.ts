@@ -29,7 +29,7 @@ export const site = {
 
   // Klucz Web3Forms (https://web3forms.com – darmowy). Pusty = tryb demo:
   // formularz niczego nie wysyła, tylko pokazuje komunikat z numerem telefonu.
-  web3formsKey: '',
+  web3formsKey: '1d6dada2-ae9b-4973-aa9e-3c26db254135',
 
   odpowiedz: 'Oddzwonię w ciągu 12 h w dni robocze',
   vatInfo: 'Ceny końcowe – nie doliczam VAT.',
