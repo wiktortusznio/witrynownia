@@ -2,6 +2,7 @@
 import Witryna from './Witryna.astro';
 import Przycisk from './Przycisk.astro';
 import { realizacje, etykietaTypu, type Realizacja } from '../data/realizacje';
+import { sections } from '../data/site';
 
 interface Props {
   lista?: Realizacja[]; // na podstronach: wybrane realizacje
@@ -15,6 +16,8 @@ const {
   wstep = 'Trzy projekty koncepcyjne dla różnych branż: sklep z jednym produktem, salon i firma usługowa. Każdy możesz otworzyć na żywo i przeklikać na telefonie.',
   id = 'realizacje',
 } = Astro.props;
+// odręczne dopiski tylko na stronie głównej (2–3 sztuki, nie więcej)
+const notatki = sections.notatki && !Astro.props.lista;
 ---
 <section id={id} class="sekcja realizacje" aria-labelledby={`${id}-tytul`}>
   <div class="kontener">
@@ -30,7 +33,19 @@ const {
       {lista.map((r, i) => (
         <li class:list={['karta', { 'karta--odwrocona': i % 2 === 1 }]} data-reveal>
           <div class="karta-wizual">
+            {notatki && r.notatka?.gdzie === 'ekran' && (
+              <p class="notatka notatka--ekran">
+                <span>{r.notatka.tekst}</span>
+                <svg viewBox="0 0 40 44" width="34" height="38" fill="none" aria-hidden="true"><path d="M30 3c-9 4-17 12-19 25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /><path d="M5.5 22.5 11 30l6.5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </p>
+            )}
             <Witryna r={r} />
+            {notatki && r.notatka?.gdzie === 'telefon' && (
+              <p class="notatka notatka--telefon">
+                <svg viewBox="0 0 40 44" width="34" height="38" fill="none" aria-hidden="true"><path d="M8 40c9-3 18-12 21-28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /><path d="M22.5 16.5 29 9l4.5 8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>{r.notatka.tekst}</span>
+              </p>
+            )}
           </div>
 
           <div class="karta-tresc">
@@ -73,6 +88,34 @@ const {
     .karta--odwrocona .karta-wizual { order: 2; }
   }
   .karta-wizual { padding-top: 6px; }
+
+  /* Markiza jako interakcja: przy najechaniu na kartę daszek „opada” o kilka pikseli,
+     a witryna lekko się podnosi. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .karta-wizual :global(.witryna) { transition: transform 520ms var(--ease-out); }
+    .karta:hover .karta-wizual :global(.witryna) { transform: translateY(-5px); }
+    .karta:hover .karta-wizual :global(.witryna-markiza) { transform: scaleY(1.22); }
+  }
+
+  /* Odręczne dopiski projektanta */
+  .notatka {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 0.2rem;
+    font-size: var(--t-sm);
+    font-weight: 500;
+    color: var(--morela-ink);
+    line-height: 1.2;
+    pointer-events: none;
+  }
+  .notatka span { transform: rotate(-3deg); max-width: 15rem; text-align: right; }
+  .notatka svg { flex-shrink: 0; color: var(--morela-ink); }
+  .notatka--ekran { margin: 0 12% -0.4rem auto; }
+  .notatka--ekran svg { transform: translateY(6px); }
+  .notatka--telefon { align-items: flex-start; margin: 1.6rem 0 0 auto; }
+  .notatka--telefon svg { transform: translateY(-14px); }
+  .notatka--telefon span { margin-top: 0.4rem; }
 
   .znaczniki { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
   .znacznik {

@@ -56,6 +56,13 @@ export const sections = {
   problemy: false, // stara sekcja „Znasz to?” z wersji 1
   pasekBranz: false, // stary przewijany pasek branż z wersji 1
 
+  // Wersja 2.1 – interakcje i „ręczna robota”
+  kreator: true, // mini-kreator „Który pakiet dla mnie?” (3 pytania)
+  cenaZOpieka: true, // przełącznik w cenniku „Jednorazowo / Z Opieką na 12 miesięcy”
+  widokTelefonu: true, // przełącznik „Komputer / Telefon” przy realizacjach
+  notatki: true, // odręczne dopiski projektanta przy realizacjach
+  podpis: true, // odręczny podpis „Wiktor” w sekcji O mnie
+
   // Podstrony
   landingPage: true, // /landing-page/
   stronaFirmowa: true, // /strona-firmowa/

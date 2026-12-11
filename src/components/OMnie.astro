@@ -1,5 +1,6 @@
 ---
-import { oMnie, site } from '../data/site';
+import Podpis from './Podpis.astro';
+import { oMnie, site, sections } from '../data/site';
 import { zdjecie } from '../lib/zdjecia';
 const foto = await zdjecie(oMnie.zdjecie);
 ---
@@ -33,11 +34,13 @@ const foto = await zdjecie(oMnie.zdjecie);
         <p>„{oMnie.cytat}”</p>
         <footer>Zasada, którą sprawdzam każdą stronę</footer>
       </blockquote>
+      {sections.podpis && <div class="podpis-miejsce"><Podpis /></div>}
     </div>
   </div>
 </section>
 
 <style>
+  .podpis-miejsce { margin-top: 1.25rem; }
   .uklad { display: grid; gap: clamp(2.5rem, 2rem + 3vw, 4rem); align-items: center; }
   @media (min-width: 960px) { .uklad { grid-template-columns: 0.85fr 1fr; gap: clamp(3rem, 7vw, 7rem); } }
 
