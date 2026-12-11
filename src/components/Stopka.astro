@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
-import { site, nawigacja, stopka } from '../data/site';
+import { site, stopka } from '../data/site';
+import { menu, podmenuOferty } from '../lib/menu';
 import { url } from '../lib/url';
 const rok = new Date().getFullYear();
 ---
@@ -19,16 +20,23 @@ const rok = new Date().getFullYear();
           <li>{site.miasto} · {site.obszarKrotki}</li>
         </ul>
       </div>
-      <div class="stopka-kol">
+      {podmenuOferty.length > 0 && (
+        <div class="stopka-kol">
+          <h2>Oferta</h2>
+          <ul>
+            {podmenuOferty.map((n) => <li><a href={url(n.href)}>{n.etykieta}</a></li>)}
+            <li><a href={url('/#oferta')}>Cennik</a></li>
+          </ul>
+        </div>
+      )}
+      <nav class="stopka-kol" id="stopka-nawigacja" aria-label="Strona">
         <h2>Strona</h2>
         <ul>
-          {nawigacja.map((n) => <li><a href={url(n.href)}>{n.etykieta}</a></li>)}
+          {menu.map((n) => <li><a href={url(n.href)}>{n.etykieta}</a></li>)}
           <li><a href={url('/#kontakt')}>Kontakt</a></li>
         </ul>
-      </div>
+      </nav>
     </div>
-
-    <p class="stopka-znak" aria-hidden="true">Witrynownia</p>
 
     <div class="stopka-dol">
       <p>© {rok} {site.marka} · {site.osoba} · {site.miasto}</p>
@@ -51,7 +59,7 @@ const rok = new Date().getFullYear();
     gap: 2.5rem;
   }
   @media (min-width: 800px) {
-    .stopka-gora { grid-template-columns: 1.6fr 1fr 1fr; gap: 3rem; }
+    .stopka-gora { grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 3rem; }
   }
   .stopka-logo { display: inline-flex; text-decoration: none; }
   .stopka-marka p { margin-top: 1rem; color: var(--muted); max-width: 24rem; font-size: var(--t-sm); }
@@ -67,20 +75,8 @@ const rok = new Date().getFullYear();
   .stopka-kol a { text-decoration: none; display: inline-block; padding: 0.2rem 0; }
   .stopka-kol a:hover { color: var(--accent); text-decoration: underline; }
 
-  .stopka-znak {
-    font-family: var(--f-display);
-    font-size: clamp(4rem, 17.5vw, 17rem);
-    line-height: 0.8;
-    letter-spacing: -0.035em;
-    text-align: center;
-    margin: clamp(3rem, 2rem + 4vw, 5rem) 0 0;
-    color: transparent;
-    -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 22%, transparent);
-    user-select: none;
-    white-space: nowrap;
-    padding-bottom: 0.14em;
-  }
   .stopka-dol {
+    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem) !important;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;

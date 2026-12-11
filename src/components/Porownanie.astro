@@ -1,0 +1,104 @@
+---
+// „Standard Witrynowni” – co jest u mnie w standardzie, a na co uważać przy wyborze
+// wykonawcy. Bez nazw firm. Włączany: sections.porownanie.
+import Ikona from './Ikona.astro';
+import { porownanie } from '../data/site';
+const [lewa, prawa] = porownanie.kolumny;
+---
+<section id="standard" class="sekcja porownanie" aria-labelledby="porownanie-tytul">
+  <div class="kontener">
+    <div class="naglowek-sekcji naglowek-sekcji--rzad">
+      <div>
+        <p class="etykieta" data-reveal>Przed wyborem wykonawcy</p>
+        <h2 id="porownanie-tytul" class="tytul-sekcji" data-reveal style="--d:1">{porownanie.naglowek}</h2>
+      </div>
+      <p class="wstep" data-reveal style="--d:2">{porownanie.wstep}</p>
+    </div>
+
+    <div class="ramka" data-reveal>
+      <table class="tabela">
+        <caption class="sr-only">{porownanie.naglowek}: {lewa} oraz {prawa.toLowerCase()}</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="kol-u-mnie"><span class="naglowek-kol"><Ikona nazwa="check" rozmiar={18} />{lewa}</span></th>
+            <th scope="col" class="kol-uwaga"><span class="naglowek-kol"><Ikona nazwa="uwaga" rozmiar={18} />{prawa}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {porownanie.wiersze.map(([u, w]) => (
+            <tr>
+              <td class="kol-u-mnie" data-etykieta={lewa}><Ikona nazwa="check" rozmiar={18} class="znak-ok" /><span>{u}</span></td>
+              <td class="kol-uwaga" data-etykieta={prawa}><Ikona nazwa="uwaga" rozmiar={18} class="znak-uwaga" /><span>{w}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="wlasnosc" data-reveal>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M7 10V7.5a5 5 0 0 1 10 0V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /><rect x="4.5" y="10" width="15" height="10.5" rx="2" stroke="currentColor" stroke-width="1.7" /><path d="M12 14v2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+      <span>{porownanie.wlasnosc}</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .ramka {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: var(--sh-1);
+  }
+  .tabela { width: 100%; border-collapse: collapse; }
+  th,
+  td { text-align: left; vertical-align: top; padding: 1rem 1.4rem; }
+  thead th {
+    font-family: var(--f-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    border-bottom: 1px solid var(--line);
+  }
+  .naglowek-kol { display: inline-flex; align-items: center; gap: 0.5rem; }
+  thead .kol-u-mnie { background: var(--accent-soft); color: var(--ink); }
+  thead .kol-u-mnie :global(.ikona) { color: var(--accent); }
+  thead .kol-uwaga { background: var(--bg-2); color: var(--ink-2); }
+  thead .kol-uwaga :global(.ikona) { color: var(--morela-ink); }
+  tbody tr + tr td { border-top: 1px solid var(--line-soft); }
+  td { font-size: var(--t-sm); }
+  td :global(.ikona) { display: inline-block; vertical-align: -0.25em; margin-right: 0.55rem; flex-shrink: 0; }
+  .kol-u-mnie { width: 50%; font-weight: 600; color: var(--ink); }
+  .kol-uwaga { color: var(--muted); border-left: 1px solid var(--line-soft); }
+  td :global(.znak-ok) { color: var(--accent); }
+  td :global(.znak-uwaga) { color: var(--morela-ink); }
+
+  /* telefon: każdy wiersz jako para */
+  @media (max-width: 699px) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .tabela,
+    tbody,
+    tr,
+    td, .kol-u-mnie { display: block; width: 100%; }
+    tr { padding: 0.9rem 1.1rem; }
+    tbody tr + tr { border-top: 1px solid var(--line); }
+    tbody tr + tr td { border-top: 0; }
+    td, .kol-u-mnie { display: flex; width: 100%; padding: 0.3rem 0; border-left: 0 !important; }
+    td :global(.ikona) { margin-top: 0.15em; }
+    .kol-uwaga { font-size: var(--t-xs); }
+    .kol-uwaga::before { content: 'Uwaga: '; font-weight: 600; margin-right: 0.25rem; color: var(--ink-2); order: 1; display: none; }
+  }
+
+  .wlasnosc {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--r-md);
+    background: var(--ink);
+    color: var(--on-dark);
+    font-weight: 600;
+  }
+  .wlasnosc svg { color: var(--accent-on-dark); flex-shrink: 0; }
+</style>

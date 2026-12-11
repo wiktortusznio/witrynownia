@@ -1,9 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Mockup from '../../components/Mockup.astro';
+import Witryna from '../../components/Witryna.astro';
 import Przycisk from '../../components/Przycisk.astro';
 import Ikona from '../../components/Ikona.astro';
-import { realizacje, etykietaRodzaju, type Realizacja } from '../../data/realizacje';
+import { realizacje, etykietaTypu, type Realizacja } from '../../data/realizacje';
 import { pakiety, site } from '../../data/site';
 import { zrzuty } from '../../lib/zdjecia';
 import { url, absUrl } from '../../lib/url';
@@ -21,9 +21,9 @@ const { r, nastepna } = Astro.props;
 const z = await zrzuty(r.klucz);
 const pakiet = pakiety.find((p) => p.id === r.pakiet);
 const sciezka = `/realizacje/${r.slug}/`;
-const koncepcyjny = r.rodzaj === 'koncepcyjny';
+const koncepcyjny = r.typ === 'koncepcja';
 
-const tytul = `${r.nazwa} – ${r.typ.toLowerCase()} | Realizacje Witrynowni`;
+const tytul = `${r.nazwa} – ${r.rodzajStrony.toLowerCase()} | Realizacje Witrynowni`;
 const opis = `${r.opisKrotki} ${koncepcyjny ? 'Projekt koncepcyjny Witrynowni' : 'Realizacja Witrynowni'}: zobacz cel, rozwiązania i zrzuty ekranu.`;
 
 const okruszki = {
@@ -47,11 +47,11 @@ const okruszki = {
         </ol>
       </nav>
       <p class="znaczniki wejscie" style="--d:0">
-        <span class="znacznik znacznik--rodzaj">{etykietaRodzaju(r)}</span>
+        <span class="znacznik znacznik--rodzaj">{etykietaTypu(r)}</span>
         <span class="znacznik">{r.branza}</span>
       </p>
       <h1 class="tytul wejscie" style="--d:1">{r.nazwa}</h1>
-      <p class="lead wejscie" style="--d:2">{r.typ}. {r.opisKrotki}</p>
+      <p class="lead wejscie" style="--d:2">{r.rodzajStrony}. {r.opisKrotki}</p>
       {koncepcyjny && (
         <p class="uwaga wejscie" style="--d:3">
           To projekt koncepcyjny dla fikcyjnej marki – pokazuje, jak może wyglądać strona Twojej firmy. Dane kontaktowe na tej stronie są przykładowe.
@@ -67,15 +67,15 @@ const okruszki = {
     </header>
 
     <div class="kontener">
-      <div class:list={['scena', 'wejscie-wizual', { ciemny: r.ciemny }]} style={`--tlo:${r.tlo};--poswiata:${r.poswiata}`}>
-        <div class="scena-mockup"><Mockup projekty={[r]} tryb="karta" priorytet /></div>
+      <div class="scena">
+        <div class="scena-mockup"><Witryna r={r} priorytet /></div>
       </div>
 
       <dl class="fakty" data-reveal>
         <div><dt>Branża</dt><dd>{r.branza}</dd></div>
-        <div><dt>Rodzaj strony</dt><dd>{r.typ}</dd></div>
+        <div><dt>Rodzaj strony</dt><dd>{r.rodzajStrony}</dd></div>
         {pakiet && <div><dt>Pasujący pakiet</dt><dd>{pakiet.nazwa} · {pakiet.cenaOd && 'od '}{zl(pakiet.cena)}</dd></div>}
-        <div><dt>Status</dt><dd>{etykietaRodzaju(r)}</dd></div>
+        <div><dt>Status</dt><dd>{etykietaTypu(r)}</dd></div>
       </dl>
     </div>
 
@@ -168,7 +168,7 @@ const okruszki = {
       <a href={url(`/realizacje/${nastepna.slug}/`)}>
         <span class="nastepna-et">Następny projekt</span>
         <span class="nastepna-nazwa">{nastepna.nazwa}</span>
-        <span class="nastepna-typ">{nastepna.typ}</span>
+        <span class="nastepna-typ">{nastepna.rodzajStrony}</span>
         <Ikona nazwa="strzalkaUkos" rozmiar={40} class="nastepna-ikona" />
       </a>
     </nav>
@@ -177,27 +177,20 @@ const okruszki = {
 
 <style>
   .naglowek { padding-top: calc(var(--naglowek-h) + clamp(1.5rem, 1rem + 2vw, 3rem)); padding-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
-  .okruszki ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; font-size: var(--t-xs); color: var(--muted); margin-bottom: 2rem; }
-  .okruszki li + li::before { content: '/'; margin-right: 0.4rem; opacity: 0.5; }
-  .okruszki a { color: inherit; text-decoration: none; }
-  .okruszki a:hover { color: var(--ink); text-decoration: underline; }
-  .okruszki [aria-current] { color: var(--ink); }
 
+  .okruszki { margin-bottom: 1.75rem; }
   .znaczniki { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
   .znacznik { font-size: 0.75rem; font-weight: 560; padding: 0.3rem 0.65rem; border-radius: var(--r-pill); border: 1px solid var(--line); color: var(--muted); }
-  .znacznik--rodzaj { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
-  .tytul { font-family: var(--f-display); font-weight: 400; font-size: clamp(3.2rem, 2rem + 5.5vw, 7rem); line-height: 0.95; letter-spacing: -0.025em; }
+  .znacznik--rodzaj { background: var(--morela-soft); border-color: transparent; color: var(--morela-ink); }
+  .tytul { font-size: clamp(2.6rem, 1.8rem + 4vw, 5rem); line-height: 1; letter-spacing: -0.04em; }
   .lead { margin-top: 1.25rem; font-size: var(--t-lg); color: var(--ink-2); max-width: 42rem; }
   .uwaga { margin-top: 1rem; font-size: var(--t-sm); color: var(--muted); max-width: 42rem; padding-left: 1rem; border-left: 2px solid var(--line); }
   .akcje { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 
   .scena {
     border-radius: var(--r-xl);
-    background:
-      radial-gradient(ellipse 60% 60% at 50% 20%, color-mix(in srgb, var(--poswiata) 24%, transparent), transparent 70%),
-      var(--tlo);
-    padding: clamp(2rem, 1rem + 5vw, 5.5rem) clamp(1rem, 0.5rem + 5vw, 7rem) clamp(1.5rem, 1rem + 3vw, 4rem);
-    box-shadow: var(--sh-3);
+    background: var(--bg-2);
+    padding: clamp(2rem, 1rem + 4vw, 4.5rem) clamp(1rem, 0.5rem + 5vw, 7rem) clamp(2rem, 1rem + 3vw, 4rem);
   }
   .scena-mockup { max-width: 980px; margin-inline: auto; }
 
@@ -210,7 +203,7 @@ const okruszki = {
   .opis { display: grid; gap: 3rem; }
   .blok { display: grid; gap: 1rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
   @media (min-width: 900px) { .blok { grid-template-columns: 1fr 2fr; gap: 3rem; } }
-  .blok-tytul { font-family: var(--f-display); font-weight: 400; font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem); line-height: 1; letter-spacing: -0.015em; }
+  .blok-tytul { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); line-height: 1.05; letter-spacing: -0.03em; }
   .blok p { font-size: var(--t-lg); color: var(--ink-2); max-width: 42rem; }
   .rozwiazanie { list-style: none; padding: 0; display: grid; gap: 1rem; font-size: var(--t-lg); color: var(--ink-2); }
   .rozwiazanie li { display: flex; gap: 0.75rem; }
@@ -266,7 +259,7 @@ const okruszki = {
   .nastepna { padding-block: clamp(3rem, 2rem + 4vw, 6rem); }
   .nastepna a { position: relative; display: grid; gap: 0.35rem; text-decoration: none; padding: 2rem 0; border-bottom: 1px solid var(--line); }
   .nastepna-et { font-size: var(--t-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-  .nastepna-nazwa { font-family: var(--f-display); font-size: clamp(2.8rem, 1.8rem + 4vw, 6rem); line-height: 1; letter-spacing: -0.025em; transition: color var(--t-med); }
+  .nastepna-nazwa { font-family: var(--f-display); font-weight: 750; font-size: clamp(2.2rem, 1.5rem + 3.5vw, 4.5rem); line-height: 1; letter-spacing: -0.04em; transition: color var(--t-med); }
   .nastepna-typ { color: var(--muted); }
   .nastepna a:hover .nastepna-nazwa { color: var(--accent); }
   .nastepna :global(.nastepna-ikona) { position: absolute; right: 0; top: 50%; transform: translateY(-50%); transition: transform var(--t-med) var(--ease-out); color: var(--accent); }
@@ -274,8 +267,6 @@ const okruszki = {
 
   @media (prefers-reduced-motion: no-preference) {
     .wejscie { animation: wejscie 0.9s var(--ease-out) both; animation-delay: calc(var(--d) * 70ms); }
-    .wejscie-wizual { animation: wejscie-w 1.2s var(--ease-out) 300ms both; }
     @keyframes wejscie { from { opacity: 0; transform: translateY(14px); } }
-    @keyframes wejscie-w { from { opacity: 0; transform: translateY(36px) scale(0.98); } }
   }
 </style>
