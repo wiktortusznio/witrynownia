@@ -1,22 +1,19 @@
 ---
-// Zestaw ikon liniowych Witrynowni (24×24, kreska 1.6). Ścieżka zaczynająca się od „!”
-// jest rysowana kolorem akcentu – reszta kolorem tekstu (currentColor).
+// Spójny zestaw ikon liniowych rysowanych ręcznie (24×24, kreska 1.5).
+// pathLength="1" pozwala na animację „rysowania” kreski przy pojawieniu się.
 interface Props { nazwa: string; rozmiar?: number; class?: string }
 const { nazwa, rozmiar = 24, class: klasa } = Astro.props;
 
 const IKONY: Record<string, string[]> = {
-  projekt: ['M4.5 4.5h15a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18V6a1.5 1.5 0 0 1 1.5-1.5Z', '!M3 9.5h18V8c-1 1.3-2.4 1.3-3.6 0-1 1.3-2.4 1.3-3.6 0-1 1.3-2.4 1.3-3.6 0-1 1.3-2.4 1.3-3.6 0C5.4 9.3 4 9.3 3 8', 'M6.5 13h5v3.5h-5z', 'M14.5 13.5h3.5', 'M14.5 16h2'],
-  teksty: ['M5 4.5h10l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-14a1 1 0 0 1 1-1Z', 'M15 4.5v4h4', '!M7.5 12h8', 'M7.5 15h8', 'M7.5 18h5'],
-  telefon: ['M8.5 2.75h7A1.75 1.75 0 0 1 17.25 4.5v15a1.75 1.75 0 0 1-1.75 1.75h-7a1.75 1.75 0 0 1-1.75-1.75v-15A1.75 1.75 0 0 1 8.5 2.75Z', 'M10.75 18.25h2.5', '!M9.5 7.5h5v6h-5z'],
-  szybkosc: ['M4 17.5a8.5 8.5 0 1 1 16 0', '!M12 14.5l4-4.5', 'M12 14.5h.01', 'M6.5 12h1', 'M16.5 12h1', 'M12 6.5v1', 'M4 17.5h16'],
-  google: ['M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Z', 'M15.2 15.2 20.5 20.5', '!M8 12.5v-1.5', '!M10.5 12.5V8.5', '!M13 12.5v-2.5'],
-  koszyk: ['M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h8.2a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1', 'M9.5 19.5h.01', 'M17 19.5h.01', '!M10 11.2h6.5'],
-  wykres: ['M4 4v16h16', '!M7.5 15l3.5-4 3 2.5 4.5-6', '!M15.5 7.5h3V10.5'],
-  opieka: ['M12 3l7 3v5.5c0 4.3-3 7.7-7 9-4-1.3-7-4.7-7-9V6l7-3Z', '!M9 12l2.2 2.2L15.5 10'],
-  blog: ['M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z', '!M7.5 8h9', 'M7.5 11.5h9', 'M7.5 14.5h6', 'M7.5 17.5h4'],
-  jezyki: ['M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17Z', 'M3.5 12h17', '!M12 3.5c2.3 2.3 3.5 5.2 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.2-3.5-8.5S9.7 5.8 12 3.5Z'],
+  projekt: ['M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z', 'M3 9h18', 'M6.5 12.5h5v4.5h-5z', 'M14.5 13h4', 'M14.5 16h2.5'],
+  teksty: ['M4 6.5h11', 'M4 10.5h16', 'M4 14.5h9', 'M4 18.5h6', 'M17.5 13v7', 'M16 13h3', 'M16 20h3'],
+  telefon: ['M9 2.75h6A2.25 2.25 0 0 1 17.25 5v14A2.25 2.25 0 0 1 15 21.25H9A2.25 2.25 0 0 1 6.75 19V5A2.25 2.25 0 0 1 9 2.75Z', 'M10.5 18.25h3', 'M10.5 5.5h3'],
+  szybkosc: ['M4.2 17.5a8.5 8.5 0 1 1 15.6 0', 'M12 14.5l3.8-4.3', 'M12 14.5h.01', 'M6.5 12h1', 'M16.5 12h1', 'M12 6.5v1'],
+  google: ['M10.5 4.25a6.25 6.25 0 1 1 0 12.5 6.25 6.25 0 0 1 0-12.5Z', 'M15 15l5.25 5.25', 'M8 12.5v-2', 'M10.5 12.5V8.5', 'M13 12.5v-3'],
+  koszyk: ['M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h8.2a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1', 'M9.5 19.5h.01', 'M17 19.5h.01', 'M10 11h6'],
+  wykres: ['M4 4v16h16', 'M7.5 15l3.5-4 3 2.5 4.5-6', 'M15 7.5h3.5V11'],
+  opieka: ['M12 3l7 3v5.5c0 4.3-3 7.7-7 9-4-1.3-7-4.7-7-9V6l7-3Z', 'M9 12l2.2 2.2L15.5 10'],
   check: ['M5 12.5l4.2 4.2L19 7'],
-  uwaga: ['M12 4 21 19.5H3L12 4Z', 'M12 10v4', 'M12 16.8h.01'],
   strzalkaUkos: ['M7 17L17 7', 'M8.5 7H17v8.5'],
   plus: ['M12 5v14', 'M5 12h14'],
   telefonik: ['M8.2 3.6 5.5 4.2c-1 .2-1.6 1.2-1.5 2.2.9 7.2 6.3 12.6 13.5 13.5 1 .1 2-.5 2.2-1.5l.6-2.7a1.5 1.5 0 0 0-.9-1.7l-3-1.3a1.5 1.5 0 0 0-1.7.5l-.9 1.1a10.4 10.4 0 0 1-4.5-4.5l1.1-.9c.5-.4.7-1.1.5-1.7l-1.3-3a1.5 1.5 0 0 0-1.7-.9Z'],
@@ -26,10 +23,6 @@ const IKONY: Record<string, string[]> = {
 };
 const sciezki = IKONY[nazwa] ?? IKONY.check;
 ---
-<svg class:list={['ikona', klasa]} viewBox="0 0 24 24" width={rozmiar} height={rozmiar} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  {sciezki.map((d) => (d.startsWith('!') ? <path d={d.slice(1)} class="ikona-akcent" /> : <path d={d} />))}
+<svg class:list={['ikona', klasa]} viewBox="0 0 24 24" width={rozmiar} height={rozmiar} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {sciezki.map((d) => <path d={d} pathLength="1" />)}
 </svg>
-
-<style>
-  .ikona-akcent { stroke: var(--ikona-akcent, var(--accent)); }
-</style>

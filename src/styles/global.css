@@ -1,51 +1,44 @@
 /* ==========================================================================
-   Witrynownia – system wizualny, wersja 2
-   Jasno, papierowo, z motywem markizy z logo. Kolory, odstępy, promienie
-   i cienie trzymamy w zmiennych poniżej.
+   Witrynownia – system wizualny
+   Kolory, odstępy, promienie i cienie trzymamy w zmiennych poniżej.
    ========================================================================== */
 
 :root {
   /* Kolory */
-  --bg: #faf7f1; /* ciepła, papierowa biel */
-  --bg-2: #f3ede2; /* odrobinę ciemniejszy papier – sekcje na zmianę */
+  --bg: #f6f5f1;
+  --bg-2: #efede7;
   --surface: #ffffff;
-  --ink: #141b3d; /* granat z logo */
-  --ink-2: #2f3656;
-  --muted: #565c74;
-  --line: #e3dccf;
-  --line-soft: #ece6db;
+  --ink: #16161a;
+  --ink-2: #33333a;
+  --muted: #5e5d58;
+  --line: #dedbd2;
+  --line-soft: #e9e6de;
 
-  --accent: #2b3fe0; /* niebieski z logo */
-  --accent-hover: #1f30c2;
-  --accent-soft: #e9ebfd;
-  --accent-on-dark: #a9b3ff;
+  --accent: #2b3fe0;
+  --accent-hover: #2233c4;
+  --accent-soft: #e7e9fd;
+  --accent-on-dark: #9aa6ff;
 
-  --morela: #f0a56b; /* ciepły akcent pomocniczy – tylko dekoracje, nie tekst */
-  --morela-soft: #fde9d8;
-  --morela-ink: #8a3f0e;
-
-  --dark: #141b3d;
-  --on-dark: #f6f3ec;
-  --on-dark-muted: #b7bbcf;
-  --line-dark: #2b3358;
-
-  --ok: #1d7a4d;
-  --blad: #b4261b;
+  --dark: #111114;
+  --dark-2: #1a1a1f;
+  --on-dark: #f3f2ee;
+  --on-dark-muted: #a6a49c;
+  --line-dark: #2c2c33;
 
   --todo-bg: #fff1a8;
   --todo-ink: #5a4500;
 
-  /* Typografia (maks. 2 kroje) */
-  --f-display: 'Bricolage Grotesque Variable', 'Arial Narrow', system-ui, sans-serif;
-  --f-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Typografia */
+  --f-display: 'Instrument Serif', 'Times New Roman', serif;
+  --f-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --t-xs: 0.8125rem;
   --t-sm: 0.9375rem;
   --t-base: 1.0625rem;
-  --t-lg: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
-  --t-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
-  --t-h2: clamp(2rem, 1.45rem + 2.4vw, 3.25rem);
-  --t-h1: clamp(2.5rem, 1.6rem + 4vw, 4.6rem);
+  --t-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --t-h3: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --t-h2: clamp(2.5rem, 1.7rem + 3.6vw, 4.5rem);
+  --t-h1: clamp(3.1rem, 1.9rem + 5.2vw, 6.6rem);
 
   /* Odstępy */
   --s-1: 0.25rem;
@@ -57,32 +50,32 @@
   --s-7: 3rem;
   --s-8: 4rem;
   --s-9: 6rem;
-  --sekcja: clamp(4rem, 2.8rem + 4vw, 7rem);
-  --kontener: 1200px;
+  --sekcja: clamp(4.5rem, 3rem + 4.5vw, 7.5rem);
+  --kontener: 1240px;
   --margines: clamp(1.25rem, 0.6rem + 3vw, 3rem);
 
   /* Promienie */
   --r-xs: 6px;
   --r-sm: 10px;
-  --r-md: 14px;
-  --r-lg: 20px;
-  --r-xl: 28px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
   --r-pill: 999px;
 
-  /* Cienie – miękkie, w odcieniu granatu */
-  --sh-1: 0 1px 2px rgb(20 27 61 / 0.05), 0 2px 6px -3px rgb(20 27 61 / 0.06);
-  --sh-2: 0 1px 2px rgb(20 27 61 / 0.04), 0 8px 20px -10px rgb(20 27 61 / 0.14);
-  --sh-3: 0 2px 4px rgb(20 27 61 / 0.04), 0 18px 40px -18px rgb(20 27 61 / 0.22);
-
-  /* Markiza (falisty brzeg) */
-  --fala: 22px; /* szerokość jednego pasa / jednej fali */
+  /* Cienie – warstwowe, miękkie */
+  --sh-1: 0 1px 1px rgb(22 22 26 / 0.04), 0 2px 4px -2px rgb(22 22 26 / 0.06);
+  --sh-2: 0 1px 1px rgb(22 22 26 / 0.03), 0 4px 8px -4px rgb(22 22 26 / 0.06), 0 16px 32px -12px rgb(22 22 26 / 0.1);
+  --sh-3: 0 2px 2px rgb(22 22 26 / 0.03), 0 8px 16px -8px rgb(22 22 26 / 0.08), 0 32px 64px -24px rgb(22 22 26 / 0.18);
+  --sh-4: 0 2px 4px rgb(10 10 20 / 0.06), 0 24px 48px -16px rgb(10 10 20 / 0.22), 0 60px 120px -40px rgb(10 10 40 / 0.3);
 
   /* Ruch */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --t-fast: 160ms;
-  --t-med: 320ms;
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 180ms;
+  --t-med: 420ms;
+  --t-slow: 900ms;
 
-  --naglowek-h: 68px;
+  --naglowek-h: 72px;
 
   color-scheme: light;
 }
@@ -98,6 +91,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--naglowek-h) + 16px);
+  hanging-punctuation: first last;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -110,10 +104,23 @@ body {
   font-family: var(--f-sans);
   font-size: var(--t-base);
   line-height: 1.6;
+  font-feature-settings: 'ss01', 'cv11';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   min-height: 100vh;
   overflow-x: clip;
+}
+
+/* subtelne ziarno na całej stronie */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 img,
@@ -136,13 +143,7 @@ li { text-wrap: pretty; }
 h1,
 h2,
 h3,
-h4 {
-  font-family: var(--f-display);
-  text-wrap: balance;
-  line-height: 1.1;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
+h4 { text-wrap: balance; line-height: 1.1; font-weight: 600; }
 
 ::selection { background: var(--accent); color: #fff; }
 
@@ -194,90 +195,62 @@ mark.todo {
   color: var(--todo-ink);
   font-family: var(--f-sans);
   font-style: normal;
-  font-size: 0.85em;
+  font-size: 0.82em;
   font-weight: 600;
-  letter-spacing: 0;
+  letter-spacing: 0.01em;
   padding: 0.1em 0.4em;
   border-radius: 4px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
-/* --- Motyw markizy ---------------------------------------------------------
-   .markiza  – pasiasta markiza z falistym dolnym brzegiem (karty, witryny)
-   .brzeg    – sam falisty brzeg jako przejście między sekcjami
-   Kolory: --m-a i --m-b (pasy), --m-tlo (brzeg). */
-.markiza {
-  --m-a: var(--accent);
-  --m-b: #fff;
-  --m-pas: 14px;
-  display: block;
-  height: calc(var(--m-pas) + var(--fala) / 2);
-  background: repeating-linear-gradient(90deg, var(--m-a) 0 var(--fala), var(--m-b) var(--fala) calc(var(--fala) * 2));
-  -webkit-mask:
-    linear-gradient(#000 0 0) top / 100% var(--m-pas) no-repeat,
-    radial-gradient(circle at 50% 0, #000 calc(var(--fala) / 2 - 0.5px), transparent calc(var(--fala) / 2)) 0 var(--m-pas) / var(--fala) calc(var(--fala) / 2) repeat-x;
-  mask:
-    linear-gradient(#000 0 0) top / 100% var(--m-pas) no-repeat,
-    radial-gradient(circle at 50% 0, #000 calc(var(--fala) / 2 - 0.5px), transparent calc(var(--fala) / 2)) 0 var(--m-pas) / var(--fala) calc(var(--fala) / 2) repeat-x;
-}
-
-.brzeg {
-  --m-tlo: var(--bg-2);
-  display: block;
-  height: calc(var(--fala) / 2);
-  background: radial-gradient(circle at 50% 0, var(--m-tlo) calc(var(--fala) / 2 - 0.5px), transparent calc(var(--fala) / 2)) 0 0 / var(--fala) 100% repeat-x;
-  position: relative;
-  z-index: 1;
-}
-
 /* --- Typografia sekcji ---------------------------------------------------- */
 .sekcja { padding-block: var(--sekcja); position: relative; }
-.sekcja--papier { background: var(--bg-2); }
 
 .etykieta {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
   font-size: var(--t-xs);
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 560;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--muted);
 }
 .etykieta::before {
   content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 0 0 8px 8px;
-  background: var(--morela);
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
 }
 
 .tytul-sekcji {
+  font-family: var(--f-display);
+  font-weight: 400;
   font-size: var(--t-h2);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  margin-top: 0.75rem;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
 }
 .tytul-sekcji em,
-.akcent { font-style: normal; color: var(--accent); }
+.akcent { font-style: italic; color: var(--accent); }
 .sekcja-ciemna .tytul-sekcji em { color: var(--accent-on-dark); }
 
 .wstep {
   font-size: var(--t-lg);
   color: var(--muted);
   line-height: 1.55;
-  max-width: 38rem;
+  max-width: 36rem;
 }
 
 .naglowek-sekcji {
   display: grid;
-  gap: var(--s-4);
-  margin-bottom: clamp(2rem, 1.4rem + 2.5vw, 3.5rem);
+  gap: var(--s-5);
+  margin-bottom: clamp(2.5rem, 1.5rem + 4vw, 5rem);
 }
 @media (min-width: 900px) {
   .naglowek-sekcji--rzad {
-    grid-template-columns: 1.15fr 1fr;
+    grid-template-columns: 1.25fr 1fr;
     align-items: end;
     gap: var(--s-8);
   }
@@ -291,15 +264,16 @@ mark.todo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  min-height: 50px;
-  padding: 0.8rem 1.4rem;
-  border-radius: var(--r-sm);
-  border: 1.5px solid transparent;
+  gap: 0.65rem;
+  min-height: 52px;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
   background: var(--btn-bg);
   color: var(--btn-fg);
   font-size: var(--t-sm);
-  font-weight: 600;
+  font-weight: 560;
+  letter-spacing: -0.005em;
   line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
@@ -309,44 +283,23 @@ mark.todo {
     color var(--t-fast),
     box-shadow var(--t-med) var(--ease-out),
     transform var(--t-med) var(--ease-out);
+  will-change: transform;
 }
-.btn:hover { transform: translateY(-1px); }
-.btn:active { transform: none; }
-.btn--glowny { --btn-bg: var(--accent); box-shadow: 0 6px 16px -8px rgb(43 63 224 / 0.7); }
-.btn--glowny:hover { --btn-bg: var(--accent-hover); }
-.btn--ciemny:hover { --btn-bg: #0b1030; }
-/* Markiza przy przyciskach głównych: na najechanie pod przyciskiem pojawia się
-   mały falisty brzeg (znak rozpoznawczy), tylko na komputerze. */
-@media (hover: hover) and (pointer: fine) {
-  .btn--glowny::after {
-    content: '';
-    position: absolute;
-    left: 14px;
-    right: 14px;
-    top: 100%;
-    height: 5px;
-    background: radial-gradient(circle at 50% 0, var(--btn-bg) 4.5px, transparent 5px) 0 0 / 10px 5px repeat-x;
-    opacity: 0;
-    transform: translateY(-5px);
-    transition: opacity var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out);
-    pointer-events: none;
-  }
-  .btn--glowny:hover::after,
-  .btn--glowny:focus-visible::after { opacity: 1; transform: none; }
+.btn--glowny {
+  --btn-bg: var(--accent);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 8px 20px -8px rgb(43 63 224 / 0.6);
 }
-@media (prefers-reduced-motion: reduce) {
-  .btn--glowny::after { transition: none; }
-}
-
+.btn--glowny:hover { --btn-bg: var(--accent-hover); box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 14px 28px -10px rgb(43 63 224 / 0.65); }
+.btn--ciemny:hover { --btn-bg: #000; }
 .btn--obrys {
   --btn-bg: transparent;
   --btn-fg: var(--ink);
-  border-color: color-mix(in srgb, var(--ink) 25%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 22%, transparent);
 }
-.btn--obrys:hover { border-color: var(--ink); background: var(--surface); }
+.btn--obrys:hover { border-color: var(--ink); background: rgb(255 255 255 / 0.5); }
 .btn--jasny { --btn-bg: #fff; --btn-fg: var(--ink); }
 .btn--jasny:hover { --btn-bg: var(--accent-soft); }
-.btn--duzy { min-height: 56px; padding-inline: 1.7rem; font-size: 1rem; }
+.btn--duzy { min-height: 58px; padding-inline: 1.85rem; font-size: 1rem; }
 
 .strzalka {
   position: relative;
@@ -373,98 +326,14 @@ mark.todo {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-weight: 600;
+  font-weight: 560;
   font-size: var(--t-sm);
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
 }
-.link-strzalka:hover { text-decoration-thickness: 2px; }
-
-/* --- Karta (wspólny wygląd) ---------------------------------------------- */
-.karta-baza {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  box-shadow: var(--sh-1);
-  transition: box-shadow var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out), border-color var(--t-med);
-}
-@media (hover: hover) {
-  .karta-baza--hover:hover { box-shadow: var(--sh-2); transform: translateY(-3px); border-color: #d6cebe; }
-}
-
-/* --- Formularze (wspólne) ------------------------------------------------- */
-.pole { display: grid; gap: 0.4rem; }
-.pole > label,
-.pole-etykieta { font-size: var(--t-sm); font-weight: 600; }
-.opc { font-weight: 400; color: var(--muted); }
-.pole input:not([type='checkbox']),
-.pole select,
-.pole textarea {
-  width: 100%;
-  min-height: 50px;
-  padding: 0.75rem 0.95rem;
-  border: 1px solid #cdc5b6;
-  border-radius: var(--r-sm);
-  background: #fff;
-  font-size: 1rem;
-  transition: border-color var(--t-fast), box-shadow var(--t-fast);
-}
-.pole select {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='m3 4.5 3 3 3-3' stroke='%23141B3D' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.95rem center;
-  padding-right: 2.5rem;
-}
-.pole textarea { resize: vertical; min-height: 110px; }
-.pole ::placeholder { color: #6f7385; }
-.pole input:hover,
-.pole select:hover,
-.pole textarea:hover { border-color: #a9a090; }
-.pole input:focus-visible,
-.pole select:focus-visible,
-.pole textarea:focus-visible {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgb(43 63 224 / 0.16);
-}
-.pole input[aria-invalid='true'],
-.pole select[aria-invalid='true'],
-.pole textarea[aria-invalid='true'] { border-color: var(--blad); }
-.pole-blad { font-size: var(--t-xs); color: var(--blad); font-weight: 500; }
-.pole-blad:empty { display: none; }
-
-.zgoda { display: flex; align-items: flex-start; gap: 0.7rem; }
-.zgoda input { width: 20px; height: 20px; margin-top: 0.1rem; accent-color: var(--accent); flex-shrink: 0; }
-.zgoda label { font-size: var(--t-xs); color: var(--muted); line-height: 1.55; }
-.zgoda a { color: var(--ink); }
-
-.status {
-  margin-top: 1rem;
-  padding: 0.85rem 1rem;
-  border-radius: var(--r-sm);
-  font-size: var(--t-sm);
-  background: var(--accent-soft);
-  color: var(--ink);
-}
-.status[data-typ='blad'] { background: #fdeceb; color: #6d1710; }
-.status a { font-weight: 600; color: var(--accent); }
-.status[data-typ='blad'] a { color: #6d1710; }
-.wysylanie { opacity: 0.7; pointer-events: none; }
-
-.sukces {
-  display: none;
-  gap: 0.6rem;
-  justify-items: start;
-  outline: none;
-}
-.wyslano .sukces { display: grid; }
-.wyslano form { display: none; }
-.sukces-ikona { color: var(--ok); }
-.sukces h3 { font-size: 1.35rem; }
-.sukces p { color: var(--ink-2); }
+.link-strzalka svg { width: 0.9em; height: 0.9em; transition: transform var(--t-med) var(--ease-out); }
+.link-strzalka:hover svg { transform: translate(2px, -2px); }
 
 /* --- Ciemna sekcja ---------------------------------------------------------- */
 .sekcja-ciemna {
@@ -472,25 +341,42 @@ mark.todo {
   color: var(--on-dark);
   color-scheme: dark;
 }
-.sekcja-ciemna .etykieta { color: var(--accent-on-dark); }
+.sekcja-ciemna .etykieta,
 .sekcja-ciemna .wstep { color: var(--on-dark-muted); }
 
-/* --- Pojawianie się przy przewijaniu (łagodne, jeden raz) -----------------
+/* --- Pojawianie się przy przewijaniu --------------------------------------
    Działa tylko z JS (klasa .js na <html>) i gdy użytkownik nie wyłączył animacji.
    Bez JS treść jest po prostu widoczna. */
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 28px, 0);
     transition:
-      opacity 700ms var(--ease-out),
-      transform 800ms var(--ease-out);
-    transition-delay: calc(var(--d, 0) * 70ms);
+      opacity 1s var(--ease-out),
+      transform 1.1s var(--ease-out);
+    transition-delay: calc(var(--d, 0) * 90ms);
   }
+  .js [data-reveal='lewo'] { transform: translate3d(-28px, 0, 0); }
+  .js [data-reveal='skala'] { transform: scale(0.96); }
   .js [data-reveal].widoczny {
     opacity: 1;
     transform: none;
   }
+}
+
+/* --- Przejścia między stronami (View Transitions, bez JS) ---------------- */
+@view-transition { navigation: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: vt-wyjscie 260ms var(--ease-in-out) both; }
+  ::view-transition-new(root) { animation: vt-wejscie 520ms var(--ease-out) both; }
+  @keyframes vt-wyjscie { to { opacity: 0; transform: translateY(-8px); } }
+  @keyframes vt-wejscie { from { opacity: 0; transform: translateY(14px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
 }
 
 /* Wymuszenie statyczności dla osób z wyłączonymi animacjami */
@@ -504,28 +390,19 @@ mark.todo {
   }
 }
 
-/* --- Okruszki ------------------------------------------------------------- */
-.okruszki ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; font-size: var(--t-xs); color: var(--muted); }
-.okruszki li + li::before { content: '/'; margin-right: 0.4rem; opacity: 0.6; }
-.okruszki a { color: inherit; text-decoration: none; }
-.okruszki a:hover { color: var(--ink); text-decoration: underline; }
-.okruszki [aria-current] { color: var(--ink); font-weight: 500; }
-
-/* --- Strony tekstowe (polityka prywatności, artykuły) --------------------- */
+/* --- Strony tekstowe (polityka prywatności itp.) ------------------------ */
 .strona-tekst { padding-top: calc(var(--naglowek-h) + clamp(2rem, 1rem + 3vw, 4rem)); padding-bottom: var(--sekcja); }
 .strona-tekst h1 {
-  font-size: clamp(2.3rem, 1.6rem + 3vw, 3.75rem);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-  margin-top: 0.75rem;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 1.8rem + 4vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
 }
 .proza { max-width: 44rem; margin-top: 2.5rem; color: var(--ink-2); }
 .proza > * + * { margin-top: 1rem; }
-.proza h2 { font-size: 1.5rem; letter-spacing: -0.02em; color: var(--ink); margin-top: 2.5rem; }
-.proza h3 { font-size: 1.2rem; color: var(--ink); margin-top: 2rem; }
-.proza ul,
-.proza ol { padding-left: 1.25rem; }
+.proza h2 { font-size: 1.35rem; letter-spacing: -0.015em; color: var(--ink); margin-top: 2.5rem; }
+.proza ul { padding-left: 1.25rem; }
 .proza li + li { margin-top: 0.35rem; }
 .proza a { color: var(--accent); }
 .proza .meta { font-size: var(--t-sm); color: var(--muted); }
-.proza strong { color: var(--ink); }

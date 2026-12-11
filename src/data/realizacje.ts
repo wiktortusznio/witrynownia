@@ -1,9 +1,8 @@
 // ============================================================================
 //  REALIZACJE
 //  Kolejność w tablicy = kolejność na stronie.
-//  typ: 'koncepcja' → etykieta „Projekt koncepcyjny”
-//       'klient'    → etykieta „Realizacja dla klienta” (prawdziwy projekt).
-//  Realizacje dla klientów same pokazują się na początku listy.
+//  rodzaj: 'koncepcyjny' → etykieta „Projekt koncepcyjny”
+//          'klient'      → etykieta „Realizacja” (prawdziwy projekt dla klienta)
 //  Zrzuty ekranu: public/zdjecia/realizacje/{klucz}-desktop.webp, -mobile.webp,
 //  -full.webp, -mobile-full.webp (szczegóły w ZDJECIA.md). Brak pliku = zaślepka.
 //  Nowa realizacja klienta: skopiuj jeden obiekt, zmień dane i wgraj zrzuty.
@@ -12,10 +11,10 @@
 export type Realizacja = {
   slug: string;
   klucz: string; // przedrostek nazw plików ze zrzutami
-  typ: 'koncepcja' | 'klient';
+  rodzaj: 'koncepcyjny' | 'klient';
   nazwa: string;
   branza: string;
-  rodzajStrony: string;
+  typ: string; // rodzaj strony
   adres: string;
   adresEtykieta: string;
   wyrozniki: [string, string, string];
@@ -29,19 +28,16 @@ export type Realizacja = {
   wyzwanie: string;
   rozwiazanie: string[];
   funkcje: { tytul: string; opis: string }[];
-  // odręczny dopisek projektanta przy witrynie na stronie głównej (opcjonalny, flaga sections.notatki)
-  // gdzie: 'ekran' – strzałka do zrzutu, 'telefon' – strzałka do małego telefonu
-  notatka?: { tekst: string; gdzie: 'ekran' | 'telefon' };
 };
 
-const lista: Realizacja[] = [
+export const realizacje: Realizacja[] = [
   {
     slug: 'orbyta',
     klucz: 'orbyta',
-    typ: 'koncepcja',
+    rodzaj: 'koncepcyjny',
     nazwa: 'Orbyta',
     branza: 'E-commerce · elektronika',
-    rodzajStrony: 'Landing sprzedażowy produktu',
+    typ: 'Landing sprzedażowy produktu',
     adres: 'https://wiktortusznio.github.io/orbytapage/',
     adresEtykieta: 'orbyta – landing produktu',
     wyrozniki: [
@@ -53,7 +49,6 @@ const lista: Realizacja[] = [
     poswiata: '#C8F23A',
     ciemny: true,
     pakiet: 'sprzedaz',
-    notatka: { tekst: 'cena widoczna od pierwszego ekranu', gdzie: 'ekran' },
     opisKrotki: 'Strona sprzedażowa lampy podświetlającej biurko. Jeden produkt, jedna decyzja: kup teraz.',
     cel: 'Marka sprzedająca jeden produkt – lampę LED za monitor – potrzebuje strony, która sama prowadzi klienta od pierwszego wrażenia do zakupu. Bez sklepu z dziesiątkami kategorii, bez rozpraszaczy.',
     wyzwanie: 'Produkt jest nowy i nikt go nie zna. Klient trafia z reklamy, ma kilka sekund uwagi i jedno pytanie w głowie: „czym to się różni od zwykłej taśmy LED za 50 zł?”. Strona musi na to odpowiedzieć, zanim klient zamknie kartę – i to uczciwie, bez wymyślonych liczników i opinii.',
@@ -75,10 +70,10 @@ const lista: Realizacja[] = [
   {
     slug: 'hairly',
     klucz: 'hairly',
-    typ: 'koncepcja',
+    rodzaj: 'koncepcyjny',
     nazwa: 'Hairly',
     branza: 'Beauty · salon fryzjerski',
-    rodzajStrony: 'Strona salonu z rezerwacją wizyt',
+    typ: 'Strona salonu z rezerwacją wizyt',
     adres: 'https://wiktortusznio.github.io/hairlypage/',
     adresEtykieta: 'hairly – salon fryzjerski',
     wyrozniki: [
@@ -90,7 +85,6 @@ const lista: Realizacja[] = [
     poswiata: '#2F4A3E',
     ciemny: false,
     pakiet: 'firma',
-    notatka: { tekst: 'rezerwacja zawsze pod kciukiem', gdzie: 'telefon' },
     opisKrotki: 'Kameralny salon damsko-męski. Strona, która zamienia oglądanie w rezerwację wizyty.',
     cel: 'Salon fryzjerski potrzebuje strony, na której klientka w kilka sekund sprawdzi ceny, zobaczy efekty pracy i zarezerwuje wizytę – najczęściej z telefonu, w przerwie w pracy.',
     wyzwanie: 'Cenniki salonów to zwykle długie tabele, nieczytelne na telefonie. Do tego klientki boją się, że „na miejscu wyjdzie drożej”. Strona musi być ciepła i elegancka, ale przede wszystkim przejrzysta.',
@@ -112,10 +106,10 @@ const lista: Realizacja[] = [
   {
     slug: 'pion',
     klucz: 'pion',
-    typ: 'koncepcja',
+    rodzaj: 'koncepcyjny',
     nazwa: 'PION Budownictwo i Remonty',
     branza: 'Usługi lokalne · remonty',
-    rodzajStrony: 'Strona firmy z kalkulatorem wyceny',
+    typ: 'Strona firmy z kalkulatorem wyceny',
     adres: 'https://wiktortusznio.github.io/pionpage/',
     adresEtykieta: 'pion – remonty i budownictwo',
     wyrozniki: [
@@ -127,7 +121,6 @@ const lista: Realizacja[] = [
     poswiata: '#FFC400',
     ciemny: true,
     pakiet: 'firma',
-    notatka: { tekst: 'kalkulator wyceny – koszt od razu', gdzie: 'ekran' },
     opisKrotki: 'Firma remontowa, która zamiast „zadzwoń po wycenę” pokazuje orientacyjne koszty od razu.',
     cel: 'Firma remontowa chce dostawać mniej przypadkowych telefonów, a więcej konkretnych zapytań od osób, które znają już orientacyjny koszt i są gotowe rozmawiać.',
     wyzwanie: 'Klienci boją się remontów: ukrytych kosztów, przesuwanych terminów, ekipy, która znika. Strona firmy budowlanej musi rozwiać te obawy konkretami, a nie hasłami w stylu „profesjonalizm i jakość”.',
@@ -148,7 +141,4 @@ const lista: Realizacja[] = [
   },
 ];
 
-// Realizacje dla klientów zawsze na początku, potem projekty koncepcyjne.
-export const realizacje: Realizacja[] = [...lista.filter((r) => r.typ === 'klient'), ...lista.filter((r) => r.typ !== 'klient')];
-
-export const etykietaTypu = (r: Realizacja) => (r.typ === 'klient' ? 'Realizacja dla klienta' : 'Projekt koncepcyjny');
+export const etykietaRodzaju = (r: Realizacja) => (r.rodzaj === 'klient' ? 'Realizacja' : 'Projekt koncepcyjny');
