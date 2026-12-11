@@ -110,6 +110,8 @@ export type Pakiet = {
   id: string;
   nazwa: string;
   cena: number;
+  /** true = cena „od” (końcowa zależy od zakresu) */
+  cenaOd?: boolean;
   dla: string;
   wstep?: string;
   cechy: string[];
@@ -150,6 +152,7 @@ export const pakiety: Pakiet[] = [
     id: 'firma',
     nazwa: 'FIRMA',
     cena: 2499,
+    cenaOd: true,
     dla: 'Strona firmy z kilkoma podstronami. Dla usług lokalnych i firm z ofertą.',
     wstep: 'Wszystko z pakietu START, a do tego:',
     cechy: [
@@ -211,7 +214,7 @@ export const opinie: { tresc: string; autor: string; firma?: string; zrodlo?: st
 export const faq = [
   {
     pytanie: 'Ile kosztuje strona i co obejmuje cena?',
-    odpowiedz: 'Ceny pakietów są stałe: START – 999 zł, SPRZEDAŻ – 1 999 zł, FIRMA – 2 499 zł. Każdy pakiet obejmuje projekt graficzny, teksty, wersję dostosowaną do telefonów, formularz kontaktowy, podstawową optymalizację pod Google oraz publikację strony. Hosting, obsługę techniczną domeny i bieżące zmiany zapewnia abonament Opieka (129 zł miesięcznie). Opłata za samą domenę jest po stronie klienta. Szczegółowy zakres pakietów znajdziesz w cenniku.',
+    odpowiedz: 'Pakiety START (999 zł) i SPRZEDAŻ (1 999 zł) mają stałą cenę. Pakiet FIRMA kosztuje od 2 499 zł – ostateczna kwota zależy od zakresu strony i zostaje ustalona przed rozpoczęciem prac. Każdy pakiet obejmuje projekt graficzny, teksty, wersję dostosowaną do telefonów, formularz kontaktowy, podstawową optymalizację pod Google oraz publikację strony. Hosting, obsługę techniczną domeny i bieżące zmiany zapewnia abonament Opieka (129 zł miesięcznie). Opłata za samą domenę jest po stronie klienta. Szczegółowy zakres pakietów znajdziesz w cenniku.',
   },
   {
     pytanie: 'Ile trwa realizacja strony?',

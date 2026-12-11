@@ -8,7 +8,7 @@ import { tekst } from '../lib/tekst';
 
 const klucz = site.web3formsKey.trim();
 const opcjePakietu = [
-  ...pakiety.map((p) => ({ id: p.id, etykieta: `${p.nazwa} – ${zl(p.cena)}` })),
+  ...pakiety.map((p) => ({ id: p.id, etykieta: `${p.nazwa} – ${p.cenaOd ? 'od ' : ''}${zl(p.cena)}` })),
   { id: opieka.id, etykieta: `${opieka.nazwa} – ${zl(opieka.cena)} / mies.` },
 ];
 const demoTekst = `Formularz nie jest jeszcze podłączony, więc ta wiadomość nie została wysłana. Zadzwoń: <a href="${site.telefonLink}">${site.telefon}</a> albo napisz: <a href="mailto:${site.email}">${site.email}</a>.`;

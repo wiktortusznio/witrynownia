@@ -24,7 +24,7 @@ const linkPakietu = (id: string) => url(`/?pakiet=${id}#kontakt`);
             <h3 class="pakiet-nazwa">{p.nazwa}</h3>
             {p.polecany && <span class="odznaka">Polecany</span>}
           </div>
-          <p class="cena"><span class="kwota">{zl(p.cena)}</span><span class="cena-dop">jednorazowo</span></p>
+          <p class="cena">{p.cenaOd && <span class="cena-od">od</span>}<span class="kwota">{zl(p.cena)}</span><span class="cena-dop">jednorazowo</span></p>
           <p class="dla">{p.dla}</p>
           <div class="cechy">
             {p.wstep && <p class="cechy-wstep">{p.wstep}</p>}
@@ -132,6 +132,7 @@ const linkPakietu = (id: string) => url(`/?pakiet=${id}#kontakt`);
     letter-spacing: -0.02em;
     font-variant-numeric: lining-nums;
   }
+  .cena-od { font-family: var(--f-display); font-size: 1.75rem; line-height: 1; margin-right: -0.25rem; }
   .cena-dop { font-size: var(--t-sm); color: var(--muted); }
   .pakiet--polecany .cena-dop,
   .pakiet--polecany .dla,
