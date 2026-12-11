@@ -1,6 +1,5 @@
 ---
-import Podpis from './Podpis.astro';
-import { oMnie, site, sections } from '../data/site';
+import { oMnie, site } from '../data/site';
 import { zdjecie } from '../lib/zdjecia';
 const foto = await zdjecie(oMnie.zdjecie);
 ---
@@ -34,13 +33,11 @@ const foto = await zdjecie(oMnie.zdjecie);
         <p>„{oMnie.cytat}”</p>
         <footer>Zasada, którą sprawdzam każdą stronę</footer>
       </blockquote>
-      {sections.podpis && <div class="podpis-miejsce"><Podpis /></div>}
     </div>
   </div>
 </section>
 
 <style>
-  .podpis-miejsce { margin-top: 1.25rem; }
   .uklad { display: grid; gap: clamp(2.5rem, 2rem + 3vw, 4rem); align-items: center; }
   @media (min-width: 960px) { .uklad { grid-template-columns: 0.85fr 1fr; gap: clamp(3rem, 7vw, 7rem); } }
 
@@ -101,9 +98,8 @@ const foto = await zdjecie(oMnie.zdjecie);
     color: var(--muted);
   }
   figcaption span:first-child { font-size: var(--t-sm); font-weight: 600; color: var(--ink); }
-  .foto img { border-radius: var(--r-lg) var(--r-lg) 40px 40px; }
 
-  .akapity { display: grid; gap: 1rem; margin-top: 1.5rem; color: var(--ink-2); font-size: var(--t-lg); line-height: 1.6; max-width: 36rem; }
+  .akapity { display: grid; gap: 1rem; margin-top: 1.75rem; color: var(--ink-2); font-size: var(--t-lg); line-height: 1.6; max-width: 36rem; }
   .akapity p:first-child { color: var(--ink); }
 
   .cytat {
@@ -113,10 +109,10 @@ const foto = await zdjecie(oMnie.zdjecie);
   }
   .cytat p {
     font-family: var(--f-display);
-    font-weight: 700;
-    font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.3rem);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    font-style: italic;
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
     color: var(--accent);
   }
   .cytat footer { margin-top: 0.75rem; font-size: var(--t-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }

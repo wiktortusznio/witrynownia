@@ -1,10 +1,8 @@
 ---
-// „Jak pracuję” – układ z wersji 1: na komputerze lewa kolumna przyklejona (z licznikiem),
-// po prawej oś z linią postępu rosnącą przy przewijaniu; kolejne kroki się podświetlają.
-// Na telefonie pionowa oś. Kolory i kroje z wersji 2 (granatowa sekcja dla rytmu strony).
 import { proces } from '../data/site';
 ---
 <section id="jak-pracuje" class="sekcja sekcja-ciemna proces" aria-labelledby="proces-tytul" data-proces>
+  <div class="proces-tlo" aria-hidden="true"></div>
   <div class="kontener proces-uklad">
     <div class="proces-lewa">
       <div class="przyklejone">
@@ -23,27 +21,33 @@ import { proces } from '../data/site';
     </div>
 
     <div class="kroki-ramka">
-      <span class="os" aria-hidden="true"><span class="os-wypelnienie" data-proces-linia></span></span>
-      <ol class="kroki">
-        {proces.kroki.map((k, i) => (
-          <li class="krok" data-krok>
-            <span class="krok-punkt" aria-hidden="true"><span>{i + 1}</span></span>
-            <div class="krok-tresc">
-              <p class="krok-nr">Krok {i + 1}</p>
-              <h3>{k.tytul}</h3>
-              <p>{k.opis}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+    <span class="os" aria-hidden="true"><span class="os-wypelnienie" data-proces-linia></span></span>
+    <ol class="kroki">
+      {proces.kroki.map((k, i) => (
+        <li class="krok" data-krok>
+          <span class="krok-punkt" aria-hidden="true"><span>{i + 1}</span></span>
+          <div class="krok-tresc">
+            <p class="krok-nr">Krok {i + 1}</p>
+            <h3>{k.tytul}</h3>
+            <p>{k.opis}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
     </div>
   </div>
 </section>
-<span class="brzeg proces-brzeg" aria-hidden="true"></span>
 
 <style>
   .proces { overflow: clip; }
-  .proces-brzeg { --m-tlo: var(--dark); }
+  .proces-tlo {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 10% 0%, rgb(43 63 224 / 0.22), transparent 70%),
+      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 88px 88px;
+    pointer-events: none;
+  }
   .proces-uklad { position: relative; display: grid; gap: clamp(3rem, 2rem + 3vw, 4rem); }
   @media (min-width: 960px) {
     .proces-uklad { grid-template-columns: 1fr 1.1fr; gap: clamp(3rem, 6vw, 7rem); }
@@ -57,11 +61,10 @@ import { proces } from '../data/site';
     gap: 0.75rem;
     margin-top: 3rem;
     font-family: var(--f-display);
-    font-weight: 700;
     color: var(--on-dark);
   }
   :global(.js) .licznik { display: flex; }
-  .licznik-okno { display: block; height: 1em; overflow: hidden; font-size: clamp(5rem, 4rem + 4vw, 8.5rem); line-height: 1; letter-spacing: -0.04em; }
+  .licznik-okno { display: block; height: 1em; overflow: hidden; font-size: clamp(5rem, 4rem + 4vw, 8.5rem); line-height: 1; }
   .licznik-tasma { display: flex; flex-direction: column; transition: transform 700ms var(--ease-out); }
   .licznik-tasma span { display: block; height: 1em; }
   .licznik-z { font-size: 1.75rem; color: var(--on-dark-muted); }
@@ -83,7 +86,7 @@ import { proces } from '../data/site';
   .os-wypelnienie {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, var(--morela), var(--accent-on-dark));
+    background: linear-gradient(to bottom, var(--accent-on-dark), var(--accent));
     transform-origin: top;
     transform: scaleY(1);
   }
@@ -101,24 +104,24 @@ import { proces } from '../data/site';
     background: var(--dark);
     border: 1px solid var(--line-dark);
     font-size: var(--t-sm);
-    font-weight: 700;
+    font-weight: 600;
     color: var(--on-dark-muted);
     transition: background-color 500ms, border-color 500ms, color 500ms, transform 500ms var(--ease-out);
   }
-  .krok-nr { font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); margin-bottom: 0.5rem; padding-top: 0.55rem; }
+  .krok-nr { font-size: var(--t-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); margin-bottom: 0.5rem; padding-top: 0.55rem; }
   .krok h3 {
     font-family: var(--f-display);
-    font-weight: 700;
-    font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
+    font-weight: 400;
+    font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
     margin-bottom: 0.75rem;
   }
   .krok-tresc > p:last-child { color: var(--on-dark-muted); max-width: 30rem; }
 
   :global(.krok.aktywny) .krok-punkt,
-  :global(.krok.zrobiony) .krok-punkt { background: var(--morela); border-color: var(--morela); color: var(--ink); }
-  :global(.krok.aktywny) .krok-punkt { transform: scale(1.12); box-shadow: 0 0 0 6px rgb(240 165 107 / 0.22); }
+  :global(.krok.zrobiony) .krok-punkt { background: var(--accent); border-color: var(--accent); color: #fff; }
+  :global(.krok.aktywny) .krok-punkt { transform: scale(1.12); box-shadow: 0 0 0 6px rgb(43 63 224 / 0.25); }
 
   @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
     /* nieaktywne kroki: przygaszony nagłówek, ale z kontrastem zgodnym z WCAG */

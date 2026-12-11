@@ -1,75 +1,53 @@
 ---
-import Witryna from './Witryna.astro';
+import Mockup from './Mockup.astro';
 import Przycisk from './Przycisk.astro';
-import { realizacje, etykietaTypu, type Realizacja } from '../data/realizacje';
-import { sections } from '../data/site';
-
-interface Props {
-  lista?: Realizacja[]; // na podstronach: wybrane realizacje
-  naglowek?: string;
-  wstep?: string;
-  id?: string;
-}
-const {
-  lista = realizacje,
-  naglowek = 'Tak może wyglądać strona <em>Twojej</em> firmy',
-  wstep = 'Trzy projekty koncepcyjne dla różnych branż: sklep z jednym produktem, salon i firma usługowa. Każdy możesz otworzyć na żywo i przeklikać na telefonie.',
-  id = 'realizacje',
-} = Astro.props;
-// odręczne dopiski tylko na stronie głównej (2–3 sztuki, nie więcej)
-const notatki = sections.notatki && !Astro.props.lista;
+import { realizacje, etykietaRodzaju } from '../data/realizacje';
 ---
-<section id={id} class="sekcja realizacje" aria-labelledby={`${id}-tytul`}>
+<section id="realizacje" class="sekcja realizacje" aria-labelledby="realizacje-tytul">
   <div class="kontener">
     <div class="naglowek-sekcji naglowek-sekcji--rzad">
       <div>
         <p class="etykieta" data-reveal>Realizacje</p>
-        <h2 id={`${id}-tytul`} class="tytul-sekcji" data-reveal style="--d:1" set:html={naglowek} />
+        <h2 id="realizacje-tytul" class="tytul-sekcji" data-reveal style="--d:1">Tak może wyglądać strona <em>Twojej</em> firmy</h2>
       </div>
-      <p class="wstep" data-reveal style="--d:2">{wstep}</p>
+      <p class="wstep" data-reveal style="--d:2">
+        Trzy projekty koncepcyjne dla różnych branż: sklep z jednym produktem, salon i firma usługowa. Każdy możesz otworzyć na żywo i przeklikać na telefonie.
+      </p>
     </div>
 
     <ol class="lista">
-      {lista.map((r, i) => (
+      {realizacje.map((r, i) => (
         <li class:list={['karta', { 'karta--odwrocona': i % 2 === 1 }]} data-reveal>
-          <div class="karta-wizual">
-            {notatki && r.notatka?.gdzie === 'ekran' && (
-              <p class="notatka notatka--ekran">
-                <span>{r.notatka.tekst}</span>
-                <svg viewBox="0 0 40 44" width="34" height="38" fill="none" aria-hidden="true"><path d="M30 3c-9 4-17 12-19 25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /><path d="M5.5 22.5 11 30l6.5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              </p>
-            )}
-            <Witryna r={r} />
-            {notatki && r.notatka?.gdzie === 'telefon' && (
-              <p class="notatka notatka--telefon">
-                <svg viewBox="0 0 40 44" width="34" height="38" fill="none" aria-hidden="true"><path d="M8 40c9-3 18-12 21-28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /><path d="M22.5 16.5 29 9l4.5 8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                <span>{r.notatka.tekst}</span>
-              </p>
-            )}
+          <div
+            class:list={['karta-wizual', { ciemny: r.ciemny }]}
+            style={`--tlo:${r.tlo};--poswiata:${r.poswiata}`}
+            data-tilt
+          >
+            <div class="wizual-siatka" aria-hidden="true"></div>
+            <div class="wizual-mockup">
+              <Mockup projekty={[r]} tryb="karta" />
+            </div>
           </div>
 
           <div class="karta-tresc">
             <p class="znaczniki">
-              <span class:list={['znacznik', 'znacznik--typ', { 'znacznik--klient': r.typ === 'klient' }]}>{etykietaTypu(r)}</span>
+              <span class="znacznik znacznik--rodzaj">{etykietaRodzaju(r)}</span>
               <span class="znacznik">{r.branza}</span>
             </p>
             <h3 class="nazwa">{r.nazwa}</h3>
-            <p class="typ">{r.rodzajStrony}</p>
+            <p class="typ">{r.typ}</p>
             <p class="opis">{r.opisKrotki}</p>
             <ul class="wyrozniki">
-              {r.wyrozniki.map((w) => (
-                <li>
-                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="m5 10.4 3.2 3.2L15 6.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                  {w}
-                </li>
+              {r.wyrozniki.map((w, j) => (
+                <li><span class="wnr">{j + 1}</span>{w}</li>
               ))}
             </ul>
             <div class="akcje">
-              <Przycisk href={`/realizacje/${r.slug}/`} wariant="ciemny" aria-label={`Szczegóły projektu ${r.nazwa}`}>Zobacz szczegóły</Przycisk>
-              <Przycisk href={r.adres} zewn wariant="obrys" strzalka={false}>
-                Otwórz na żywo
+              <Przycisk href={r.adres} zewn wariant="ciemny" strzalka={false} magnes={false}>
+                Zobacz na żywo
                 <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </Przycisk>
+              <Przycisk href={`/realizacje/${r.slug}/`} wariant="obrys" magnes={false} aria-label={`Szczegóły projektu ${r.nazwa}`}>Szczegóły</Przycisk>
             </div>
           </div>
         </li>
@@ -79,62 +57,98 @@ const notatki = sections.notatki && !Astro.props.lista;
 </section>
 
 <style>
-  .lista { list-style: none; padding: 0; display: grid; gap: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
+  .lista { list-style: none; padding: 0; display: grid; gap: clamp(1.25rem, 1rem + 2vw, 2.5rem); }
 
-  .karta { display: grid; gap: clamp(2rem, 1.5rem + 2vw, 3rem); align-items: center; }
+  .karta {
+    display: grid;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    padding: clamp(0.6rem, 0.4rem + 0.6vw, 0.85rem);
+    box-shadow: var(--sh-2);
+  }
   @media (min-width: 960px) {
-    .karta { grid-template-columns: 1.3fr 1fr; gap: clamp(3rem, 6vw, 5.5rem); }
-    .karta--odwrocona { grid-template-columns: 1fr 1.3fr; }
+    .karta { grid-template-columns: 1.35fr 1fr; align-items: center; }
+    .karta--odwrocona { grid-template-columns: 1fr 1.35fr; }
     .karta--odwrocona .karta-wizual { order: 2; }
   }
-  .karta-wizual { padding-top: 6px; }
 
-  /* Markiza jako interakcja: przy najechaniu na kartę daszek „opada” o kilka pikseli,
-     a witryna lekko się podnosi. */
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .karta-wizual :global(.witryna) { transition: transform 520ms var(--ease-out); }
-    .karta:hover .karta-wizual :global(.witryna) { transform: translateY(-5px); }
-    .karta:hover .karta-wizual :global(.witryna-markiza) { transform: scaleY(1.22); }
+  /* --- Panel z mockupem ---------------------------------------------------- */
+  .karta-wizual {
+    --rx: 0deg;
+    --ry: 0deg;
+    --mx: 50%;
+    --my: 30%;
+    position: relative;
+    border-radius: calc(var(--r-xl) - 8px);
+    background:
+      radial-gradient(ellipse 70% 60% at var(--mx) var(--my), color-mix(in srgb, var(--poswiata) 24%, transparent), transparent 70%),
+      var(--tlo);
+    overflow: hidden;
+    perspective: 1200px;
+    isolation: isolate;
+  }
+  .wizual-siatka {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgb(0 0 0 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(0 0 0 / 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+    z-index: -1;
+  }
+  .ciemny .wizual-siatka {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  }
+  .wizual-mockup {
+    padding: clamp(1.75rem, 1rem + 4vw, 4rem) clamp(1.25rem, 0.5rem + 4vw, 4rem) clamp(1.25rem, 0.5rem + 3vw, 3rem);
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(1);
+    transform-style: preserve-3d;
+    transition: transform 700ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .karta-wizual:hover .wizual-mockup {
+      transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(1.035);
+      transition: transform 250ms var(--ease-out);
+    }
   }
 
-  /* Odręczne dopiski projektanta */
-  .notatka {
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-end;
-    gap: 0.2rem;
-    font-size: var(--t-sm);
-    font-weight: 500;
-    color: var(--morela-ink);
-    line-height: 1.2;
-    pointer-events: none;
-  }
-  .notatka span { transform: rotate(-3deg); max-width: 15rem; text-align: right; }
-  .notatka svg { flex-shrink: 0; color: var(--morela-ink); }
-  .notatka--ekran { margin: 0 12% -0.4rem auto; }
-  .notatka--ekran svg { transform: translateY(6px); }
-  .notatka--telefon { align-items: flex-start; margin: 1.6rem 0 0 auto; }
-  .notatka--telefon svg { transform: translateY(-14px); }
-  .notatka--telefon span { margin-top: 0.4rem; }
-
-  .znaczniki { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  /* --- Tekst ------------------------------------------------------------- */
+  .karta-tresc { padding: clamp(1.25rem, 0.8rem + 2vw, 3rem); }
+  .znaczniki { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
   .znacznik {
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 560;
     padding: 0.3rem 0.65rem;
     border-radius: var(--r-pill);
     border: 1px solid var(--line);
     color: var(--muted);
-    background: var(--surface);
   }
-  .znacznik--typ { background: var(--morela-soft); border-color: transparent; color: var(--morela-ink); }
-  .znacznik--klient { background: var(--accent-soft); color: var(--accent); }
-  .nazwa { font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.75rem); line-height: 1; letter-spacing: -0.035em; }
-  .typ { margin-top: 0.5rem; font-weight: 600; color: var(--ink-2); }
-  .opis { margin-top: 0.85rem; color: var(--muted); max-width: 30rem; }
-  .wyrozniki { list-style: none; padding: 0; margin-top: 1.25rem; display: grid; gap: 0.55rem; }
-  .wyrozniki li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: var(--t-sm); font-weight: 500; }
-  .wyrozniki svg { color: var(--accent); flex-shrink: 0; margin-top: 0.2em; }
+  .znacznik--rodzaj { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+  .nazwa {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 1.6rem + 2.2vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .typ { margin-top: 0.5rem; font-weight: 560; color: var(--ink-2); }
+  .opis { margin-top: 1rem; color: var(--muted); font-size: var(--t-sm); max-width: 30rem; }
+  .wyrozniki { list-style: none; padding: 0; margin-top: 1.5rem; border-top: 1px solid var(--line); }
+  .wyrozniki li {
+    display: flex;
+    gap: 0.85rem;
+    align-items: baseline;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--t-sm);
+    font-weight: 500;
+  }
+  .wnr { font-size: 0.75rem; color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 600; }
   .akcje { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
   .akcje :global(.btn) { min-height: 48px; }
 </style>
