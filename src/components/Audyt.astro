@@ -18,7 +18,8 @@ import { url, absUrl } from '../lib/url';
     </div>
 
     <div class="uklad">
-      <ul class="lista" aria-label="Lista kontrolna – zaznacz, co dotyczy Twojej strony">
+      <div class="lewa">
+      <ul class="lista" data-audyt-lista aria-label="Lista kontrolna – zaznacz, co dotyczy Twojej strony">
         {audyt.punkty.map((p, i) => (
           <li data-reveal style={`--d:${i % 2}`}>
             <input type="checkbox" id={`audyt-${i}`} class="sr-only pole-wyboru" />
@@ -34,6 +35,12 @@ import { url, absUrl } from '../lib/url';
           </li>
         ))}
       </ul>
+      <p class="zacheta" data-audyt-zacheta hidden aria-live="polite">
+        <span class="zacheta-liczba"><span data-audyt-ile>2</span> z {audyt.punkty.length}</span>
+        <span class="zacheta-tekst">Tyle miejsc, w których strona może tracić klientów. Wyślij link – sprawdzę ją za darmo i odpiszę, co poprawić najpierw.</span>
+        <a href="#au-link" class="link-strzalka zacheta-link" data-audyt-do-formularza>Poproś o mini-audyt<Strzalka /></a>
+      </p>
+      </div>
 
       <div class="oferta" data-formularz-kontener data-ukryj-pasek data-reveal style="--d:1">
         <div class="oferta-gora">
@@ -85,6 +92,36 @@ import { url, absUrl } from '../lib/url';
 <style>
   .uklad { display: grid; gap: clamp(2rem, 1.5rem + 2vw, 3rem); align-items: start; }
   @media (min-width: 1000px) { .uklad { grid-template-columns: 1.25fr 1fr; } }
+
+  .zacheta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 1rem;
+    align-items: center;
+    margin-top: 1rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--r-md);
+    background: var(--morela-soft);
+    color: var(--ink);
+  }
+  .zacheta[hidden] { display: none; }
+  .zacheta-liczba {
+    grid-row: span 2;
+    font-family: var(--f-display);
+    font-weight: 750;
+    font-size: 1.6rem;
+    letter-spacing: -0.03em;
+    color: var(--morela-ink);
+    white-space: nowrap;
+  }
+  .zacheta-tekst { font-size: var(--t-sm); line-height: 1.45; }
+  .zacheta-link { justify-self: start; }
+  .zacheta.wchodzi { animation: zacheta 480ms var(--ease-out) both; }
+  @keyframes zacheta { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .zacheta.wchodzi { animation: none; } }
+  .oferta:global(.podswietl) { animation: podswietl 1.4s var(--ease-out); }
+  @keyframes podswietl { 30% { transform: translateY(-4px); } }
+  @media (prefers-reduced-motion: reduce) { .oferta:global(.podswietl) { animation: none; } }
 
   .lista { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
   @media (min-width: 640px) { .lista { grid-template-columns: 1fr 1fr; } }

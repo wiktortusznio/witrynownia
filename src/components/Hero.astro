@@ -2,11 +2,22 @@
 import Przycisk from './Przycisk.astro';
 import Ilustracja from './Ilustracja.astro';
 import SzybkaWycena from './SzybkaWycena.astro';
-import { hero, ctaGlowne, sections } from '../data/site';
+import { hero, ctaGlowne, sections, pakiety } from '../data/site';
+import { zl } from '../lib/format';
 
 // {słowo} w nagłówku = wyróżnienie kolorem. Kropka kończy pierwszą linię.
 const [pierwsze, ...reszta] = hero.naglowek.split('. ');
 const naHtml = (t: string) => t.replace(/\{(.+?)\}/g, '<span class="akcent">$1</span>');
+
+// Pasek zaufania: przy „Jasne ceny” dopisujemy najniższą cenę z cennika.
+// Liczby dostają znacznik data-licz – przy pierwszym pojawieniu „doliczają się” (raz).
+const najnizsza = Math.min(...pakiety.map((p) => p.cena));
+const zaufanie = hero.zaufanie.map((z) => (z === 'Jasne ceny' ? `${z} od ${zl(najnizsza)}` : z));
+// cała grupa („7–14 dni”, „999 zł”) zostaje w jednej linii
+const licznik = (n: string) =>
+  '<span class="licz"><span class="licz-duch">' + n + '</span><span data-licz="' + n + '">' + n + '</span></span>';
+const zLiczbami = (t: string) =>
+  t.replace(/\d+(?:–\d+)?(?:\s(?:zł|dni))?/g, (grupa) => '<span class="nw">' + grupa.replace(/\d+/g, licznik) + '</span>');
 ---
 <section class="hero" aria-labelledby="hero-tytul">
   <div class="kontener hero-uklad">
@@ -30,11 +41,11 @@ const naHtml = (t: string) => t.replace(/\{(.+?)\}/g, '<span class="akcent">$1</
 
   <div class="kontener">
     {sections.szybkaWycena && <div class="hero-formularz"><SzybkaWycena /></div>}
-    <ul class="zaufanie" aria-label="Dlaczego Witrynownia">
-      {hero.zaufanie.map((z) => (
+    <ul class="zaufanie" aria-label="Dlaczego Witrynownia" data-liczniki>
+      {zaufanie.map((z) => (
         <li>
           <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="m5 10.4 3.2 3.2L15 6.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          {z}
+          <span><span class="sr-only">{z}</span><span aria-hidden="true" set:html={zLiczbami(z)} /></span>
         </li>
       ))}
     </ul>
@@ -126,6 +137,11 @@ const naHtml = (t: string) => t.replace(/\{(.+?)\}/g, '<span class="akcent">$1</
     line-height: 1.3;
   }
   .zaufanie svg { color: var(--accent); flex-shrink: 0; }
+  /* „duch” rezerwuje szerokość docelowej liczby – tekst nie skacze przy doliczaniu */
+  .zaufanie :global(.licz) { display: inline-grid; font-variant-numeric: tabular-nums; }
+  .zaufanie :global(.licz > *) { grid-area: 1 / 1; text-align: right; }
+  .zaufanie :global(.licz-duch) { visibility: hidden; }
+  .zaufanie :global(.nw) { white-space: nowrap; }
   @media (min-width: 900px) {
     .zaufanie { display: flex; justify-content: space-between; }
   }

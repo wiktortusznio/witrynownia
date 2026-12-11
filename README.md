@@ -33,6 +33,11 @@ Gdy wpiszesz prawdziwą informację, usuń znacznik z tekstu w `site.ts`.
 | `problemy`, `pasekBranz` | stare sekcje z wersji 1 (problemy, przesuwany pasek) | wyłączone |
 | `landingPage`, `stronaFirmowa`, `stronaDlaSklepu` | podstrony oferty (wyłączona = strona w ogóle się nie buduje i znika z menu) | włączone |
 | `poradnik` | lista artykułów `/poradnik/` i link w menu | **wyłączony** |
+| `kreator` | mini-kreator „Który pakiet dla mnie?” (3 pytania) pod cennikiem | włączony |
+| `cenaZOpieka` | przełącznik w cenniku „Jednorazowo / Z Opieką na 12 miesięcy” | włączony |
+| `widokTelefonu` | przełącznik „Komputer / Telefon” przy realizacjach | włączony |
+| `notatki` | odręczne dopiski przy realizacjach (treść: pole `notatka` w `realizacje.ts`) | włączony |
+| `podpis` | odręczny podpis „Wiktor” w sekcji O mnie | włączony |
 
 Wyłączenie: zmień `true` na `false`, zapisz (na GitHubie: ołówek → **Commit changes**).
 Po 1–2 minutach strona opublikuje się bez tej sekcji.
@@ -92,31 +97,38 @@ Treść podstron `/landing-page/`, `/strona-firmowa/`, `/strona-dla-sklepu/` jes
 Wszystkie korzystają z jednego wzoru `src/pages/[usluga].astro` i same trafiają do mapy strony.
 
 ## Jak cofnąć aktualizację
-Wersja 2 powstała na osobnej gałęzi `aktualizacja-v2`. Wersja 1 jest zachowana na gałęzi
-`kopia-wersja-1` (i w znaczniku `wersja-1`, jeśli go utworzysz – patrz niżej).
+Każda większa zmiana powstaje na osobnej gałęzi i trafia na stronę dopiero po zatwierdzeniu
+Pull Requesta. Punkty powrotu:
 
-**1. Zanim zatwierdzisz Pull Request** – nic nie trzeba cofać. Jeśli v2 Ci się nie podoba:
-Pull Request „Aktualizacja v2” → na dole **Close pull request**. Na stronie nic się nie zmieni.
+| Znacznik | Co to jest | Kopia na gałęzi |
+|---|---|---|
+| `wersja-1` | pierwsza wersja strony | `kopia-wersja-1` |
+| `wersja-2` | wersja 2 (przed poprawkami 2.1) | stan `main` sprzed PR „Aktualizacja v2.1” |
 
-**2. Po zatwierdzeniu (merge)** – najprościej:
-Pull Request „Aktualizacja v2” → na dole przycisk **Revert** → **Create pull request** →
-**Merge pull request**. Po 1–2 minutach wróci wersja 1.
+**1. Zanim zatwierdzisz Pull Request** – nic nie trzeba cofać. Jeśli zmiany Ci się nie podobają:
+w Pull Requeście (np. „Aktualizacja v2.1”) kliknij na dole **Close pull request**.
+Na stronie nic się nie zmieni.
 
-**3. Awaryjnie – przywrócenie wersji 1 w całości** (gdy Revert nie zadziała):
-w zakładce **Code** wybierz gałąź `kopia-wersja-1` → **Contribute / Compare** → otwórz
-Pull Request do `main` z tytułem „Powrót do wersji 1” i zatwierdź go. W razie problemu
-napisz do mnie (Claude) – przywrócę stan z `kopia-wersja-1`.
+**2. Po zatwierdzeniu (merge)** – najprościej: otwórz ten Pull Request → na dole przycisk
+**Revert** → **Create pull request** → **Merge pull request**. Po 1–2 minutach wróci
+poprzednia wersja (dla v2.1 – wersja 2).
 
-**Znacznik `wersja-1`.** Nie mogłem go wysłać na GitHuba (brak uprawnień), więc utwórz go
-sam, zanim zatwierdzisz v2: **Releases** → **Draft a new release** → **Choose a tag** →
-wpisz `wersja-1` → **Create new tag** → *Target*: `main` → **Publish release**.
+**3. Powrót do konkretnej wersji w całości** (gdy Revert nie wystarczy): zakładka **Code** →
+przełącznik gałęzi → zakładka **Tags** → wybierz `wersja-2` (albo `wersja-1`) →
+napisz do mnie (Claude): „przywróć stronę do znacznika wersja-2”. Przygotuję Pull Request,
+który przywraca tamten stan, a Ty go zatwierdzisz.
 
-**4. Wyłączenie jednej sekcji** zamiast cofania wszystkiego: w `src/data/site.ts`
+**Jak utworzyć znacznik na GitHubie** (jeśli go nie ma na liście **Tags**):
+**Releases** → **Draft a new release** → **Choose a tag** → wpisz nazwę (np. `wersja-2`) →
+**Create new tag** → *Target*: `main` (przed zatwierdzeniem v2.1) → **Publish release**.
+
+**4. Wyłączenie jednej sekcji lub funkcji** zamiast cofania wszystkiego: w `src/data/site.ts`
 zmień jej włącznik w `sections` na `false` (tabela wyżej).
 
 ## Co jest gdzie (dla ciekawych)
 - `src/components/` – sekcje strony (Hero, Witryna, Realizacje, Audyt, Porownanie, Cennik, Proces, Faq, Kontakt…)
 - `src/components/Ilustracja.astro` – rysunki liniowe (witryna, przeglądarka, telefon, lupa)
+- `src/components/Kreator.astro`, `Podpis.astro` – kreator pakietu i odręczny podpis
 - `src/scripts/efekty.ts` – menu, formularze (sprawdzanie pól), animacje i interakcje (wszystko działa też bez JS i przy wyłączonych animacjach)
 - `src/integrations/typografia.mjs` – polska typografia (sierotki, myślniki) przy budowaniu
 - `scripts/zrzuty.mjs`, `scripts/og.mjs` – automatyczne zrzuty i grafika OG

@@ -3,64 +3,57 @@ import Ikona from './Ikona.astro';
 import { coDostajesz } from '../data/site';
 ---
 <section class="sekcja dostajesz" aria-labelledby="dostajesz-tytul">
-  <div class="kontener">
-    <div class="naglowek-sekcji naglowek-sekcji--rzad">
-      <div>
+  <div class="kontener uklad">
+    <div class="lewa">
+      <div class="przyklejone">
         <p class="etykieta" data-reveal>W cenie</p>
         <h2 id="dostajesz-tytul" class="tytul-sekcji" data-reveal style="--d:1">Co <em>dostajesz</em> w każdym projekcie</h2>
+        <p class="wstep" data-reveal style="--d:2">{coDostajesz.wstep}</p>
       </div>
-      <p class="wstep" data-reveal style="--d:2">{coDostajesz.wstep}</p>
     </div>
 
-    <ul class="siatka">
+    <ol class="lista">
       {coDostajesz.elementy.map((e, i) => (
-        <li class="element" data-reveal style={`--d:${i % 4}`}>
-          <span class="ikona-ramka"><Ikona nazwa={e.ikona} rozmiar={26} /></span>
+        <li class="element" data-reveal style={`--d:${i % 2}`}>
+          <span class="nr" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <div>
-            <h3>{e.tytul}</h3>
+            <h3><Ikona nazwa={e.ikona} rozmiar={22} />{e.tytul}</h3>
             <p>{e.opis}</p>
           </div>
         </li>
       ))}
-    </ul>
+    </ol>
   </div>
 </section>
 
 <style>
-  .siatka {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: 0.75rem;
+  /* Układ redakcyjny: nagłówek po lewej (przyklejony), po prawej numerowana lista
+     w dwóch kolumnach, oddzielona liniami – bez kart. */
+  .uklad { display: grid; gap: clamp(2rem, 1.5rem + 2vw, 3rem); }
+  @media (min-width: 1000px) {
+    .uklad { grid-template-columns: 0.8fr 1.6fr; gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+    .przyklejone { position: sticky; top: calc(var(--naglowek-h) + 2.5rem); }
   }
-  @media (min-width: 600px) { .siatka { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1024px) { .siatka { grid-template-columns: repeat(4, 1fr); gap: 1rem; } }
+  .lewa .wstep { margin-top: 1.25rem; }
 
+  .lista { list-style: none; padding: 0; display: grid; column-gap: clamp(2rem, 4vw, 3.5rem); }
+  @media (min-width: 640px) { .lista { grid-template-columns: 1fr 1fr; } }
   .element {
     display: grid;
-    grid-template-columns: 48px 1fr;
-    gap: 1rem;
-    padding: 1.25rem;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r-md);
-    transition: border-color var(--t-med), box-shadow var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out);
+    grid-template-columns: 2.6rem 1fr;
+    gap: 0.75rem;
+    padding: 1.35rem 0 1.5rem;
+    border-top: 1px solid var(--line);
   }
-  @media (min-width: 1024px) {
-    .element { grid-template-columns: 1fr; padding: 1.5rem; gap: 1.25rem; }
+  .nr {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--morela-ink);
+    padding-top: 0.2rem;
+    font-variant-numeric: tabular-nums;
   }
-  @media (hover: hover) {
-    .element:hover { border-color: #d3cab8; box-shadow: var(--sh-2); transform: translateY(-3px); }
-  }
-  .ikona-ramka {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 12px 12px 18px 18px;
-    background: var(--bg-2);
-    color: var(--ink);
-  }
-  h3 { font-size: 1.125rem; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
-  .element p { font-size: var(--t-sm); color: var(--muted); line-height: 1.55; }
+  h3 { display: flex; align-items: center; gap: 0.55rem; font-size: 1.15rem; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+  h3 :global(.ikona) { flex-shrink: 0; color: var(--accent); }
+  .element p { font-size: var(--t-sm); color: var(--muted); line-height: 1.55; max-width: 30rem; }
 </style>

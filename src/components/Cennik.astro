@@ -1,8 +1,12 @@
 ---
+// Cennik – wygląd kart z wersji 1 (wyróżniony, uniesiony pakiet „Polecany”, pasek Opieki),
+// z wersji 2 zostaje wiersz „Projekt indywidualny” pod pakietami.
+// Wersja 2.1: przełącznik „Jednorazowo / Z Opieką na 12 miesięcy” (flaga sections.cenaZOpieka).
 import Ikona from './Ikona.astro';
 import Strzalka from './Strzalka.astro';
+import Kreator from './Kreator.astro';
 import { pakiety, opieka, cennik, cennikDodatki, sections, site } from '../data/site';
-import { zl } from '../lib/format';
+import { zl, liczba } from '../lib/format';
 import { url } from '../lib/url';
 import { tekst } from '../lib/tekst';
 
@@ -23,48 +27,60 @@ const {
   pelny = true,
 } = Astro.props;
 const lista = tylko ? pakiety.filter((p) => tylko.includes(p.id)) : pakiety;
+const wiele = lista.length > 1;
 const [przed, po] = cennik.podpowiedz.split('Zadzwoń');
 const linkPakietu = (pid: string) => url(`/?pakiet=${pid}#kontakt`);
+const rok = (cena: number) => cena + 12 * opieka.cena;
 ---
-<section id={id} class="sekcja cennik" aria-labelledby={`${id}-tytul`}>
+<section id={id} class="sekcja cennik" aria-labelledby={`${id}-tytul`} data-cennik>
   <div class="kontener">
     <div class="naglowek-sekcji naglowek-sekcji--rzad">
       <div>
         <p class="etykieta" data-reveal>Oferta i cennik</p>
         <h2 id={`${id}-tytul`} class="tytul-sekcji" data-reveal style="--d:1" set:html={naglowek} />
       </div>
-      <p class="wstep" data-reveal style="--d:2">{wstep}</p>
+      <div>
+        <p class="wstep" data-reveal style="--d:2">{wstep}</p>
+        {sections.cenaZOpieka && (
+          <div class="okres" role="group" aria-label="Pokaż cenę" data-okres hidden>
+            <button type="button" class="okres-opcja" aria-pressed="true" data-okres-wybor="raz">Jednorazowo</button>
+            <button type="button" class="okres-opcja" aria-pressed="false" data-okres-wybor="rok">Z Opieką na 12 miesięcy</button>
+            <span class="okres-suwak" aria-hidden="true"></span>
+          </div>
+        )}
+      </div>
     </div>
+
+    <p class="sr-only" aria-live="polite" data-okres-komunikat></p>
 
     <ul class:list={['pakiety', `pakiety--${lista.length}`]}>
       {lista.map((p, i) => (
-        <li class:list={['pakiet', { 'pakiet--polecany': p.polecany && lista.length > 1 }]} data-reveal style={`--d:${i}`}>
-          <span class="markiza pakiet-markiza" aria-hidden="true"></span>
-          <div class="pakiet-wnetrze">
-            <div class="pakiet-gora">
-              <h3 class="pakiet-nazwa">{p.nazwa}</h3>
-              {p.polecany && lista.length > 1 && <span class="odznaka">Polecany</span>}
-            </div>
-            <p class="cena">
-              {p.cenaOd && <span class="cena-od">od</span>}
-              <span class="kwota">{zl(p.cena)}</span>
-              <span class="cena-dop">jednorazowo</span>
-            </p>
-            <p class="dla">{p.dla}</p>
-            <div class="cechy">
-              {p.wstep && <p class="cechy-wstep">{p.wstep}</p>}
-              <ul>
-                {p.cechy.map((c) => <li><Ikona nazwa="check" rozmiar={18} />{c}</li>)}
-              </ul>
-            </div>
-            <a
-              href={linkPakietu(p.id)}
-              class:list={['btn', p.polecany && lista.length > 1 ? 'btn--glowny' : 'btn--obrys', 'pakiet-btn']}
-              data-pakiet={p.id}
-            >
-              Wybieram {p.nazwa}<Strzalka />
-            </a>
+        <li class:list={['pakiet', { 'pakiet--polecany': p.polecany && wiele }]} data-reveal style={`--d:${i}`}>
+          <div class="pakiet-gora">
+            <h3 class="pakiet-nazwa">{p.nazwa}</h3>
+            {p.polecany && wiele && <span class="odznaka">Polecany</span>}
           </div>
+          <p class="cena">
+            {p.cenaOd && <span class="cena-od">od</span>}
+            <span class="kwota" data-kwota data-raz={p.cena} data-rok={rok(p.cena)}>{zl(p.cena)}</span>
+            <span class="cena-dop" data-dop data-raz="jednorazowo" data-rok="pierwszy rok">jednorazowo</span>
+          </p>
+          <p class="wyliczenie" data-wyliczenie hidden>{zl(p.cena)} + 12 × {zl(opieka.cena)} Opieki. Kolejne lata: {liczba(12 * opieka.cena)} zł rocznie.</p>
+          <p class="dla">{p.dla}</p>
+          <div class="cechy">
+            {p.wstep && <p class="cechy-wstep">{p.wstep}</p>}
+            <ul>
+              {p.cechy.map((c) => <li><Ikona nazwa="check" rozmiar={18} />{c}</li>)}
+            </ul>
+          </div>
+          <a
+            href={linkPakietu(p.id)}
+            class:list={['btn', p.polecany && wiele ? 'btn--glowny' : 'btn--obrys', 'pakiet-btn']}
+            data-pakiet={p.id}
+            data-magnes
+          >
+            Wybieram {p.nazwa}<Strzalka />
+          </a>
         </li>
       ))}
     </ul>
@@ -95,9 +111,11 @@ const linkPakietu = (pid: string) => url(`/?pakiet=${pid}#kontakt`);
         <ul class="opieka-cechy">
           {opieka.cechy.map((c) => <li><Ikona nazwa="check" rozmiar={18} />{c}</li>)}
         </ul>
-        <a href={linkPakietu(opieka.id)} class="btn btn--obrys opieka-btn" data-pakiet={opieka.id}>Zapytaj o Opiekę<Strzalka /></a>
+        <a href={linkPakietu(opieka.id)} class="btn btn--obrys opieka-btn" data-pakiet={opieka.id} data-magnes>Zapytaj o Opiekę<Strzalka /></a>
       </div>
     )}
+
+    {pelny && sections.kreator && <Kreator />}
 
     <div class="pod-cennikiem" data-reveal>
       <div>
@@ -110,6 +128,47 @@ const linkPakietu = (pid: string) => url(`/?pakiet=${pid}#kontakt`);
 </section>
 
 <style>
+  /* --- Przełącznik okresu ------------------------------------------------- */
+  .okres {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: auto auto;
+    margin-top: 1.5rem;
+    padding: 4px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    isolation: isolate;
+  }
+  .okres[hidden] { display: none; }
+  .okres-opcja {
+    position: relative;
+    z-index: 1;
+    border: 0;
+    background: none;
+    padding: 0.55rem 1rem;
+    border-radius: var(--r-pill);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--muted);
+    transition: color var(--t-med);
+  }
+  .okres-opcja[aria-pressed='true'] { color: #fff; }
+  .okres-suwak {
+    position: absolute;
+    z-index: 0;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: var(--w, 50%);
+    border-radius: var(--r-pill);
+    background: var(--ink);
+    transform: translateX(var(--x, 4px));
+    transition: transform 420ms var(--ease-out), width 420ms var(--ease-out);
+  }
+  @media (max-width: 420px) { .okres-opcja { padding-inline: 0.75rem; font-size: var(--t-xs); } }
+
+  /* --- Karty (wygląd z wersji 1) ------------------------------------------ */
   .pakiety { list-style: none; padding: 0; display: grid; gap: 1rem; align-items: stretch; }
   @media (min-width: 1000px) {
     .pakiety--3 { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
@@ -124,73 +183,78 @@ const linkPakietu = (pid: string) => url(`/?pakiet=${pid}#kontakt`);
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
+    padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
     box-shadow: var(--sh-1);
-    overflow: hidden;
-    transition: box-shadow var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out);
   }
-  @media (hover: hover) { .pakiet:hover { box-shadow: var(--sh-2); transform: translateY(-3px); } }
-  .pakiet-markiza { --m-a: #e8e0d0; --m-b: #fff; --m-pas: 12px; --fala: 20px; flex-shrink: 0; }
-  .pakiet--polecany .pakiet-markiza { --m-a: var(--accent); --m-b: #fff; }
-  .pakiet-wnetrze { display: flex; flex-direction: column; flex: 1; padding: clamp(1.1rem, 0.9rem + 1vw, 1.9rem); padding-top: 0.9rem; }
   .pakiet--polecany {
     background: var(--ink);
     color: var(--on-dark);
     border-color: var(--ink);
-    box-shadow: var(--sh-3);
+    box-shadow: var(--sh-3), 0 40px 80px -40px rgb(20 27 61 / 0.45);
     color-scheme: dark;
   }
+  @media (min-width: 1000px) {
+    .pakiet--polecany { transform: translateY(-14px); margin-bottom: -14px; }
+    :global(.js) .pakiet--polecany[data-reveal]:global(.widoczny) { transform: translateY(-14px); }
+  }
+  .pakiet > * { position: relative; }
 
   .pakiet-gora { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .pakiet-nazwa { font-family: var(--f-sans); font-size: var(--t-sm); font-weight: 700; letter-spacing: 0.1em; }
+  .pakiet-nazwa { font-family: var(--f-sans); font-size: var(--t-sm); font-weight: 700; letter-spacing: 0.12em; }
   .odznaka {
+    display: inline-flex;
+    align-items: center;
     font-size: 0.75rem;
     font-weight: 600;
-    padding: 0.3rem 0.65rem;
+    padding: 0.32rem 0.7rem;
     border-radius: var(--r-pill);
     background: var(--morela);
     color: var(--ink);
   }
   .odznaka--jasna { background: var(--accent-soft); color: var(--accent); }
 
-  .cena { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.5rem; margin-top: 1.1rem; }
+  .cena { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.6rem; margin-top: 1.5rem; }
   .kwota {
     font-family: var(--f-display);
     font-weight: 750;
-    font-size: clamp(2.4rem, 2rem + 1.6vw, 3.1rem);
+    font-size: clamp(2.6rem, 2.1rem + 1.6vw, 3.2rem);
     line-height: 1;
     letter-spacing: -0.04em;
-    font-variant-numeric: lining-nums;
+    font-variant-numeric: tabular-nums lining-nums;
   }
-  .cena-od { font-family: var(--f-display); font-size: 1.35rem; font-weight: 600; }
+  .cena-od { font-family: var(--f-display); font-size: 1.5rem; font-weight: 600; line-height: 1; margin-right: -0.25rem; }
   .cena-dop { font-size: var(--t-sm); color: var(--muted); }
+  .wyliczenie { margin-top: 0.5rem; font-size: var(--t-xs); color: var(--muted); }
   .pakiet--polecany .cena-dop,
   .pakiet--polecany .dla,
+  .pakiet--polecany .wyliczenie,
   .pakiet--polecany .cechy-wstep { color: var(--on-dark-muted); }
-  .dla { margin-top: 0.7rem; font-size: var(--t-sm); color: var(--muted); }
+  .dla { margin-top: 0.75rem; font-size: var(--t-sm); color: var(--muted); }
   @media (min-width: 1000px) { .pakiety--3 .dla { min-height: 3.2em; } }
 
-  .cechy { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); flex: 1; }
+  .cechy { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); flex: 1; }
   .pakiet--polecany .cechy { border-color: var(--line-dark); }
-  .cechy-wstep { font-size: var(--t-xs); font-weight: 600; color: var(--muted); margin-bottom: 0.7rem; }
+  .cechy-wstep { font-size: var(--t-xs); font-weight: 600; color: var(--muted); margin-bottom: 0.75rem; }
   .cechy ul,
-  .opieka-cechy { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
+  .opieka-cechy { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
   .cechy li,
   .opieka-cechy li { display: flex; gap: 0.6rem; font-size: var(--t-sm); line-height: 1.45; }
   .cechy :global(.ikona),
   .opieka-cechy :global(.ikona) { flex-shrink: 0; color: var(--accent); margin-top: 0.1em; }
   .pakiet--polecany .cechy :global(.ikona) { color: var(--accent-on-dark); }
 
-  .pakiet-btn { margin-top: 1.75rem; width: 100%; }
+  .pakiet-btn { margin-top: 2rem; width: 100%; }
+  .pakiet--polecany .btn--glowny { box-shadow: 0 10px 30px -10px rgb(43 63 224 / 0.9); }
 
   .notka { margin-top: 1rem; font-size: var(--t-sm); color: var(--ink-2); max-width: 44rem; }
 
-  /* --- Projekt indywidualny ---------------------------------------------- */
+  /* --- Projekt indywidualny (z wersji 2) ---------------------------------- */
   .indywidualny {
-    margin-top: 1rem;
+    margin-top: 1.25rem;
     display: grid;
     gap: 0.5rem 2rem;
     align-items: center;
-    padding: 1.25rem clamp(1.1rem, 0.9rem + 1vw, 1.9rem);
+    padding: 1.25rem clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
     border: 1px dashed #c4bba9;
     border-radius: var(--r-lg);
   }
@@ -198,27 +262,29 @@ const linkPakietu = (pid: string) => url(`/?pakiet=${pid}#kontakt`);
   .indywidualny .indywidualny-cena { font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; color: var(--ink); margin: 0; }
   @media (min-width: 800px) { .indywidualny { grid-template-columns: 1fr auto auto; } }
 
-  /* --- Opieka ------------------------------------------------------------- */
+  /* --- Pasek Opieki (z wersji 1) ------------------------------------------ */
   .opieka {
-    margin-top: 1rem;
+    margin-top: 1.25rem;
     display: grid;
-    gap: 1.25rem;
+    gap: 1.5rem;
     align-items: center;
-    background: var(--bg-2);
+    background:
+      repeating-linear-gradient(-45deg, transparent 0 11px, rgb(20 27 61 / 0.035) 11px 12px),
+      var(--bg-2);
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
-    padding: clamp(1.1rem, 0.9rem + 1vw, 1.9rem);
+    padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
   }
   .opieka .pakiet-gora { justify-content: flex-start; }
-  .opieka .cena { margin-top: 0.75rem; }
-  .opieka .kwota { font-size: clamp(2rem, 1.7rem + 1vw, 2.5rem); }
+  .opieka .cena { margin-top: 1rem; }
+  .opieka .kwota { font-size: clamp(2.3rem, 1.9rem + 1.5vw, 3rem); }
   @media (min-width: 1000px) {
     .opieka { grid-template-columns: 1fr 1.3fr auto; gap: 3rem; }
     .opieka-cechy { grid-template-columns: 1fr 1fr; }
   }
 
   .pod-cennikiem {
-    margin-top: 1.75rem;
+    margin-top: 2rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;

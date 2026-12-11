@@ -1,5 +1,40 @@
 # Historia zmian
 
+## Wersja 2.1 – poprawki (grudzień 2026)
+
+Gałąź `aktualizacja-v2-1`. Punkt powrotu do v2: znacznik `wersja-2`.
+
+### Przywrócone z wersji 1 (w kolorach i krojach v2)
+- „Jak pracuję”: na komputerze przyklejona lewa kolumna z dużym licznikiem kroków,
+  linia postępu rośnie przy przewijaniu, kolejne kroki się podświetlają; na telefonie pionowa oś.
+  Sekcja jest granatowa – jedna ciemna sekcja dla rytmu strony – i kończy się falistym brzegiem.
+- Cennik: karty z wersji 1 – uniesiony, granatowy pakiet „Polecany”, pasek Opieki
+  w delikatne paski. Z wersji 2 zostaje wiersz „Projekt indywidualny” pod pakietami.
+- Animowana strzałka w przyciskach i efekt „magnetyczny” przycisków (komputer).
+
+### Nowe interakcje
+- Realizacje: zrzuty przewijają się ok. 2 razy szybciej (ok. 10 s, pauza na górze i dole);
+  po najechaniu myszą przewijanie przyspiesza, a kółkiem myszy można przewijać zrzut w ramce.
+- Przełącznik „Komputer / Telefon” przy każdej realizacji (płynna podmiana zrzutu).
+- Markiza jako interakcja: przy najechaniu na realizację daszek lekko opada, a witryna się unosi;
+  pod przyciskami głównymi na najechanie pojawia się mały falisty brzeg.
+- Cennik: przełącznik „Jednorazowo / Z Opieką na 12 miesięcy” – koszt pierwszego roku
+  (cena pakietu + 12 × 129 zł) liczony z danych w `site.ts`, liczby zmieniają się płynnie.
+- Mini-kreator „Który pakiet dla mnie?” – 3 pytania, wynik z przyciskiem „Wybieram”,
+  który wypełnia pole „Pakiet” w formularzu.
+- Pasek zaufania w pierwszym ekranie: „Jasne ceny od 999 zł”; liczby raz się „doliczają”.
+- „Sprawdź swoją obecną stronę”: po zaznaczeniu 2+ punktów pojawia się zachęta do mini-audytu.
+- Przy wyłączonych animacjach (prefers-reduced-motion) wszystko działa, tylko bez ruchu.
+
+### „Ręczna robota” i zróżnicowane układy
+- Odręczny podpis „Wiktor” (rysuje się raz) w sekcji O mnie.
+- 3 odręczne dopiski projektanta przy realizacjach na stronie głównej.
+- „Co dostajesz”: zamiast siatki kart – numerowana lista w dwóch kolumnach obok przyklejonego nagłówka.
+- „Możliwość rozbudowy”: tekst z ilustracją obok listy połączonej przerywaną linią, węższa sekcja.
+
+### Bez zmian
+- Domena, CNAME, klucz Web3Forms, adresy podstron, kwoty i zakres pakietów, treści tekstów.
+
 ## Wersja 2 – aktualizacja (grudzień 2026)
 
 Gałąź `aktualizacja-v2`. Wersja 1 zachowana na gałęzi `kopia-wersja-1`.

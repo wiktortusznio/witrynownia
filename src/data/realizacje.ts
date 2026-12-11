@@ -29,6 +29,9 @@ export type Realizacja = {
   wyzwanie: string;
   rozwiazanie: string[];
   funkcje: { tytul: string; opis: string }[];
+  // odręczny dopisek projektanta przy witrynie na stronie głównej (opcjonalny, flaga sections.notatki)
+  // gdzie: 'ekran' – strzałka do zrzutu, 'telefon' – strzałka do małego telefonu
+  notatka?: { tekst: string; gdzie: 'ekran' | 'telefon' };
 };
 
 const lista: Realizacja[] = [
@@ -50,6 +53,7 @@ const lista: Realizacja[] = [
     poswiata: '#C8F23A',
     ciemny: true,
     pakiet: 'sprzedaz',
+    notatka: { tekst: 'cena widoczna od pierwszego ekranu', gdzie: 'ekran' },
     opisKrotki: 'Strona sprzedażowa lampy podświetlającej biurko. Jeden produkt, jedna decyzja: kup teraz.',
     cel: 'Marka sprzedająca jeden produkt – lampę LED za monitor – potrzebuje strony, która sama prowadzi klienta od pierwszego wrażenia do zakupu. Bez sklepu z dziesiątkami kategorii, bez rozpraszaczy.',
     wyzwanie: 'Produkt jest nowy i nikt go nie zna. Klient trafia z reklamy, ma kilka sekund uwagi i jedno pytanie w głowie: „czym to się różni od zwykłej taśmy LED za 50 zł?”. Strona musi na to odpowiedzieć, zanim klient zamknie kartę – i to uczciwie, bez wymyślonych liczników i opinii.',
@@ -86,6 +90,7 @@ const lista: Realizacja[] = [
     poswiata: '#2F4A3E',
     ciemny: false,
     pakiet: 'firma',
+    notatka: { tekst: 'rezerwacja zawsze pod kciukiem', gdzie: 'telefon' },
     opisKrotki: 'Kameralny salon damsko-męski. Strona, która zamienia oglądanie w rezerwację wizyty.',
     cel: 'Salon fryzjerski potrzebuje strony, na której klientka w kilka sekund sprawdzi ceny, zobaczy efekty pracy i zarezerwuje wizytę – najczęściej z telefonu, w przerwie w pracy.',
     wyzwanie: 'Cenniki salonów to zwykle długie tabele, nieczytelne na telefonie. Do tego klientki boją się, że „na miejscu wyjdzie drożej”. Strona musi być ciepła i elegancka, ale przede wszystkim przejrzysta.',
@@ -122,6 +127,7 @@ const lista: Realizacja[] = [
     poswiata: '#FFC400',
     ciemny: true,
     pakiet: 'firma',
+    notatka: { tekst: 'kalkulator wyceny – koszt od razu', gdzie: 'ekran' },
     opisKrotki: 'Firma remontowa, która zamiast „zadzwoń po wycenę” pokazuje orientacyjne koszty od razu.',
     cel: 'Firma remontowa chce dostawać mniej przypadkowych telefonów, a więcej konkretnych zapytań od osób, które znają już orientacyjny koszt i są gotowe rozmawiać.',
     wyzwanie: 'Klienci boją się remontów: ukrytych kosztów, przesuwanych terminów, ekipy, która znika. Strona firmy budowlanej musi rozwiać te obawy konkretami, a nie hasłami w stylu „profesjonalizm i jakość”.',

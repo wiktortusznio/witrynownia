@@ -1,6 +1,7 @@
 ---
 // „Możliwość rozbudowy”: blog, wersje językowe, sklep. Włączany: sections.rozbudowa.
 import Ikona from './Ikona.astro';
+import Ilustracja from './Ilustracja.astro';
 import { rozbudowa } from '../data/site';
 ---
 <section class="sekcja rozbudowa" aria-labelledby="rozbudowa-tytul">
@@ -9,13 +10,16 @@ import { rozbudowa } from '../data/site';
       <p class="etykieta" data-reveal>Na później</p>
       <h2 id="rozbudowa-tytul" class="tytul-sekcji" data-reveal style="--d:1">{rozbudowa.naglowek}</h2>
       <p class="wstep" data-reveal style="--d:2">{rozbudowa.wstep}</p>
+      <div class="il" aria-hidden="true" data-reveal style="--d:3"><Ilustracja nazwa="przegladarka" /></div>
     </div>
-    <ul class="karty">
+    <ul class="wiersze">
       {rozbudowa.karty.map((k, i) => (
-        <li class="karta" data-reveal style={`--d:${i}`}>
-          <span class="ikona-ramka"><Ikona nazwa={k.ikona} rozmiar={26} /></span>
-          <h3>{k.tytul}</h3>
-          <p>{k.opis}</p>
+        <li class="wiersz" data-reveal style={`--d:${i}`}>
+          <span class="plus" aria-hidden="true"><Ikona nazwa={k.ikona} rozmiar={24} /></span>
+          <div>
+            <h3>{k.tytul}</h3>
+            <p>{k.opis}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -23,28 +27,39 @@ import { rozbudowa } from '../data/site';
 </section>
 
 <style>
-  .uklad { display: grid; gap: 2rem; }
-  @media (min-width: 1000px) { .uklad { grid-template-columns: 0.8fr 1.6fr; gap: 4rem; align-items: center; } }
-  .karty { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
-  @media (min-width: 640px) { .karty { grid-template-columns: repeat(3, 1fr); } }
-  .karta {
-    padding: 1.4rem;
-    border: 1px dashed #cbc2b1;
-    border-radius: var(--r-md);
-    background: transparent;
-    transition: background-color var(--t-med), border-color var(--t-med);
+  /* Tekst z ilustracją obok listy „dobudówek” – połączonych przerywaną linią
+     jak plan rozbudowy. Węższa sekcja niż pozostałe. */
+  .uklad { display: grid; gap: 2rem; max-width: 1040px; }
+  @media (min-width: 900px) { .uklad { grid-template-columns: 1fr 1.1fr; gap: clamp(3rem, 6vw, 5rem); align-items: center; } }
+  .il { max-width: 260px; margin-top: 2rem; }
+  @media (max-width: 899px) { .il { display: none; } }
+
+  .wiersze { list-style: none; padding: 0; position: relative; display: grid; gap: 0; }
+  .wiersz:not(:last-child)::before {
+    /* przerywana linia od kółka do następnego kółka */
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: calc(1rem + 48px);
+    bottom: -1rem;
+    border-left: 2px dashed #cbc2b1;
   }
-  @media (hover: hover) { .karta:hover { background: var(--surface); border-color: var(--accent); border-style: solid; } }
-  .ikona-ramka {
+  .tekst .wstep { margin-top: 1.25rem; }
+  .wiersz { position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 1.1rem; padding: 1rem 0; }
+  .plus {
     display: grid;
     place-items: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 12px 12px 18px 18px;
-    background: var(--morela-soft);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--line);
     color: var(--ink);
-    margin-bottom: 1rem;
+    transition: border-color var(--t-med), background-color var(--t-med), transform var(--t-med) var(--ease-out);
   }
-  h3 { font-size: 1.15rem; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
-  .karta p { font-size: var(--t-sm); color: var(--muted); }
+  @media (hover: hover) {
+    .wiersz:hover .plus { border-color: var(--accent); background: var(--accent-soft); transform: scale(1.06); }
+  }
+  h3 { font-size: 1.2rem; letter-spacing: -0.02em; margin: 0.65rem 0 0.3rem; }
+  .wiersz p { font-size: var(--t-sm); color: var(--muted); max-width: 28rem; }
 </style>
