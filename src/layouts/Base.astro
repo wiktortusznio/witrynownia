@@ -45,12 +45,13 @@ const firma = {
   founder: { '@type': 'Person', name: site.osoba },
   address: { '@type': 'PostalAddress', addressLocality: site.miasto, addressCountry: 'PL' },
   areaServed: [{ '@type': 'Country', name: 'Polska' }, { '@type': 'City', name: site.miasto }],
-  priceRange: `${pakiety[0].cena}–${pakiety[pakiety.length - 1].cena} zł`,
+  priceRange: `od ${pakiety[0].cena} zł`,
   makesOffer: [...pakiety, opieka].map((p) => ({
     '@type': 'Offer',
     name: `Pakiet ${p.nazwa}`,
     price: p.cena,
     priceCurrency: 'PLN',
+    ...('cenaOd' in p && p.cenaOd ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: p.cena, priceCurrency: 'PLN' } } : {}),
     ...(p.id === 'opieka' ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: p.cena, priceCurrency: 'PLN', unitText: 'miesiąc' } } : {}),
   })),
 };

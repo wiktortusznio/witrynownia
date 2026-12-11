@@ -74,7 +74,7 @@ const okruszki = {
       <dl class="fakty" data-reveal>
         <div><dt>Branża</dt><dd>{r.branza}</dd></div>
         <div><dt>Rodzaj strony</dt><dd>{r.typ}</dd></div>
-        {pakiet && <div><dt>Pasujący pakiet</dt><dd>{pakiet.nazwa} · {zl(pakiet.cena)}</dd></div>}
+        {pakiet && <div><dt>Pasujący pakiet</dt><dd>{pakiet.nazwa} · {pakiet.cenaOd && 'od '}{zl(pakiet.cena)}</dd></div>}
         <div><dt>Status</dt><dd>{etykietaRodzaju(r)}</dd></div>
       </dl>
     </div>
