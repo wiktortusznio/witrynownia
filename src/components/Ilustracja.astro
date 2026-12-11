@@ -1,0 +1,173 @@
+---
+// Własne ilustracje Witrynowni: płaskie, liniowe, w kolorach marki.
+// Motyw przewodni: markiza z logo (pasy + falisty brzeg).
+// nazwa: 'witryna' | 'przegladarka' | 'telefon' | 'lupa'
+interface Props { nazwa: 'witryna' | 'przegladarka' | 'telefon' | 'lupa'; class?: string; opis?: string }
+const { nazwa, class: klasa, opis } = Astro.props;
+
+// Markiza: pasy co `w` px i falisty dolny brzeg (półkola) – zwraca ścieżkę obrysu.
+function markiza(x: number, y: number, szer: number, wys: number, w: number) {
+  const n = Math.round(szer / w);
+  let d = `M${x} ${y}H${x + szer}V${y + wys}`;
+  for (let i = 0; i < n; i++) d += `a${w / 2} ${w / 2} 0 0 1 ${-w} 0`;
+  return d + 'Z';
+}
+function pasy(x: number, y: number, szer: number, wys: number, w: number) {
+  const r: { x: number; y: number; w: number; h: number }[] = [];
+  for (let i = 0; i < Math.round(szer / w); i += 2) r.push({ x: x + i * w, y, w, h: wys + w / 2 + 1 });
+  return r;
+}
+const id = `il-${nazwa}-${Math.random().toString(36).slice(2, 7)}`;
+---
+<svg
+  class:list={['ilustracja', `ilustracja--${nazwa}`, klasa]}
+  viewBox="0 0 400 320"
+  role={opis ? 'img' : undefined}
+  aria-label={opis}
+  aria-hidden={opis ? undefined : 'true'}
+  focusable="false"
+  fill="none"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {nazwa === 'witryna' && (
+    <>
+      <path class="cien" d="M30 292h340" />
+      <rect class="sciana k" x="52" y="58" width="296" height="234" rx="4" />
+      <rect class="szyld k" x="128" y="70" width="144" height="22" rx="5" />
+      <path class="k cienka" d="M150 81h64M226 81h24" />
+      <clipPath id={`${id}-m`}><path d={markiza(40, 104, 320, 22, 20)} /></clipPath>
+      <g clip-path={`url(#${id}-m)`}>
+        <rect class="biel" x="40" y="104" width="320" height="40" />
+        {pasy(40, 104, 320, 22, 20).map((p) => <rect class="niebieski" x={p.x} y={p.y} width={p.w} height={p.h} />)}
+      </g>
+      <path class="k" d={markiza(40, 104, 320, 22, 20)} />
+      <path class="k" d="M36 104h328" />
+      <rect class="szyba k" x="78" y="154" width="152" height="104" rx="4" />
+      <rect class="k cienka biel" x="92" y="168" width="124" height="76" rx="3" />
+      <path class="k cienka" d="M92 178h124" />
+      <path class="k gruba" d="M104 194h56" />
+      <path class="k cienka" d="M104 206h76M104 215h60" />
+      <rect class="niebieski" x="104" y="225" width="44" height="11" rx="3" />
+      <rect class="morela" x="176" y="190" width="28" height="28" rx="14" />
+      <rect class="k granat" x="70" y="258" width="168" height="8" rx="2" />
+      <rect class="drzwi k" x="254" y="154" width="70" height="138" rx="3" />
+      <rect class="k cienka biel" x="266" y="168" width="46" height="46" rx="23" />
+      <path class="k" d="M308 230v14" />
+      <path class="k cienka" d="M274 268h30" />
+      <path class="k" d="M336 292v-22h16v22" />
+      <path class="lisc k cienka" d="M344 270c-10-6-12-16-8-24 8 2 11 12 8 24ZM344 270c8-8 18-8 22-2-6 6-14 6-22 2Z" />
+    </>
+  )}
+
+  {nazwa === 'przegladarka' && (
+    <>
+      <path class="cien" d="M58 296h284" />
+      <rect class="biel k" x="40" y="44" width="320" height="236" rx="16" />
+      <clipPath id={`${id}-m`}><path d={markiza(40, 44, 320, 26, 20)} /></clipPath>
+      <clipPath id={`${id}-o`}><rect x="40" y="44" width="320" height="236" rx="16" /></clipPath>
+      <g clip-path={`url(#${id}-o)`}>
+        <g clip-path={`url(#${id}-m)`}>
+          <rect class="biel" x="40" y="44" width="320" height="40" />
+          {pasy(40, 44, 320, 26, 20).map((p) => <rect class="niebieski" x={p.x} y={p.y} width={p.w} height={p.h} />)}
+        </g>
+      </g>
+      <path class="k" d={markiza(40, 44, 320, 26, 20).replace('M40 44H360', 'M40 70V60a16 16 0 0 1 16-16h288a16 16 0 0 1 16 16')} />
+      <path class="k gruba" d="M68 116h132" />
+      <path class="k gruba" d="M68 136h96" />
+      <path class="k cienka" d="M68 160h124M68 172h110M68 184h118" />
+      <rect class="niebieski k" x="68" y="204" width="92" height="30" rx="7" />
+      <path class="biala-kreska" d="M86 219h40M120 213l6 6-6 6" />
+      <rect class="szyba k" x="222" y="104" width="112" height="132" rx="10" />
+      <circle class="morela" cx="278" cy="156" r="26" />
+      <path class="k cienka" d="M236 222l26-26 18 16 14-12 26 22" />
+      <path class="k cienka" d="M68 256h264" />
+      <path class="kursor k" d="M150 226l26 62 9-24 24-9Z" />
+      <path class="k cienka" d="M140 214l-8-8M150 208v-11M128 228h-11" />
+    </>
+  )}
+
+  {nazwa === 'telefon' && (
+    <>
+      <path class="cien" d="M110 302h190" />
+      <rect class="biel k" x="122" y="18" width="156" height="282" rx="26" />
+      <rect class="k cienka" x="134" y="32" width="132" height="254" rx="16" />
+      <path class="k gruba" d="M184 26h32" />
+      <clipPath id={`${id}-m`}><path d={markiza(134, 44, 132, 14, 12)} /></clipPath>
+      <g clip-path={`url(#${id}-m)`}>
+        <rect class="biel" x="134" y="44" width="132" height="30" />
+        {pasy(134, 44, 132, 14, 12).map((p) => <rect class="niebieski" x={p.x} y={p.y} width={p.w} height={p.h} />)}
+      </g>
+      <path class="k cienka" d={markiza(134, 44, 132, 14, 12)} />
+      <rect class="szyba k cienka" x="148" y="78" width="104" height="96" rx="10" />
+      <rect class="morela k cienka" x="178" y="98" width="44" height="58" rx="12" />
+      <path class="k cienka" d="M190 98v-8h20v8" />
+      <path class="k gruba" d="M148 192h74" />
+      <path class="k cienka" d="M148 206h96M148 216h70" />
+      <path class="k gruba niebieska-kreska" d="M148 236h36" />
+      <rect class="niebieski k" x="148" y="250" width="104" height="26" rx="7" />
+      <path class="biala-kreska" d="M186 258h2l3 9h10l3-6h-15M193 271h.01M200 271h.01" />
+      <circle class="miekki k" cx="316" cy="112" r="34" />
+      <path class="k" d="M297 100h6l5 22h20l5-15h-28" />
+      <circle class="granat-wypelnienie" cx="311" cy="129" r="2.6" />
+      <circle class="granat-wypelnienie" cx="325" cy="129" r="2.6" />
+      <circle class="morela k" cx="340" cy="88" r="11" />
+      <path class="k cienka" d="M340 83v10M335 88h10" />
+      <path class="k cienka przerywana" d="M282 132c-6 6-10 12-12 22" />
+      <circle class="miekki k" cx="84" cy="206" r="24" />
+      <path class="k" d="M73 206l8 8 15-16" />
+    </>
+  )}
+
+  {nazwa === 'lupa' && (
+    <>
+      <path class="cien" d="M60 300h250" />
+      <rect class="biel k" x="60" y="30" width="210" height="262" rx="12" />
+      <clipPath id={`${id}-m`}><path d={markiza(60, 30, 210, 16, 15)} /></clipPath>
+      <clipPath id={`${id}-o`}><rect x="60" y="30" width="210" height="262" rx="12" /></clipPath>
+      <g clip-path={`url(#${id}-o)`}>
+        <g clip-path={`url(#${id}-m)`}>
+          <rect class="biel" x="60" y="30" width="210" height="30" />
+          {pasy(60, 30, 210, 16, 15).map((p) => <rect class="niebieski" x={p.x} y={p.y} width={p.w} height={p.h} />)}
+        </g>
+      </g>
+      <path class="k cienka" d={markiza(60, 30, 210, 16, 15).replace('M60 30H270', 'M60 46V42a12 12 0 0 1 12-12h186a12 12 0 0 1 12 12')} />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <>
+          <rect class:list={['k', 'cienka', i < 3 ? 'niebieski' : 'biel']} x="82" y={74 + i * 34} width="18" height="18" rx="4" />
+          {i < 3 && <path class="biala-kreska" d={`M86 ${83 + i * 34}l4 4 7-8`} />}
+          <path class="k cienka" d={`M112 ${83 + i * 34}h${[110, 86, 120, 96, 104, 80][i]}`} />
+        </>
+      ))}
+      <circle class="szyba k" cx="252" cy="196" r="58" />
+      <circle class="k cienka" cx="252" cy="196" r="46" />
+      <path class="k gruba" d="M294 238l46 46" />
+      <path class="k" d="M226 196l18 18 34-38" stroke-width="5" />
+      <circle class="morela" cx="342" cy="78" r="16" />
+      <path class="k cienka" d="M342 70v9M342 86h.01" />
+    </>
+  )}
+</svg>
+
+<style>
+  .ilustracja { width: 100%; height: auto; }
+  .k { stroke: var(--ink); stroke-width: 2.5; }
+  .cienka { stroke-width: 1.75; }
+  .gruba { stroke-width: 6; }
+  .cien { stroke: var(--line); stroke-width: 6; }
+  .biel { fill: #fff; }
+  .sciana { fill: #fffdf9; }
+  .szyld { fill: var(--accent-soft); }
+  .szyba { fill: #f3f5ff; }
+  .drzwi { fill: var(--morela-soft); }
+  .niebieski { fill: var(--accent); }
+  .morela { fill: var(--morela); }
+  .miekki { fill: var(--accent-soft); }
+  .granat { fill: var(--ink); }
+  .granat-wypelnienie { fill: var(--ink); }
+  .lisc { fill: #d9e8d2; }
+  .kursor { fill: #fff; }
+  .biala-kreska { stroke: #fff; stroke-width: 2.5; }
+  .niebieska-kreska { stroke: var(--accent); }
+  .przerywana { stroke-dasharray: 2 6; }
+</style>

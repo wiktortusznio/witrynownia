@@ -4,34 +4,32 @@ import Hero from '../components/Hero.astro';
 import Marquee from '../components/Marquee.astro';
 import Problemy from '../components/Problemy.astro';
 import Realizacje from '../components/Realizacje.astro';
+import Audyt from '../components/Audyt.astro';
 import CoDostajesz from '../components/CoDostajesz.astro';
+import Porownanie from '../components/Porownanie.astro';
 import Cennik from '../components/Cennik.astro';
+import Rozbudowa from '../components/Rozbudowa.astro';
 import Proces from '../components/Proces.astro';
 import OMnie from '../components/OMnie.astro';
 import Opinie from '../components/Opinie.astro';
 import Faq from '../components/Faq.astro';
 import Kontakt from '../components/Kontakt.astro';
-import { seo, faq } from '../data/site';
-import { bezZnacznikow } from '../lib/tekst';
+import { seo, faq, sections } from '../data/site';
+import { schematFaq } from '../lib/schemat';
 
-// Dane strukturalne FAQ (bez znaczników [DO UZUPEŁNIENIA]).
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faq.map((f) => ({
-    '@type': 'Question',
-    name: f.pytanie,
-    acceptedAnswer: { '@type': 'Answer', text: bezZnacznikow(f.odpowiedz) },
-  })),
-};
+// Kolejność sekcji strony głównej. Sekcje z przełącznikiem włączasz/wyłączasz
+// w src/data/site.ts → sections.
 ---
-<Base tytul={seo.tytul} opis={seo.opis} schema={[faqSchema]}>
+<Base tytul={seo.tytul} opis={seo.opis} schema={[schematFaq(faq)]}>
   <Hero />
-  <Marquee />
-  <Problemy />
+  {sections.pasekBranz && <Marquee />}
+  {sections.problemy && <Problemy />}
   <Realizacje />
+  {sections.audyt && <Audyt />}
   <CoDostajesz />
+  {sections.porownanie && <Porownanie />}
   <Cennik />
+  {sections.rozbudowa && <Rozbudowa />}
   <Proces />
   <OMnie />
   <Opinie />

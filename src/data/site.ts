@@ -24,8 +24,11 @@ export const site = {
   // domeny witrynownia.com (instrukcja w README.md).
   indexable: true,
 
-  // Opinie klientów: włącz (true), gdy będziesz mieć prawdziwe opinie i wpiszesz je niżej.
+  // Opinie klientów: od wersji 2 sekcję włącza przełącznik `sections.opinie` niżej.
   pokazOpinie: false,
+
+  // Link do Profilu Firmy w Google (wizytówka w Mapach). Pokazuje się przy opiniach.
+  profilGoogle: '[DO UZUPEŁNIENIA: link do Profilu Firmy w Google]',
 
   // Klucz Web3Forms (https://web3forms.com – darmowy). Pusty = tryb demo:
   // formularz niczego nie wysyła, tylko pokazuje komunikat z numerem telefonu.
@@ -34,6 +37,30 @@ export const site = {
   odpowiedz: 'Oddzwonię w ciągu 12 h w dni robocze',
   vatInfo: 'Ceny końcowe – nie doliczam VAT.',
   rachunek: 'Wystawiam rachunek.',
+};
+
+// ============================================================================
+//  PRZEŁĄCZNIKI SEKCJI I PODSTRON (wersja 2)
+//  true = widoczne na stronie, false = ukryte. Zmieniasz jedno słowo i gotowe –
+//  nic nie trzeba usuwać. Szczegóły w README.md („Jak cofnąć aktualizację”).
+// ============================================================================
+export const sections = {
+  // Strona główna
+  szybkaWycena: true, // krótki formularz w pierwszym ekranie
+  audyt: true, // „Sprawdź swoją obecną stronę” + darmowy mini-audyt
+  porownanie: true, // tabela „Standard Witrynowni”
+  indywidualny: true, // wiersz „Projekt indywidualny” pod cennikiem
+  platnosci: false, // zasady płatności pod cennikiem – włącz po uzupełnieniu tekstu niżej
+  rozbudowa: true, // „Możliwość rozbudowy”: blog, wersje językowe, sklep
+  opinie: false, // włącz, gdy będziesz mieć prawdziwe opinie (wpisz je do `opinie`)
+  problemy: false, // stara sekcja „Znasz to?” z wersji 1
+  pasekBranz: false, // stary przewijany pasek branż z wersji 1
+
+  // Podstrony
+  landingPage: true, // /landing-page/
+  stronaFirmowa: true, // /strona-firmowa/
+  stronaDlaSklepu: true, // /strona-dla-sklepu/
+  poradnik: false, // /poradnik/ – lista artykułów; włącz, gdy zatwierdzisz pierwszy artykuł
 };
 
 // --- SEO strony głównej -----------------------------------------------------
@@ -50,6 +77,12 @@ export const nawigacja = [
   { etykieta: 'O mnie', href: '/#o-mnie' },
   { etykieta: 'FAQ', href: '/#faq' },
 ];
+// Rozwijane menu „Oferta” (podstrony). `flaga` = przełącznik z `sections`.
+export const nawigacjaOferta = [
+  { etykieta: 'Landing page i strona sprzedażowa', href: '/landing-page/', flaga: 'landingPage' },
+  { etykieta: 'Strona dla małej firmy', href: '/strona-firmowa/', flaga: 'stronaFirmowa' },
+  { etykieta: 'Strona dla sklepu i marki', href: '/strona-dla-sklepu/', flaga: 'stronaDlaSklepu' },
+] as const;
 export const ctaGlowne = { etykieta: 'Bezpłatna konsultacja', href: '/#kontakt' };
 
 // --- Hero --------------------------------------------------------------------
@@ -61,6 +94,60 @@ export const hero = {
     'Projektuję landing page, strony sprzedażowe i strony dla sklepów internetowych, marek sprzedających produkty oraz małych firm i usług. Gotowe w 7–14 dni, jasne ceny od 999 zł.',
   przyciskDrugi: { etykieta: 'Zobacz realizacje', href: '/#realizacje' },
   zaufanie: ['Jasne ceny', 'Strona gotowa w 7–14 dni', 'Teksty sprzedażowe w cenie', 'Bez ukrytych kosztów'],
+};
+
+// --- Szybka wycena (formularz w pierwszym ekranie) --------------------------
+export const szybkaWycena = {
+  naglowek: 'Szybka wycena',
+  wstep: 'Trzy pola. Oddzwonię albo odpiszę z propozycją i ceną.',
+  temat: 'Szybka wycena – Witrynownia',
+};
+
+// --- Sprawdź swoją obecną stronę (audyt) -------------------------------------
+export const audyt = {
+  naglowek: 'Sprawdź swoją obecną stronę',
+  wstep: 'Sześć rzeczy, które możesz sprawdzić sam w kilka minut. Każde „tak” to miejsce, w którym strona może tracić klientów.',
+  punkty: [
+    { tytul: 'Strona ładuje się wolno', jak: 'Otwórz ją na telefonie na internecie komórkowym. Jeśli długo patrzysz na pusty ekran, klient też.' },
+    { tytul: 'Na telefonie trudno z niej korzystać', jak: 'Czy tekst da się przeczytać bez powiększania, a przyciski trafić kciukiem?' },
+    { tytul: 'Nie widać, jak się skontaktować', jak: 'Czy na pierwszym ekranie jest numer telefonu, przycisk „Napisz” albo „Kup”?' },
+    { tytul: 'W treści panuje chaos', jak: 'Czy po kilku sekundach wiadomo, co oferujesz, komu i za ile?' },
+    { tytul: 'Wygląd jest przestarzały', jak: 'Stare daty, nieaktualne ceny i zdjęcia sprzed lat sugerują, że firma przestała dbać o szczegóły.' },
+    { tytul: 'Strony nie ma w Google', jak: 'Wpisz w Google swoją usługę i miasto. Czy Twoja strona w ogóle się pojawia?' },
+  ],
+  oferta: {
+    naglowek: 'Darmowy mini-audyt',
+    tekst: 'Wyślij link do swojej strony albo profilu, odeślę 5 konkretnych rzeczy do poprawy.',
+    temat: 'Mini-audyt',
+  },
+};
+
+// --- Standard Witrynowni (porównanie) ----------------------------------------
+export const porownanie = {
+  naglowek: 'Standard Witrynowni',
+  wstep: 'To, co u mnie jest w cenie, nie wszędzie jest oczywiste. Przy wyborze wykonawcy warto zapytać o każdy z tych punktów.',
+  kolumny: ['U mnie w standardzie', 'Na co uważać, wybierając wykonawcę'],
+  wiersze: [
+    ['Teksty sprzedażowe w cenie', 'Teksty po stronie klienta'],
+    ['Działający formularz podpięty do maila', 'Formularz, który nic nie wysyła'],
+    ['Strona zgłoszona do indeksowania w Google', 'Strona zablokowana przed Google'],
+    ['Zdjęcia z legalnych źródeł', 'Zdjęcia „z Google”'],
+    ['Jawna cena przed startem', 'Cena znana dopiero po rozmowie'],
+    ['Bezpośredni kontakt z osobą, która robi stronę', 'Kontakt przez pośredników'],
+    ['Strona i domena należą do klienta', 'Strona „zamknięta” u wykonawcy'],
+  ],
+  wlasnosc: 'Strona i domena są Twoje. Jeśli zrezygnujesz z Opieki, przekażę Ci pliki i dostępy.',
+};
+
+// --- Możliwość rozbudowy -----------------------------------------------------
+export const rozbudowa = {
+  naglowek: 'Możliwość rozbudowy',
+  wstep: 'Zaczynasz od tego, czego potrzebujesz dziś. Stronę można później rozbudować bez budowania jej od nowa.',
+  karty: [
+    { ikona: 'blog', tytul: 'Blog lub poradnik', opis: 'Artykuły, które odpowiadają na pytania klientów i pomagają być widocznym w Google.' },
+    { ikona: 'jezyki', tytul: 'Wersje językowe', opis: 'Ta sama strona po angielsku, niemiecku lub w innym języku – dla klientów z zagranicy.' },
+    { ikona: 'koszyk', tytul: 'Sklep internetowy', opis: 'Od jednego produktu z płatnością online do pełnego sklepu, np. na Shopify.' },
+  ],
 };
 
 // --- Pasek zastosowań (marquee) ---------------------------------------------
@@ -174,6 +261,15 @@ export const opieka = {
   cechy: ['Hosting', 'Utrzymanie domeny', 'Kopie zapasowe', 'Drobne zmiany do ok. 1 h w miesiącu', 'Pomoc i szybki kontakt'],
 };
 
+export const cennikDodatki = {
+  indywidualny: {
+    nazwa: 'Projekt indywidualny',
+    opis: 'Większe strony, wiele podstron, wersje językowe.',
+    cena: 'Wycena po rozmowie',
+  },
+  platnosci: '[DO UZUPEŁNIENIA: zasady płatności, np. 50% na start, 50% po akceptacji]',
+};
+
 export const cennik = {
   naglowek: 'Jasne ceny. Bez gwiazdek.',
   wstep: 'Wiesz z góry, ile zapłacisz i co dostaniesz. Ceny podaję jawnie, bo sam nie lubię pytać o nie mailem.',
@@ -247,6 +343,14 @@ export const faq = [
   {
     pytanie: 'Czy otrzymam rachunek?',
     odpowiedz: 'Tak. Za każdą usługę wystawiam rachunek.',
+  },
+  {
+    pytanie: 'Czy podpisujemy umowę?',
+    odpowiedz: '[DO UZUPEŁNIENIA]',
+  },
+  {
+    pytanie: 'Co jeśli projekt mi się nie spodoba?',
+    odpowiedz: 'Każdy pakiet obejmuje 2 rundy poprawek. Wersję roboczą oglądasz pod linkiem, także na swoim telefonie, zanim strona zostanie opublikowana. Wszystkie uwagi zbierasz w jednym miejscu, a ja je wprowadzam – w pierwszej rundzie zmieniamy to, co nie pasuje, w drugiej dopracowujemy szczegóły. Dzięki temu przed publikacją wiesz dokładnie, jak będzie wyglądać Twoja strona.',
   },
 ];
 

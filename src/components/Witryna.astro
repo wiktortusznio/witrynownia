@@ -1,0 +1,159 @@
+---
+// Znak rozpoznawczy Witrynowni: zrzut strony pokazany w „witrynie sklepu” –
+// markiza z pasami, rama witryny i parapet. Zrzut przewija się powoli,
+// tylko gdy witryna jest na ekranie (i nie przy prefers-reduced-motion).
+// Obok mały telefon z wersją mobilną.
+import type { Realizacja } from '../data/realizacje';
+import { zrzuty } from '../lib/zdjecia';
+
+interface Props {
+  r: Realizacja;
+  priorytet?: boolean;
+  telefon?: boolean;
+  class?: string;
+}
+const { r, priorytet = false, telefon = true, class: klasa } = Astro.props;
+const z = await zrzuty(r.klucz);
+const duzy = z.full ?? z.desktop;
+const maly = z.mobile ?? z.mobileFull;
+
+const PROPORCJE = 10 / 16; // wysokość/szerokość szyby
+// Jak daleko przewinąć zrzut (w % jego wysokości): kilka ekranów, ale nie dalej niż koniec.
+function koniec(w: number, h: number) {
+  const s = h / w;
+  if (s <= PROPORCJE) return 0;
+  const max = (s - PROPORCJE) / s;
+  return -Math.min(max, (3.5 * PROPORCJE) / s) * 100;
+}
+const przesuniecie = duzy ? koniec(duzy.width, duzy.height) : 0;
+---
+<figure class:list={['witryna', { 'witryna--z-telefonem': telefon && maly }, klasa]} data-witryna>
+  <span class="markiza witryna-markiza" aria-hidden="true"></span>
+  <div class="witryna-rama">
+    <div class="witryna-szyba">
+      {duzy ? (
+        <img
+          class="witryna-zrzut"
+          src={duzy.src}
+          width={duzy.width}
+          height={duzy.height}
+          alt={`Strona ${r.nazwa} na ekranie komputera`}
+          loading={priorytet ? 'eager' : 'lazy'}
+          decoding="async"
+          sizes="(min-width: 1100px) 640px, 92vw"
+          style={`--koniec:${przesuniecie.toFixed(2)}%`}
+        />
+      ) : (
+        <div class="witryna-brak">
+          <span>Tu pojawi się zrzut strony</span>
+          <code>zdjecia/realizacje/{r.klucz}-full.webp</code>
+        </div>
+      )}
+    </div>
+  </div>
+  <span class="witryna-parapet" aria-hidden="true"></span>
+  {telefon && maly && (
+    <div class="witryna-telefon">
+      <img src={maly.src} width={maly.width} height={maly.height} alt={`Strona ${r.nazwa} na telefonie`} loading="lazy" decoding="async" sizes="160px" />
+    </div>
+  )}
+</figure>
+
+<style>
+  .witryna {
+    position: relative;
+    --rama: var(--ink);
+    --fala: clamp(16px, 2.6vw, 24px);
+    padding-inline: 2.5%;
+  }
+  .witryna--z-telefonem { margin-right: 6%; }
+  .witryna-markiza {
+    --m-pas: clamp(12px, 2.2vw, 18px);
+    position: relative;
+    z-index: 2;
+    margin-inline: -2.5%;
+    border-radius: 6px 6px 0 0;
+  }
+  .witryna-markiza::before {
+    /* listwa, na której wisi markiza */
+    content: '';
+    position: absolute;
+    inset: -6px -0.5% auto;
+    height: 6px;
+    background: var(--rama);
+    border-radius: 3px;
+  }
+  .witryna-rama {
+    position: relative;
+    margin-top: calc(var(--fala, 22px) / -2);
+    padding: clamp(6px, 1.1vw, 10px);
+    padding-top: calc(clamp(6px, 1.1vw, 10px) + var(--fala, 22px) / 2);
+    background: var(--rama);
+    border-radius: 0 0 8px 8px;
+  }
+  .witryna-szyba {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--bg-2);
+  }
+  .witryna-szyba::after {
+    /* delikatny odblask szyby */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, rgb(255 255 255 / 0.14) 0 18%, transparent 18% 100%);
+    pointer-events: none;
+  }
+  .witryna-zrzut { width: 100%; height: auto; will-change: transform; }
+  .witryna-parapet {
+    display: block;
+    height: clamp(8px, 1.2vw, 12px);
+    margin-inline: -4%;
+    background: var(--rama);
+    border-radius: 3px;
+    box-shadow: 0 14px 24px -14px rgb(20 27 61 / 0.5);
+  }
+  .witryna-brak {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: 0.4rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: var(--t-sm);
+  }
+  .witryna-brak code { font-size: var(--t-xs); }
+
+  .witryna-telefon {
+    position: absolute;
+    z-index: 3;
+    right: -8%;
+    bottom: -6%;
+    width: 21%;
+    padding: clamp(3px, 0.5vw, 5px);
+    background: var(--rama);
+    border-radius: clamp(12px, 2vw, 22px);
+    box-shadow: var(--sh-3);
+  }
+  .witryna-telefon img {
+    width: 100%;
+    aspect-ratio: 9 / 19.5;
+    object-fit: cover;
+    object-position: top;
+    border-radius: clamp(9px, 1.6vw, 18px);
+  }
+
+  /* powolne przewijanie zrzutu, tylko gdy witryna jest widoczna */
+  @media (prefers-reduced-motion: no-preference) {
+    .witryna:global(.gra) .witryna-zrzut {
+      animation: przewin 22s ease-in-out 1.2s infinite alternate;
+    }
+    @keyframes przewin {
+      0%, 8% { transform: translateY(0); }
+      92%, 100% { transform: translateY(var(--koniec)); }
+    }
+  }
+</style>

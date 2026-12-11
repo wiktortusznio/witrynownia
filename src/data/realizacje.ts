@@ -1,8 +1,9 @@
 // ============================================================================
 //  REALIZACJE
 //  Kolejność w tablicy = kolejność na stronie.
-//  rodzaj: 'koncepcyjny' → etykieta „Projekt koncepcyjny”
-//          'klient'      → etykieta „Realizacja” (prawdziwy projekt dla klienta)
+//  typ: 'koncepcja' → etykieta „Projekt koncepcyjny”
+//       'klient'    → etykieta „Realizacja dla klienta” (prawdziwy projekt).
+//  Realizacje dla klientów same pokazują się na początku listy.
 //  Zrzuty ekranu: public/zdjecia/realizacje/{klucz}-desktop.webp, -mobile.webp,
 //  -full.webp, -mobile-full.webp (szczegóły w ZDJECIA.md). Brak pliku = zaślepka.
 //  Nowa realizacja klienta: skopiuj jeden obiekt, zmień dane i wgraj zrzuty.
@@ -11,10 +12,10 @@
 export type Realizacja = {
   slug: string;
   klucz: string; // przedrostek nazw plików ze zrzutami
-  rodzaj: 'koncepcyjny' | 'klient';
+  typ: 'koncepcja' | 'klient';
   nazwa: string;
   branza: string;
-  typ: string; // rodzaj strony
+  rodzajStrony: string;
   adres: string;
   adresEtykieta: string;
   wyrozniki: [string, string, string];
@@ -30,14 +31,14 @@ export type Realizacja = {
   funkcje: { tytul: string; opis: string }[];
 };
 
-export const realizacje: Realizacja[] = [
+const lista: Realizacja[] = [
   {
     slug: 'orbyta',
     klucz: 'orbyta',
-    rodzaj: 'koncepcyjny',
+    typ: 'koncepcja',
     nazwa: 'Orbyta',
     branza: 'E-commerce · elektronika',
-    typ: 'Landing sprzedażowy produktu',
+    rodzajStrony: 'Landing sprzedażowy produktu',
     adres: 'https://wiktortusznio.github.io/orbytapage/',
     adresEtykieta: 'orbyta – landing produktu',
     wyrozniki: [
@@ -70,10 +71,10 @@ export const realizacje: Realizacja[] = [
   {
     slug: 'hairly',
     klucz: 'hairly',
-    rodzaj: 'koncepcyjny',
+    typ: 'koncepcja',
     nazwa: 'Hairly',
     branza: 'Beauty · salon fryzjerski',
-    typ: 'Strona salonu z rezerwacją wizyt',
+    rodzajStrony: 'Strona salonu z rezerwacją wizyt',
     adres: 'https://wiktortusznio.github.io/hairlypage/',
     adresEtykieta: 'hairly – salon fryzjerski',
     wyrozniki: [
@@ -106,10 +107,10 @@ export const realizacje: Realizacja[] = [
   {
     slug: 'pion',
     klucz: 'pion',
-    rodzaj: 'koncepcyjny',
+    typ: 'koncepcja',
     nazwa: 'PION Budownictwo i Remonty',
     branza: 'Usługi lokalne · remonty',
-    typ: 'Strona firmy z kalkulatorem wyceny',
+    rodzajStrony: 'Strona firmy z kalkulatorem wyceny',
     adres: 'https://wiktortusznio.github.io/pionpage/',
     adresEtykieta: 'pion – remonty i budownictwo',
     wyrozniki: [
@@ -141,4 +142,7 @@ export const realizacje: Realizacja[] = [
   },
 ];
 
-export const etykietaRodzaju = (r: Realizacja) => (r.rodzaj === 'klient' ? 'Realizacja' : 'Projekt koncepcyjny');
+// Realizacje dla klientów zawsze na początku, potem projekty koncepcyjne.
+export const realizacje: Realizacja[] = [...lista.filter((r) => r.typ === 'klient'), ...lista.filter((r) => r.typ !== 'klient')];
+
+export const etykietaTypu = (r: Realizacja) => (r.typ === 'klient' ? 'Realizacja dla klienta' : 'Projekt koncepcyjny');
