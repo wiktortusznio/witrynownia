@@ -1,0 +1,255 @@
+---
+// Interaktywne hero „Żywa witryna” (flaga flagi.heroInteraktywne w site.ts).
+// Ciemna, granatowa scena jak światło za szybą witryny wieczorem: płynne kształty
+// rysowane własnym shaderem WebGL (src/scripts/hero-scene.ts), reagujące na kursor.
+// Pod canvasem jest statyczny gradient – strona wygląda dobrze także bez WebGL,
+// bez JS i przy wyłączonych animacjach. Nagłówek jest zwykłym tekstem w HTML (LCP).
+import Przycisk from './Przycisk.astro';
+import { hero, ctaGlowne, flagi, opinieGoogle } from '../data/site';
+import { tekst } from '../lib/tekst';
+
+// „Strony, które {sprzedają}. Nie tylko ładnie wyglądają.” → dwie linie, wyróżnienie kolorem
+const [pierwsza, ...reszta] = hero.naglowek.split('. ');
+const naHtml = (t: string) => t.replace(/\{(.+?)\}/g, '<span class="akcent">$1</span>');
+const linie = [naHtml(pierwsza + '.'), naHtml(reszta.join('. '))];
+---
+<section class="hero-scena" aria-labelledby="hero-tytul" data-hero-scena>
+  <div class="scena-tlo" aria-hidden="true">
+    <canvas class="scena-canvas" data-scena-canvas></canvas>
+    <span class="scena-ziarno"></span>
+  </div>
+
+  <div class="kontener scena-tresc" data-scena-tekst>
+    <p class="nadtytul wejscie" style="--d:0">
+      <span class="kropka" aria-hidden="true"></span>{hero.nadtytul}
+    </p>
+    <h1 id="hero-tytul" class="tytul">
+      {linie.map((l, i) => (
+        <span class="linia"><span class="linia-w" style={`--d:${i}`} set:html={l} /></span>
+      ))}
+    </h1>
+    <p class="podtytul wejscie-lcp" style="--d:3">{hero.podtytul}</p>
+    <div class="przyciski wejscie" style="--d:4">
+      <Przycisk href={ctaGlowne.href} duzy>{ctaGlowne.etykieta}</Przycisk>
+      <Przycisk href={hero.przyciskDrugi.href} wariant="obrys" duzy strzalka={false} class="btn--na-ciemnym">{hero.przyciskDrugi.etykieta}</Przycisk>
+    </div>
+    <ul class="zaufanie wejscie" style="--d:5" aria-label="Dlaczego Witrynownia">
+      {hero.zaufanie.map((z) => (
+        <li>
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="m5 10.4 3.2 3.2L15 6.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          {z}
+        </li>
+      ))}
+      {flagi.opinieWHero && (
+        <li class="zaufanie-opinie">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="m10 2.8 2.1 4.4 4.8.6-3.5 3.3.9 4.8L10 13.6l-4.3 2.3.9-4.8-3.5-3.3 4.8-.6L10 2.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
+          {opinieGoogle.link
+            ? <a href={opinieGoogle.link} target="_blank" rel="noopener" set:html={tekst(opinieGoogle.tekst)} />
+            : <span set:html={tekst(opinieGoogle.tekst)} />}
+        </li>
+      )}
+    </ul>
+  </div>
+
+  <div class="napis" aria-hidden="true">
+    <svg class="napis-markiza" viewBox="0 0 120 22" fill="none">
+      <path d="M2 2h116v9c-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+      <path d="M11.6 2v9M30.8 2v9M50 2v9M69.2 2v9M88.4 2v9M107.6 2v9" stroke="currentColor" stroke-width="1.2" />
+    </svg>
+    <svg class="napis-slowo" viewBox="0 0 1000 128" preserveAspectRatio="xMidYMin meet">
+      <text x="500" y="150" text-anchor="middle" textLength="992" lengthAdjust="spacing">WITRYNOWNIA</text>
+    </svg>
+  </div>
+</section>
+<span class="scena-brzeg" aria-hidden="true"></span>
+
+<script>
+  // Scena ładuje się dopiero po wyrenderowaniu strony (osobny, mały moduł),
+  // nigdy przy prefers-reduced-motion.
+  const sekcja = document.querySelector<HTMLElement>('[data-hero-scena]');
+  const ruchOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (sekcja && ruchOk) {
+    const uruchom = () => import('../scripts/hero-scene').then((m) => m.uruchomScene(sekcja));
+    const poZaladowaniu = () =>
+      'requestIdleCallback' in window ? requestIdleCallback(uruchom, { timeout: 1500 }) : setTimeout(uruchom, 300);
+    if (document.readyState === 'complete') poZaladowaniu();
+    else window.addEventListener('load', poZaladowaniu, { once: true });
+  }
+</script>
+
+<style>
+  .hero-scena {
+    --granat: #0b1233;
+    --na-ciemnym: #f4f3ef;
+    --na-ciemnym-2: #c9cde2;
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(var(--naglowek-h) + clamp(1.75rem, 0.5rem + 3.5vw, 3.75rem));
+    background: var(--granat);
+    color: var(--na-ciemnym);
+    color-scheme: dark;
+    overflow: clip;
+  }
+  .hero-scena :global(:focus-visible) { outline-color: #a9b3ff; }
+
+  /* --- Tło: statyczny gradient (zawsze) + canvas WebGL (gdy działa) ------- */
+  .scena-tlo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 38% 42% at 78% 34%, rgb(43 63 224 / 0.55), transparent 70%),
+      radial-gradient(ellipse 30% 34% at 90% 72%, rgb(92 110 255 / 0.4), transparent 70%),
+      radial-gradient(ellipse 22% 24% at 96% 16%, rgb(240 165 107 / 0.32), transparent 70%),
+      radial-gradient(ellipse 50% 30% at 40% 104%, rgb(43 63 224 / 0.4), transparent 70%),
+      var(--granat);
+  }
+  .scena-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 900ms ease;
+  }
+  .hero-scena:global(.scena-gotowa) .scena-canvas { opacity: 1; }
+  /* ziarno – delikatna faktura szkła, także w wersji statycznej */
+  .scena-ziarno {
+    position: absolute;
+    inset: 0;
+    opacity: 0.09;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* --- Treść -------------------------------------------------------------- */
+  .scena-tresc { position: relative; }
+  .nadtytul {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: var(--r-pill);
+    background: rgb(255 255 255 / 0.06);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: var(--t-xs);
+    font-weight: 520;
+    color: var(--na-ciemnym-2);
+    margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem);
+  }
+  .kropka { width: 7px; height: 7px; border-radius: 50%; background: #f0a56b; }
+
+  .tytul {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(2.75rem, 1.5rem + 4.4vw, 5.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    text-shadow: 0 2px 30px rgb(11 18 51 / 0.45);
+  }
+  .linia { display: block; overflow: clip; overflow-clip-margin: 0.25em; padding-bottom: 0.06em; }
+  .linia-w { display: block; }
+  .linia + .linia .linia-w { color: var(--na-ciemnym-2); }
+  .tytul :global(.akcent) { font-style: italic; color: #a9b3ff; padding-right: 0.04em; }
+
+  .podtytul {
+    margin-top: clamp(1.25rem, 1rem + 1vw, 1.9rem);
+    max-width: 36rem;
+    font-size: var(--t-lg);
+    line-height: 1.55;
+    color: var(--na-ciemnym-2);
+  }
+  .przyciski { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem); }
+  .przyciski :global(.btn--glowny) { box-shadow: 0 10px 34px -10px rgb(92 110 255 / 0.85); }
+  .przyciski :global(.btn--na-ciemnym) {
+    --btn-fg: var(--na-ciemnym);
+    border-color: rgb(255 255 255 / 0.3);
+    background: rgb(255 255 255 / 0.04);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .przyciski :global(.btn--na-ciemnym:hover) { border-color: var(--na-ciemnym); background: rgb(255 255 255 / 0.1); }
+  @media (max-width: 479px) { .przyciski :global(.btn) { flex: 1 1 100%; } }
+
+  .zaufanie {
+    list-style: none;
+    padding: 0;
+    margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    max-width: 44rem;
+  }
+  .zaufanie li { display: flex; align-items: center; gap: 0.45rem; font-size: var(--t-sm); font-weight: 500; color: var(--na-ciemnym); }
+  .zaufanie svg { color: #f0a56b; flex-shrink: 0; }
+  .zaufanie-opinie a { color: inherit; }
+
+  /* --- Ogromny napis WITRYNOWNIA (przycięty u dołu sceny) ----------------- */
+  .napis {
+    position: relative;
+    margin-top: auto;
+    padding-top: clamp(2rem, 1rem + 3vw, 3.5rem);
+    padding-inline: clamp(0.5rem, 1.5vw, 1.5rem);
+    pointer-events: none;
+  }
+  .napis-slowo { display: block; width: 100%; height: auto; overflow: visible; margin-bottom: -1px; }
+  .napis-slowo text {
+    font-family: var(--f-display);
+    font-size: 190px;
+    letter-spacing: 0;
+    fill: rgb(255 255 255 / 0.04);
+    stroke: rgb(244 243 239 / 0.42);
+    stroke-width: 1.1px;
+    vector-effect: non-scaling-stroke;
+  }
+  .napis-markiza {
+    display: block;
+    width: clamp(64px, 9vw, 128px);
+    height: auto;
+    margin: 0 0 clamp(4px, 0.6vw, 8px) 2.2%;
+    color: #f0a56b;
+    opacity: 0.85;
+  }
+
+  /* --- Przejście w jasną część strony: falisty brzeg markizy -------------- */
+  .scena-brzeg {
+    display: block;
+    height: 12px;
+    margin-bottom: -12px;
+    position: relative;
+    z-index: 2;
+    background: radial-gradient(circle at 50% 0, #0b1233 11.5px, transparent 12px) 0 0 / 24px 12px repeat-x;
+  }
+
+  /* --- Wejście kaskadowe: linie nagłówka, akapit, przyciski (ok. 1 s) ------
+     Nagłówek i akapit bez zanikania (tylko ruch) – są widoczne od razu (LCP). */
+  @media (prefers-reduced-motion: no-preference) {
+    .linia-w { animation: linia 760ms var(--ease-out) both; animation-delay: calc(60ms + var(--d) * 110ms); }
+    @keyframes linia { from { transform: translate3d(0, 104%, 0); } }
+    .wejscie-lcp { animation: lcp 700ms var(--ease-out) both; animation-delay: calc(var(--d) * 80ms); }
+    @keyframes lcp { from { transform: translate3d(0, 14px, 0); } }
+    .wejscie { animation: wejscie 700ms var(--ease-out) both; animation-delay: calc(var(--d) * 80ms); }
+    @keyframes wejscie { from { opacity: 0; transform: translate3d(0, 14px, 0); } }
+    .napis { animation: napis 1.2s var(--ease-out) 200ms both; }
+    @keyframes napis { from { opacity: 0; transform: translate3d(0, 30%, 0); } }
+  }
+
+  /* --- Nagłówek strony nad ciemną sceną (dopóki strona nie jest przewinięta) */
+  :global(body:has(.hero-scena) .naglowek:not(.przewiniety)) { color-scheme: dark; }
+  :global(body:has(.hero-scena) .naglowek:not(.przewiniety) .naglowek-wnetrze .logo) { color: #f4f3ef; }
+  :global(body:has(.hero-scena) .naglowek:not(.przewiniety) .naglowek-wnetrze .logo-markiza) { fill: #a9b3ff; }
+  :global(body:has(.hero-scena) .naglowek:not(.przewiniety) .naglowek-wnetrze .logo-kreska) { stroke: #a9b3ff; }
+  :global(body:has(.hero-scena) .naglowek:not(.przewiniety) .nav a),
+  :global(body:has(.hero-scena) .naglowek:not(.przewiniety) .naglowek-tel) { color: #dfe2f0; }
+  :global(body:has(.hero-scena) .naglowek:not(.przewiniety) .nav a:hover) { color: #fff; background: rgb(255 255 255 / 0.08); }
+  :global(body:has(.hero-scena) .naglowek:not(.przewiniety) .naglowek-cta) { --btn-bg: #f4f3ef; --btn-fg: #0b1233; }
+  :global(body:has(.hero-scena) .naglowek:not(.przewiniety) .naglowek-wnetrze .burger) { background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.2); }
+  :global(body:has(.hero-scena) .naglowek:not(.przewiniety) .naglowek-wnetrze .burger span) { background: #f4f3ef; }
+  :global(body:has(.hero-scena) .naglowek:not(.przewiniety) :focus-visible) { outline-color: #a9b3ff; }
+</style>
