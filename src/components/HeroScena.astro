@@ -56,9 +56,7 @@ const linie = [naHtml(pierwsza + '.'), naHtml(reszta.join('. '))];
       <path d="M2 2h116v9c-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0-2.4 3.6-7.2 3.6-9.6 0Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
       <path d="M11.6 2v9M30.8 2v9M50 2v9M69.2 2v9M88.4 2v9M107.6 2v9" stroke="currentColor" stroke-width="1.2" />
     </svg>
-    <svg class="napis-slowo" viewBox="0 0 1000 128" preserveAspectRatio="xMidYMin meet">
-      <text x="500" y="150" text-anchor="middle" textLength="992" lengthAdjust="spacing">WITRYNOWNIA</text>
-    </svg>
+    <span class="napis-slowo">WITRYNOWNIA</span>
   </div>
 </section>
 <span class="scena-brzeg" aria-hidden="true"></span>
@@ -84,7 +82,7 @@ const linie = [naHtml(pierwsza + '.'), naHtml(reszta.join('. '))];
     --na-ciemnym-2: #c9cde2;
     position: relative;
     isolation: isolate;
-    min-height: 100svh;
+    min-height: auto;
     display: flex;
     flex-direction: column;
     padding-top: calc(var(--naglowek-h) + clamp(1.75rem, 0.5rem + 3.5vw, 3.75rem));
@@ -93,6 +91,7 @@ const linie = [naHtml(pierwsza + '.'), naHtml(reszta.join('. '))];
     color-scheme: dark;
     overflow: clip;
   }
+  @media (min-width: 768px) { .hero-scena { min-height: 100svh; } }
   .hero-scena :global(:focus-visible) { outline-color: #a9b3ff; }
 
   /* --- Tło: statyczny gradient (zawsze) + canvas WebGL (gdy działa) ------- */
@@ -198,15 +197,22 @@ const linie = [naHtml(pierwsza + '.'), naHtml(reszta.join('. '))];
     padding-inline: clamp(0.5rem, 1.5vw, 1.5rem);
     pointer-events: none;
   }
-  .napis-slowo { display: block; width: 100%; height: auto; overflow: visible; margin-bottom: -1px; }
-  .napis-slowo text {
+  /* zwykły tekst dopasowany do szerokości (cqi), obrys przez text-stroke – działa też w Safari */
+  .napis { container-type: inline-size; }
+  .napis-slowo {
+    display: block;
     font-family: var(--f-display);
-    font-size: 190px;
-    letter-spacing: 0;
-    fill: rgb(255 255 255 / 0.04);
-    stroke: rgb(244 243 239 / 0.42);
-    stroke-width: 1.1px;
-    vector-effect: non-scaling-stroke;
+    font-size: 18.6vw;
+    font-size: 18.6cqi;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-align: center;
+    white-space: nowrap;
+    height: 0.74em;
+    overflow: hidden;
+    margin-bottom: -1px;
+    color: rgb(255 255 255 / 0.04);
+    -webkit-text-stroke: 1.1px rgb(244 243 239 / 0.42);
   }
   .napis-markiza {
     display: block;
