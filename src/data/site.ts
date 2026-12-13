@@ -36,6 +36,22 @@ export const site = {
   rachunek: 'Wystawiam rachunek.',
 };
 
+// --- Przełączniki --------------------------------------------------------------
+export const flagi = {
+  // true = nowe, ciemne hero z animowaną sceną (WebGL) i dużym napisem WITRYNOWNIA.
+  // false = poprzednie, jasne hero z pokazem realizacji.
+  heroInteraktywne: true,
+  // Oceny z Google w pasku zaufania hero. Włącz dopiero, gdy będziesz mieć prawdziwe
+  // opinie i wpiszesz dane w `opinieGoogle` niżej.
+  opinieWHero: false,
+};
+
+// Wpis do paska zaufania w hero (widoczny tylko przy flagi.opinieWHero = true).
+export const opinieGoogle = {
+  tekst: '[DO UZUPEŁNIENIA: ocena i liczba opinii z Google]',
+  link: '', // [DO UZUPEŁNIENIA: link do Profilu Firmy w Google]
+};
+
 // --- SEO strony głównej -----------------------------------------------------
 export const seo = {
   tytul: 'Landing page i strony sprzedażowe dla małych firm | Witrynownia',

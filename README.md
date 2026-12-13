@@ -19,6 +19,14 @@ Gdy wpiszesz prawdziwą informację, usuń znacznik z tekstu w `site.ts`.
 - `indexable: true` – strona widoczna dla Google (`false` = ukryta, noindex).
 - `pokazOpinie: false` – sekcja opinii ukryta. Włącz, gdy wpiszesz prawdziwe opinie do `opinie`.
 - `web3formsKey: ''` – pusty = formularz w trybie demo (pokazuje numer telefonu zamiast wysyłać).
+- `flagi.heroInteraktywne: true` – górna sekcja z ruchomą sceną „Żywa witryna”
+  (granatowe tło, kształty reagują na kursor). `false` = poprzednia, jasna sekcja startowa.
+- `flagi.opinieWHero: false` – miejsce na ocenę z Google pod przyciskami. Włącz dopiero,
+  gdy wpiszesz prawdziwą ocenę i link w `opinieGoogle`.
+
+### Jak cofnąć interaktywne hero
+1. Najprościej: w `src/data/site.ts` ustaw `heroInteraktywne: false` i zapisz (commit na `main`).
+2. Całkowicie: na GitHubie otwórz scalony PR „Interaktywne hero” i kliknij **Revert**.
 
 ## Formularz (Web3Forms – za darmo)
 1. Wejdź na https://web3forms.com, wpisz `kontakt@witrynownia.com`, odbierz klucz z maila.
